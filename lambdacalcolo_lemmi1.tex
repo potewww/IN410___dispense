@@ -1,0 +1,349 @@
+% ============================================================
+% APPENDICE: DIMOSTRAZIONI
+% (usa le macro definite in corpo_lambda.tex)
+% Ogni dimostrazione ha \label{pf:...} usata da \vediprova.
+% ============================================================
+
+\appendix
+\section{Dimostrazioni dei lemmi e delle proposizioni sul $\lambda$-calcolo}
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione del Lemma~\ref{lem:sost-perm}]\label{pf:sost-perm}
+Per induzione sulla lunghezza di $u$, distinguendo i sotto-casi della definizione di sostituzione semplice.
+\begin{itemize}
+    \item Se $u\in V$, distinguiamo due casi:
+    \begin{enumerate}
+        \item[i)] Se $u=x_i$ per qualche $i$, allora $u\sbl{\Sx}=t_i$. Detto $j$ l'indice tale che $\sigma(j)=i$, si ha $u=x_{\sigma(j)}$ e quindi, per definizione, $u\sbl{\Ssg}=t_{\sigma(j)}=t_i$.
+        \item[ii)] Se $u\neq x_i$ per ogni $i$, allora $u\neq x_{\sigma(j)}$ per ogni $j$ e dunque entrambe le sostituzioni danno $u$.
+    \end{enumerate}
+    \item Se $u=(w)v$, allora
+    \begin{align*}
+    u\sbl{\Sx}&=\bigl(w\sbl{\Sx}\bigr)\,v\sbl{\Sx},\\
+    u\sbl{\Ssg}&=\bigl(w\sbl{\Ssg}\bigr)\,v\sbl{\Ssg},
+    \end{align*}
+    e per ipotesi induttiva $w\sbl{\Sx}=w\sbl{\Ssg}$ e $v\sbl{\Sx}=v\sbl{\Ssg}$.
+    \item Se $u=\lambda x\,v$ abbiamo ancora due sottocasi:
+    \begin{enumerate}
+        \item[i)] Se $x=x_i$ per qualche $i$, sia $j$ tale che $\sigma(j)=i$, cosicché $x=x_{\sigma(j)}$. Allora
+        \[
+        u\sbl{\Sx}=\lambda x_i\,v',
+        \qquad
+        u\sbl{\Ssg}=\lambda x_{i}\,v'',
+        \]
+        dove $v'=v\sbl{\Sxi}$ e $v''$ è la sostituzione in $v$ delle sole coppie $t_{\sigma(m)}/x_{\sigma(m)}$ con $m\neq j$, cioè delle stesse coppie di $v'$ in ordine permutato. Per ipotesi induttiva $v'=v''$.
+        \item[ii)] Se $x\neq x_i$ per ogni $i$, allora $u\sbl{\Sx}=\lambda x\,v\sbl{\Sx}$ e $u\sbl{\Ssg}=\lambda x\,v\sbl{\Ssg}$, che coincidono per ipotesi induttiva. \qedhere
+    \end{enumerate}
+\end{itemize}
+\end{proof}
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione del Lemma~\ref{lem:sost-var-non-libere}]\label{pf:sost-var-non-libere}
+Per induzione sulla lunghezza di $v$.
+\begin{itemize}
+    \item Se $v$ è una variabile, deve essere $v=x_i$ oppure $v=z$ con $z\neq x_1,\dots,x_k,y_1,\dots,y_l$: infatti, se fosse $v=y_j$, $y_j$ sarebbe libera in $v$.
+    \begin{itemize}
+        \item Se $v=x_i$ allora $v\sbl{\Sx,\Sy}=t_i=v\sbl{\Sx}$.
+        \item Se $v=z$ allora $v\sbl{\Sx,\Sy}=v=v\sbl{\Sx}$.
+    \end{itemize}
+    \item Se $v=(v_1)v_2$ e $y_1,\dots,y_l$ non sono libere in $v$, allora non sono libere né in $v_1$ né in $v_2$. Posto $\mathbf S=\Sx$ e $\mathbf S'=\Sx,\Sy$, si ha
+    \begin{flalign*}
+    &v\sbl{\mathbf S'}=\bigl(v_1\sbl{\mathbf S'}\bigr)\,v_2\sbl{\mathbf S'}&\\
+    &\phantom{v\sbl{\mathbf S'}}=\bigl(v_1\sbl{\mathbf S}\bigr)\,v_2\sbl{\mathbf S}=v\sbl{\mathbf S}&
+    \end{flalign*}
+    per ipotesi induttiva.
+    \item Se $v=\lambda x\,w$:
+    \begin{itemize}
+        \item se $x=x_i$, si ha
+        \begin{flalign*}
+        &v\sbl{\Sx,\Sy}&\\
+        &\quad=\lambda x_i\,w\sbl{\Sxi,\Sy}&\\
+        &\quad=\lambda x_i\,w\sbl{\Sxi}&\\
+        &\quad=v\sbl{\Sx},&
+        \end{flalign*}
+        dove la seconda uguaglianza segue dall'ipotesi induttiva;
+        \item se $x=y_j$, si ha
+        \begin{flalign*}
+        &v\sbl{\Sx,\Sy}&\\
+        &\quad=\lambda y_j\,w\sbl{\Sx,\Syj}&\\
+        &\quad=\lambda y_j\,w\sbl{\Sx}&\\
+        &\quad=v\sbl{\Sx},&
+        \end{flalign*}
+        dove la seconda uguaglianza segue dall'ipotesi induttiva, poiché le $y_m$ con $m\neq j$ non sono libere in $w$;
+        \item se $x\neq x_1,\dots,x_k,y_1,\dots,y_l$, si ha
+        \begin{flalign*}
+        &v\sbl{\Sx,\Sy}=\lambda x\,w\sbl{\Sx,\Sy}&\\
+        &\phantom{v\sbl{\Sx,\Sy}}=\lambda x\,w\sbl{\Sx}=v\sbl{\Sx}&
+        \end{flalign*}
+        per ipotesi induttiva. \qedhere
+    \end{itemize}
+\end{itemize}
+\end{proof}
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione del Lemma~\ref{lem:sost-composta}]\label{pf:sost-composta}
+Per induzione sulla lunghezza di $v$.
+\begin{itemize}
+    \item Se $v$ è una variabile, si presenta uno dei tre casi seguenti:
+    \begin{enumerate}
+        \item[(1)] $v=x_i$. Allora $v\sbl{\Sx}\sbl{\Sy}=t_i\sbl{\Sy}=t_i$ per il Lemma~\ref{lem:sost-var-non-libere} (le $y_j$ non sono libere in $t_i$), e $v\sbl{\Sx,\Sy}=t_i$.
+        \item[(2)] $v=y_j$. Allora $v\sbl{\Sx}\sbl{\Sy}=y_j\sbl{\Sy}=u_j=v\sbl{\Sx,\Sy}$.
+        \item[(3)] $v=z$ con $z\neq x_1,\dots,x_k,y_1,\dots,y_l$. Allora entrambi i membri valgono $v$.
+    \end{enumerate}
+    \item Se $v=(v_1)v_2$, il risultato è immediato applicando l'ipotesi induttiva a $v_1$ e $v_2$:
+    \begin{flalign*}
+    &v\sbl{\Sx}\sbl{\Sy}&\\
+    &\quad=\bigl(v_1\sbl{\Sx}\sbl{\Sy}\bigr)\,v_2\sbl{\Sx}\sbl{\Sy}&\\
+    &\quad=\bigl(v_1\sbl{\Sx,\Sy}\bigr)\,v_2\sbl{\Sx,\Sy}&\\
+    &\quad=v\sbl{\Sx,\Sy}.&
+    \end{flalign*}
+    \item Se $v=\lambda x\,w$, si presenta uno dei tre casi seguenti:
+    \begin{enumerate}
+        \item[(1)] $x=x_i$. Allora
+        \begin{flalign*}
+        &v\sbl{\Sx}\sbl{\Sy}&\\
+        &\quad=\lambda x_i\,w\sbl{\Sxi}\sbl{\Sy}&\\
+        &\quad=\lambda x_i\,w\sbl{\Sxi,\Sy}&\\
+        &\quad=v\sbl{\Sx,\Sy}&
+        \end{flalign*}
+        per ipotesi induttiva.
+        \item[(2)] $x=y_j$. Allora
+        \begin{flalign*}
+        &v\sbl{\Sx}\sbl{\Sy}&\\
+        &\quad=\lambda y_j\,w\sbl{\Sx}\sbl{\Syj}&\\
+        &\quad=\lambda y_j\,w\sbl{\Sx,\Syj}&\\
+        &\quad=v\sbl{\Sx,\Sy}&
+        \end{flalign*}
+        per ipotesi induttiva.
+        \item[(3)] $x\neq x_1,\dots,x_k,y_1,\dots,y_l$. Allora
+        \begin{flalign*}
+        &v\sbl{\Sx}\sbl{\Sy}&\\
+        &\quad=\lambda x\,w\sbl{\Sx}\sbl{\Sy}&\\
+        &\quad=\lambda x\,w\sbl{\Sx,\Sy}&\\
+        &\quad=v\sbl{\Sx,\Sy}&
+        \end{flalign*}
+        per ipotesi induttiva. \qedhere
+    \end{enumerate}
+\end{itemize}
+\end{proof}
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione del Lemma~\ref{lem:sost-rinomina}]\label{pf:sost-rinomina}
+Per induzione sulla lunghezza di $u$.
+\begin{itemize}
+    \item Se $u$ è una variabile, per ipotesi non può essere una $y_i$, quindi:
+    \begin{itemize}
+        \item se $u=x_i$: $u\sbl{\Sr}\sbl{\Sty}=y_i\sbl{\Sty}=t_i=u\sbl{\Sx}$;
+        \item se $u=z\neq x_1,\dots,x_k,y_1,\dots,y_k$: entrambi i membri valgono $u$.
+    \end{itemize}
+    \item Se $u=(u_1)u_2$, le $y_i$ non compaiono né in $u_1$ né in $u_2$, e il risultato segue dall'ipotesi induttiva:
+    \begin{flalign*}
+    &u\sbl{\Sr}\sbl{\Sty}&\\
+    &\quad=\bigl(u_1\sbl{\Sr}\sbl{\Sty}\bigr)\,u_2\sbl{\Sr}\sbl{\Sty}&\\
+    &\quad=\bigl(u_1\sbl{\Sx}\bigr)\,u_2\sbl{\Sx}=u\sbl{\Sx}.&
+    \end{flalign*}
+    \item Se $u=\lambda x\,w$, si ha $x\notin\{y_1,\dots,y_k\}$ essendo $y_i\notin\mathrm{BV}(u)$. Allora:
+    \begin{itemize}
+        \item se $x=x_i$:
+        \begin{flalign*}
+        &u\sbl{\Sr}\sbl{\Sty}&\\
+        &\quad=\lambda x_i\,w\sbl{\Sri}\sbl{\Sty}&\\
+        &\quad=\lambda x_i\,w\sbl{\Sri}\sbl{\Styi}&\\
+        &\quad=\lambda x_i\,w\sbl{\Sxi}&\\
+        &\quad=u\sbl{\Sx}.&
+        \end{flalign*}
+        La seconda uguaglianza segue dal Lemma~\ref{lem:sost-var-non-libere}, perché $y_i$ non è libera in $w\sbl{\Sri}$ (che contiene solo le $y_m$ con $m\neq i$); la terza è l'ipotesi induttiva;
+        \item se $x\neq x_1,\dots,x_k$:
+        \begin{flalign*}
+        &u\sbl{\Sr}\sbl{\Sty}=\lambda x\,w\sbl{\Sr}\sbl{\Sty}&\\
+        &\phantom{u\sbl{\Sr}\sbl{\Sty}}=\lambda x\,w\sbl{\Sx}=u\sbl{\Sx}&
+        \end{flalign*}
+        per ipotesi induttiva. \qedhere
+    \end{itemize}
+\end{itemize}
+\end{proof}
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione della Proposizione~\ref{prop:alpha-equiv}]\label{pf:alpha-equiv}
+Per induzione sulla lunghezza di $u$.
+\begin{enumerate}
+    \item[(1)] \emph{Riflessività} $u\equiv_\alpha u$.
+    \begin{enumerate}
+        \item[a)] Se $u$ è una variabile: riflessività dell'uguaglianza.
+        \item[b)] Se $u=(w)v$: per ipotesi induttiva $w\equiv_\alpha w$ e $v\equiv_\alpha v$.
+        \item[c)] Se $u=\lambda x\,v$: per ipotesi induttiva $v\sbl{y/x}\equiv_\alpha v\sbl{y/x}$ per ogni $y$.
+    \end{enumerate}
+
+    \item[(2)] \emph{Simmetria} $u\equiv_\alpha u' \Rightarrow u'\equiv_\alpha u$.
+    \begin{enumerate}
+        \item[a)] Se $u$ è una variabile: $u=u'$ implica $u'=u$.
+        \item[b)] Se $u=(w)v$: allora $u'=(w')v'$ con $w\equiv_\alpha w'$ e $v\equiv_\alpha v'$; per ipotesi induttiva $w'\equiv_\alpha w$ e $v'\equiv_\alpha v$, dunque $u'\equiv_\alpha u$.
+        \item[c)] Se $u=\lambda x\,v$: allora $u'=\lambda x'\,v'$ con $v\sbl{y/x}\equiv_\alpha v'\sbl{y/x'}$ per ogni $y$ salvo un numero finito; per ipotesi induttiva $v'\sbl{y/x'}\equiv_\alpha v\sbl{y/x}$ per gli stessi $y$, dunque $u'\equiv_\alpha u$.
+    \end{enumerate}
+
+    \item[(3)] \emph{Transitività} $u\equiv_\alpha u'$ e $u'\equiv_\alpha u'' \Rightarrow u\equiv_\alpha u''$.
+    \begin{enumerate}
+        \item[a)] Se $u$ è una variabile: $u=u'$ e $u'=u''$ implicano $u=u''$.
+        \item[b)] Se $u=(w)v$: allora $u'=(w')v'$, $u''=(w'')v''$ con $w\equiv_\alpha w'\equiv_\alpha w''$ e $v\equiv_\alpha v'\equiv_\alpha v''$. Per ipotesi induttiva $w\equiv_\alpha w''$ e $v\equiv_\alpha v''$, dunque $u\equiv_\alpha u''$.
+        \item[c)] Se $u=\lambda x\,v$: allora $u'=\lambda x'\,v'$ e $u''=\lambda x''\,v''$, con
+        \[
+        v\sbl{y/x}\equiv_\alpha v'\sbl{y/x'}
+        \qquad\text{e}\qquad
+        v'\sbl{y/x'}\equiv_\alpha v''\sbl{y/x''}
+        \]
+        per ogni $y$ fuori da due insiemi finiti. Fuori dall'unione di questi (ancora finita), l'ipotesi induttiva dà $v\sbl{y/x}\equiv_\alpha v''\sbl{y/x''}$, cioè $u\equiv_\alpha u''$. \qedhere
+    \end{enumerate}
+\end{enumerate}
+\end{proof}
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione del Lemma~\ref{lem:alpha-fv}]\label{pf:alpha-fv}
+Per induzione sulla lunghezza di $u$ (la dimostrazione usa solo la definizione di $\equiv_\alpha$).
+\begin{itemize}
+    \item Se $u$ è una variabile, $u'=u$.
+    \item Se $u=(w)v$, allora $u'=(w')v'$ con $w\equiv_\alpha w'$, $v\equiv_\alpha v'$, e la tesi segue dall'ipotesi induttiva e da $\mathrm{FV}((w)v)=\mathrm{FV}(w)\cup\mathrm{FV}(v)$.
+    \item Se $u=\lambda x\,v$, allora $u'=\lambda x'\,v'$ con $v\sbl{y/x}\equiv_\alpha v'\sbl{y/x'}$ per ogni $y$ salvo un numero finito. Poiché $v\sbl{y/x}$ ha la stessa lunghezza di $v$ (e $v'\sbl{y/x'}$ quella di $v'$), per ipotesi induttiva $|v|=|v'|$, dunque $|u|=|u'|$, e inoltre $\mathrm{FV}(v\sbl{y/x})=\mathrm{FV}(v'\sbl{y/x'})$. Scegliamo $y$ fuori da $\mathrm{FV}(v)\cup\mathrm{FV}(v')$ e dall'insieme finito di eccezioni. Allora
+    \[
+    \mathrm{FV}(v)\setminus\{x\}=\mathrm{FV}(v\sbl{y/x})\setminus\{y\},
+    \qquad
+    \mathrm{FV}(v')\setminus\{x'\}=\mathrm{FV}(v'\sbl{y/x'})\setminus\{y\},
+    \]
+    e i secondi membri coincidono, cioè $\mathrm{FV}(u)=\mathrm{FV}(u')$. \qedhere
+\end{itemize}
+\end{proof}
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione della Proposizione~\ref{prop:alpha-sost-ipotesi}]\label{pf:alpha-sost-ipotesi}
+Per il Lemma~\ref{lem:alpha-fv}, $u$ e $u'$ hanno le stesse variabili libere. Non è restrittivo supporre che esse siano esattamente $x_1,\dots,x_k$: se fossero $x_1,\dots,x_l$ con $l<k$, per il Lemma~\ref{lem:sost-var-non-libere} si avrebbe
+\[
+u\sbl{\Sx}=u\sbl{t_1/x_1,\dots,t_l/x_l}
+\]
+e lo stesso per $u'$. Procediamo per induzione sulla lunghezza di $u$.
+\begin{itemize}
+    \item Se $u$ è una variabile, $u\equiv_\alpha u'$ significa $u=u'$, da cui la tesi.
+    \item Se $u=(w)v$, allora $u'=(w')v'$ con $w\equiv_\alpha w'$ e $v\equiv_\alpha v'$. Per ipotesi induttiva
+    \[
+    w\sbl{\Sx}\equiv_\alpha w'\sbl{\Sx},
+    \qquad
+    v\sbl{\Sx}\equiv_\alpha v'\sbl{\Sx},
+    \]
+    e quindi, per definizione di $\equiv_\alpha$, la tesi.
+    \item Se $u=\lambda x\,v$, allora $u'=\lambda x'\,v'$ con $v\sbl{y/x}\equiv_\alpha v'\sbl{y/x'}$ per ogni $y$ salvo un numero finito. Poiché $x_1,\dots,x_k$ sono libere in $u,u'$, si ha $x,x'\neq x_i$. Quindi
+    \[
+    u\sbl{\Sx}=\lambda x\,v\sbl{\Sx},
+    \qquad
+    u'\sbl{\Sx}=\lambda x'\,v'\sbl{\Sx}.
+    \]
+    Per definizione di $\equiv_\alpha$ basta mostrare che
+    \[
+    v\sbl{\Sx}\sbl{y/x}\equiv_\alpha v'\sbl{\Sx}\sbl{y/x'}
+    \]
+    per ogni $y$ salvo un numero finito. Le variabili $x,x'$ non sono libere in $t_1,\dots,t_k$ per ipotesi (sono legate in $u,u'$). Scegliamo $y\neq x_1,\dots,x_k$ e $y$ non libera in $t_1,\dots,t_k$ (esclusi finiti valori). Dal Lemma~\ref{lem:sost-composta} e dal Lemma~\ref{lem:sost-perm} si ha
+    \begin{flalign*}
+    &v\sbl{\Sx}\sbl{y/x}=v\sbl{\Sx,y/x}&\\
+    &\phantom{v\sbl{\Sx}\sbl{y/x}}=v\sbl{y/x,\Sx}=v\sbl{y/x}\sbl{\Sx},&
+    \end{flalign*}
+    dove l'ultima uguaglianza usa ancora il Lemma~\ref{lem:sost-composta} (perché $x$ non è libera nei $t_i$, e $y\neq x_i$), e analogamente per $v'$ e $x'$. Poiché $v\sbl{y/x}\equiv_\alpha v'\sbl{y/x'}$ per quasi ogni $y$ e $v\sbl{y/x}$ è più corto di $u$ (le variabili legate di questi termini sono tra quelle di $u,u'$, quindi non libere nei $t_i$), l'ipotesi induttiva dà
+    \[
+    v\sbl{y/x}\sbl{\Sx}\equiv_\alpha v'\sbl{y/x'}\sbl{\Sx}.
+    \]
+    Per le uguaglianze precedenti questa è la relazione richiesta, quindi la tesi. \qedhere
+\end{itemize}
+\end{proof}
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione della Proposizione~\ref{prop:alpha-contesto}]\label{pf:alpha-contesto}
+La riflessività è la Proposizione~\ref{prop:alpha-equiv}.
+\begin{enumerate}
+    \item[(1)] Supponiamo $u\equiv_\alpha u'$; dobbiamo mostrare $\lambda x\,u\equiv_\alpha\lambda x\,u'$, cioè $u\sbl{y/x}\equiv_\alpha u'\sbl{y/x}$ per ogni $y$ salvo un numero finito. Se $y\notin\mathrm{BV}(u)\cup\mathrm{BV}(u')$, nessuna variabile libera di $y$ (cioè $y$ stessa) è legata in $u,u'$, e la Proposizione~\ref{prop:alpha-sost-ipotesi} (con $k=1$, $t_1=y$) dà $u\sbl{y/x}\equiv_\alpha u'\sbl{y/x}$. Le eccezioni sono quindi al più le variabili di $\mathrm{BV}(u)\cup\mathrm{BV}(u')$, un insieme finito.
+    \item[(2)] Se $u\equiv_\alpha u'$ e $v\equiv_\alpha v'$, allora $(u)v\equiv_\alpha(u')v'$ per il punto b) della definizione di $\equiv_\alpha$. \qedhere
+\end{enumerate}
+\end{proof}
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione del Lemma~\ref{lem:contesto-sost}]\label{pf:contesto-sost}
+Per induzione sulla lunghezza di $u$.
+\begin{itemize}
+    \item Se $u$ è una variabile:
+    \begin{itemize}
+        \item se $u\neq x_1,\dots,x_k$, allora $u\sbl{\Sx}=u=u\sbl{\Sxp}$, e $u\,\rho\,u$ perché $\rho$ è riflessiva;
+        \item se $u=x_i$, allora $u\sbl{\Sx}=t_i$ e $u\sbl{\Sxp}=t'_i$, e $t_i\,\rho\,t'_i$ per ipotesi.
+    \end{itemize}
+    \item Se $u=(w)v$, per ipotesi induttiva
+    \[
+    w\sbl{\Sx}\,\rho\,w\sbl{\Sxp},
+    \qquad
+    v\sbl{\Sx}\,\rho\,v\sbl{\Sxp},
+    \]
+    e poiché $\rho$ passa al contesto
+    \begin{flalign*}
+    &\bigl(w\sbl{\Sx}\bigr)\,v\sbl{\Sx}&\\
+    &\quad\rho\ \bigl(w\sbl{\Sxp}\bigr)\,v\sbl{\Sxp},&
+    \end{flalign*}
+    cioè $u\sbl{\Sx}\,\rho\,u\sbl{\Sxp}$.
+    \item Se $u=\lambda x\,v$ con $x\neq x_1,\dots,x_k$, allora $u\sbl{\Sx}=\lambda x\,v\sbl{\Sx}$. Per ipotesi induttiva $v\sbl{\Sx}\,\rho\,v\sbl{\Sxp}$ e, poiché $\rho$ passa al contesto, $\lambda x\,v\sbl{\Sx}\,\rho\,\lambda x\,v\sbl{\Sxp}$, cioè la tesi.
+    \item Se $u=\lambda x_i\,v$, allora $u\sbl{\Sx}=\lambda x_i\,v\sbl{\Sxi}$. Per ipotesi induttiva
+    \[
+    v\sbl{\Sxi}\,\rho\,v\sbl{\Sxpi},
+    \]
+    e poiché $\rho$ passa al contesto si ottiene $\lambda x_i\,v\sbl{\Sxi}\,\rho\,\lambda x_i\,v\sbl{\Sxpi}$, cioè $u\sbl{\Sx}\,\rho\,u\sbl{\Sxp}$. \qedhere
+\end{itemize}
+\end{proof}
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione della Proposizione~\ref{prop:alpha-sost-termini}]\label{pf:alpha-sost-termini}
+Per la Proposizione~\ref{prop:alpha-contesto} la relazione $\equiv_\alpha$ passa al contesto; l'affermazione è allora il Lemma~\ref{lem:contesto-sost} applicato a $\rho={\equiv_\alpha}$.
+\end{proof}
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione del Lemma~\ref{lem:alpha-rinomina}]\label{pf:alpha-rinomina}
+Dato che $y$ non compare in $u$, per il Lemma~\ref{lem:sost-rinomina} (con $k=1$) si ha, per ogni variabile $z$,
+\[
+u\sbl{z/x}=u\sbl{y/x}\sbl{z/y}.
+\]
+Applicando il punto c) della definizione di $\equiv_\alpha$ con $v=u$, $x'=y$ e $v'=u\sbl{y/x}$, la condizione richiesta diventa $u\sbl{z/x}\equiv_\alpha u\sbl{y/x}\sbl{z/y}$, che vale (con uguaglianza) per ogni $z$. Quindi $\lambda x\,u\equiv_\alpha\lambda y\,u\sbl{y/x}$.
+\end{proof}
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione del Lemma~\ref{lem:alpha-non-legate}]\label{pf:alpha-non-legate}
+Per induzione sulla lunghezza di $t$.
+\begin{itemize}
+    \item Se $t$ è una variabile, $t'=t$: infatti $t\equiv_\alpha t$ e in $t$ nessuna variabile è legata.
+    \item Se $t=(v)u$, per ipotesi induttiva esistono $v'\equiv_\alpha v$ e $u'\equiv_\alpha u$ in cui $x_1,\dots,x_k$ non sono legate. Per definizione di $\equiv_\alpha$, $t\equiv_\alpha(v')u'$ e in $(v')u'$ le $x_i$ non sono legate: si prende $t'=(v')u'$.
+    \item Se $t=\lambda x\,u$, per ipotesi induttiva esiste $u'\equiv_\alpha u$ in cui $x_1,\dots,x_k$ non sono legate. Scegliamo una variabile $y\neq x_1,\dots,x_k$ che non compare in $u'$ (possibile, perché $V$ è infinito). Poiché $\equiv_\alpha$ passa al contesto (Proposizione~\ref{prop:alpha-contesto}), $\lambda x\,u\equiv_\alpha\lambda x\,u'$, e per il Lemma~\ref{lem:alpha-rinomina}, $\lambda x\,u'\equiv_\alpha\lambda y\,u'\sbl{y/x}$. Per transitività, $t\equiv_\alpha t':=\lambda y\,u'\sbl{y/x}$. In $t'$ le $x_i$ non sono legate: la sostituzione $\sbl{y/x}$ non introduce nuovi $\lambda$ e $y\neq x_i$. \qedhere
+\end{itemize}
+\end{proof}
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione dei Lemmi~\ref{lem:S-var-non-libere}, \ref{lem:S-composta} e \ref{lem:S-rinomina}]\label{pf:S-lemmi}
+Sono i Lemmi~\ref{lem:sost-var-non-libere}, \ref{lem:sost-composta} e \ref{lem:sost-rinomina} per la sostituzione con rinomina. Per il Lemma~\ref{lem:alpha-non-legate} si scelgono rappresentanti dei termini coinvolti le cui variabili legate non siano né tra le $x_i$, $y_j$ né libere in uno qualsiasi dei termini coinvolti. Per tali rappresentanti $\sbq{\cdot}$ coincide con $\sbl{\cdot}$, e il risultato segue dal corrispondente lemma sulla sostituzione semplice; poiché, per la Proposizione~\ref{prop:alpha-sost-ipotesi} e la Proposizione~\ref{prop:alpha-sost-termini}, il risultato di $\sbq{\cdot}$ è ben definito a meno di $\equiv_\alpha$, si ottiene la tesi per tutti i rappresentanti.
+\end{proof}
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione del Lemma~\ref{lem:S-doppia}]\label{pf:S-doppia}
+La seconda parte segue dalla prima e dal Lemma~\ref{lem:S-composta}: se le $y_j$ non sono libere nei termini $a_i$, si ha $u\sbq{\Sa,\Sbp}\equiv_\alpha u\sbq{\Sa}\sbq{\Sbp}$.
+
+Dimostriamo la prima parte per induzione su $u$. Il caso $u$ variabile (esaminando i casi $u=x_i$, $u=y_j$ e $u$ diversa da tutte) e il caso $u=(w)v$ sono immediati.
+
+Sia $u=\lambda z\,v$. Si scelgono rappresentanti di $u,a_1,\dots,a_k,b_1,\dots,b_l$ le cui variabili legate non siano né $x_1,\dots,x_k,y_1,\dots,y_l$ né variabili libere di $u,a_1,\dots,a_k,b_1,\dots,b_l$. Allora la sostituzione con rinomina coincide con quella semplice e
+\begin{flalign*}
+&u\sbq{\Sb}\sbq{\Sa}&\\
+&\quad=\lambda z\,v\sbl{\Sb}\sbl{\Sa}&\\
+&\quad=\lambda z\,v\sbq{\Sb}\sbq{\Sa}.&
+\end{flalign*}
+Per ipotesi induttiva
+\[
+v\sbq{\Sb}\sbq{\Sa}\equiv_\alpha v\sbq{\Sa,\Sbp},
+\]
+e per la scelta dei rappresentanti il secondo membro è $v\sbl{\Sa,\Sbp}$. Infatti
+\[
+b'_j\equiv_\alpha b_j\sbq{\Sa}\equiv_\alpha b_j\sbl{\Sa},
+\]
+quindi le variabili libere dei $b'_j$ non sono legate in $v$. Dunque
+\begin{flalign*}
+&u\sbq{\Sb}\sbq{\Sa}&\\
+&\quad\equiv_\alpha\lambda z\,v\sbl{\Sa,\Sbp}&\\
+&\quad\equiv_\alpha(\lambda z\,v)\sbl{\Sa}\sbl{\Sbp}&\\
+&\quad\equiv_\alpha u\sbq{\Sa,\Sbp},&
+\end{flalign*}
+dove la seconda relazione segue dal Lemma~\ref{lem:sost-composta} (le variabili $y_j$ non sono libere nei termini $a_i$ dopo la scelta dei rappresentanti).
+\end{proof}

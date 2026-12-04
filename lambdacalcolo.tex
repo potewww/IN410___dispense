@@ -1,3 +1,53 @@
+
+% ============================================================
+% CORPO
+% ============================================================
+
+\subsection{I $\lambda$-termini}
+
+Definiamo i termini del $\lambda$-calcolo come parole finite formate a partire da un alfabeto infinito numerabile $V$ (detto insieme delle \emph{variabili}) e dai simboli $(, ), \lambda$, applicando un numero finito di volte le seguenti regole:
+\begin{enumerate}
+    \item una variabile è un termine del $\lambda$-calcolo: se $x \in V$ allora $x \in \Lambda$;
+    \item se $t$ ed $u$ sono termini allora $(t)u$ è un termine, ovvero se $t, u \in \Lambda$ allora $(t)u \in \Lambda$;
+    \item se $x$ è una lettera e $t$ un termine allora $\lambda x\,t$ è un termine, ovvero se $x \in V$ e $t \in \Lambda$ allora $\lambda x\,t \in \Lambda$.
+\end{enumerate}
+
+Diamo ora una definizione più rigorosa che ha il vantaggio di essere utilizzabile come schema induttivo (detta anche \emph{induzione strutturale}) nella dimostrazione di proprietà dei $\lambda$-termini:
+
+\begin{defi}[$\lambda$-termini]
+Siano $x,y,z\dots \in V$ un insieme numerabile (detto insieme delle variabili) e sia:
+\[
+\begin{cases}
+\Lambda_0 = V \\
+\Lambda_{n+1} = \Lambda_n \cup \mathrm{Abstractions}_n \cup \mathrm{Applications}_n
+\end{cases}
+\]
+dove
+\[
+\mathrm{Abstractions}_n := \{\lambda x\,t \mid x \in V, t \in \Lambda_n\}
+\qquad\text{e}\qquad
+\mathrm{Applications}_n := \{(t)u \mid t, u \in \Lambda_n\}
+\]
+per ogni $n \in \mathbb{N}$. Poniamo allora $\Lambda$ l'insieme dei $\lambda$-termini:
+\[
+\Lambda = \bigcup_{n=0}^{\infty} \Lambda_n.
+\]
+\end{defi}
+
+\begin{exam}
+$\lambda$-termini: $y$, $(x)y$, $\lambda x(x)y$ e $(\lambda y\,y)\lambda x\,(x)y$.
+\end{exam}
+
+Il termine $(u)t$ è detto ``l'applicazione di $u$ a $t$''; nel caso in cui non si crei ambiguità verrà denotato anche con $ut$. Inoltre si scriverà $ut_1\dots t_k$ o $(u)t_1\dots t_k$ per $(\dots(((u)t_1)t_2)\dots)t_k$, con la convenzione che per $k=0$ si ha $(u)t_1\dots t_k = u$. Nel seguito con $x,y,z\dots$ indicheremo variabili e con $t,u,v,w\dots$ i $\lambda$-termini.
+
+\begin{rema}
+Dal momento che i $\lambda$-termini sono sequenze finite dei simboli ``$(, ), \lambda$'' e delle variabili, è ovvio cosa significa che una variabile occorre in un termine.
+\end{rema}
+
+\subsection{Variabili libere e legate}
+
+Precisiamo ora cosa si intende per occorrenza libera.
+
 \begin{defi}[Occorrenza libera]
 Dato un termine $t\in\Lambda$ definiamo induttivamente sulla lunghezza di $t$ le occorrenze libere della variabile $x$ in $t$:
 \begin{itemize}
@@ -41,8 +91,6 @@ Un $\lambda$-termine senza variabili libere è detto \emph{chiuso}.
 
 Ad esempio è chiuso il $\lambda$-termine $\lambda x\lambda y\,(x)y$.
 
-Accanto alla definizione di ``occorrenze libere di una variabile in un $\lambda$-termine'', è opportuno dare la definizione di ``occorrenza di un $\lambda$-termine $t$ in un $\lambda$-termine $u$''.
-
 \begin{defi}[Sottotermine]
 Dato un termine $t$ si definisce induttivamente l'insieme di termini che occorrono in $t$:
 \begin{itemize}
@@ -55,140 +103,264 @@ Sia dato allora un termine $v$, si dirà che $v$ è un \emph{sottotermine} di $t
 
 Il significato di ``occorrenza di $t$ in $u$'' è assunto come intuitivamente chiaro: per esempio ci sono due occorrenze di $(x)y$ in $((x)y)\lambda x\,(x)y$.
 
+\subsection{Sostituzione semplice}
+
 \begin{defi}[Sostituzione semplice]
-Siano $u,t_1,\dots,t_k\in\Lambda$ e $x_1,\dots,x_k\in V$, tali che $x_i\neq x_j$ se $i\neq j$. Il risultato della sostituzione di $t_i$ ad ogni occorrenza libera di $x_i$ in $u$ è il $\lambda$-termine $u\langle t_1/x_1,\dots,t_k/x_k\rangle$ definito, per induzione sulla lunghezza di $u$, come segue:
+Siano $u,t_1,\dots,t_k\in\Lambda$ e $x_1,\dots,x_k\in V$, tali che $x_i\neq x_j$ se $i\neq j$. Il risultato della sostituzione di $t_i$ ad ogni occorrenza libera di $x_i$ in $u$ è il $\lambda$-termine $u\sbl{\Sx}$ definito, per induzione sulla lunghezza di $u$, come segue:
 \begin{itemize}
     \item se $u\in V$ allora distinguiamo due casi:
     \begin{enumerate}
-        \item[i)] Se $u=x_i$ per qualche $1\le i\le k$ allora $u\langle t_1/x_1,\dots,t_k/x_k\rangle=t_i$;
-        \item[ii)] Se $u\neq x_i$ per ogni $1\le i\le k$ allora $u\langle t_1/x_1,\dots,t_k/x_k\rangle=u$;
+        \item[i)] se $u=x_i$ per qualche $1\le i\le k$ allora $u\sbl{\Sx}=t_i$;
+        \item[ii)] se $u\neq x_i$ per ogni $1\le i\le k$ allora $u\sbl{\Sx}=u$;
     \end{enumerate}
-    \item Se $u=(w)v$, allora
+    \item se $u=(w)v$, allora
     \[
-    u\langle t_1/x_1,\dots,t_k/x_k\rangle=(w\langle t_1/x_1,\dots,t_k/x_k\rangle)\,v\langle t_1/x_1,\dots,t_k/x_k\rangle;
+    u\sbl{\Sx}=\bigl(w\sbl{\Sx}\bigr)\,v\sbl{\Sx};
     \]
-    \item Se $u=\lambda x\,v$ abbiamo ancora due sottocasi:
+    \item se $u=\lambda x\,v$ abbiamo ancora due sottocasi:
     \begin{enumerate}
-        \item[i)] se $x=x_i$ per qualche $1\le i\le k$
+        \item[i)] se $x=x_i$ per qualche $1\le i\le k$ allora
         \[
-        u\langle t_1/x_1,\dots,t_k/x_k\rangle=\lambda x_i\,v'
-        \quad\text{dove}\quad
-        v'=v\langle t_1/x_1,\dots,t_{i-1}/x_{i-1},t_{i+1}/x_{i+1},\dots,t_k/x_k\rangle;
+        u\sbl{\Sx}=\lambda x_i\,v',
+        \]
+        dove
+        \[
+        v'=v\sbl{\Sxi};
         \]
         \item[ii)] se $x\neq x_i$ per ogni $1\le i\le k$ allora
         \[
-        u\langle t_1/x_1,\dots,t_k/x_k\rangle=\lambda x\,w
-        \quad\text{dove}\quad
-        w=v\langle t_1/x_1,\dots,t_k/x_k\rangle.
+        u\sbl{\Sx}=\lambda x\,w,
+        \]
+        dove
+        \[
+        w=v\sbl{\Sx}.
         \]
     \end{enumerate}
 \end{itemize}
+\end{defi}
+
+\begin{lemm}[Indipendenza dall'ordine]\label{lem:sost-perm}
+Il risultato della sostituzione semplice resta inalterato se viene modificato l'ordine delle variabili: per ogni permutazione $\sigma$ degli indici $\{1,\dots,k\}$ si ha
+\begin{multline*}
+u\sbl{\Sx}\\
+=u\sbl{\Ssg}.
+\end{multline*}
+\end{lemm}
+\vediprova{sost-perm}
+
+\begin{defi}[Sostituibilità]
+Un termine $t$ si dice \emph{liberamente sostituibile} al posto di $x$ in $u$ se e soltanto se ogni occorrenza libera delle variabili in $t$ resta libera in $u\sbl{t/x}$.
+\end{defi}
+
+Ad esempio, il termine $t=y$ non è liberamente sostituibile in $u=\lambda y\,((z)x)x$ al posto di $x$, perché in $u\sbl{t/x}=\lambda y\,((z)y)y$ la variabile $y$, che in $t$ era libera, risulterebbe legata.
+
+\begin{lemm}\label{lem:sost-var-non-libere}
+Siano $v,t_1,\dots,t_k,u_1,\dots,u_l$ dei $\lambda$-termini, e $x_1,\dots,x_k,y_1,\dots,y_l$ delle variabili distinte. Se $y_1,\dots,y_l$ non sono libere in $v$, si ha:
+\begin{multline*}
+v\sbl{\Sx,\Sy}\\
+=v\sbl{\Sx}.
+\end{multline*}
+\end{lemm}
+\vediprova{sost-var-non-libere}
+
+\begin{lemm}\label{lem:sost-composta}
+Siano $v,t_1,\dots,t_k,u_1,\dots,u_l$ dei $\lambda$-termini, e $x_1,\dots,x_k,y_1,\dots,y_l$ delle variabili distinte. Se $y_1,\dots,y_l$ non sono libere in $t_1,\dots,t_k$, si ha:
+\begin{multline*}
+v\sbl{\Sx}\sbl{\Sy}\\
+=v\sbl{\Sx,\Sy}.
+\end{multline*}
+\end{lemm}
+\vediprova{sost-composta}
+
+\begin{lemm}\label{lem:sost-rinomina}
+Siano $u,t_1,\dots,t_k$ dei $\lambda$-termini e $\{x_1,\dots,x_k\}$, $\{y_1,\dots,y_k\}$ due insiemi di variabili distinte. Se le $y_i$ $(1\le i\le k)$ non compaiono in $u$ (ovvero $y_i\notin \mathrm{FV}(u)\cup\mathrm{BV}(u)$) si ha:
+\begin{multline*}
+u\sbl{\Sr}\sbl{\Sty}\\
+=u\sbl{\Sx}.
+\end{multline*}
+\end{lemm}
+\vediprova{sost-rinomina}
+
+\subsection{$\alpha$-equivalenza}
+
+L'insieme $\Lambda$ dei $\lambda$-termini è il principale oggetto di studio del $\lambda$-calcolo; in questa sezione vogliamo introdurre una partizione in classi di equivalenza dell'insieme $\Lambda$. L'$\alpha$-equivalenza, denotata con $\equiv_\alpha$, è una relazione di equivalenza sull'insieme dei $\lambda$-termini.
+
+\begin{rema}
+Ricordiamo che una relazione $R$ su un insieme $E$ si dice di equivalenza se soddisfa le tre seguenti proprietà:
+\begin{itemize}
+    \item $R$ è \emph{riflessiva}, cioè per ogni $a\in E$ si ha $a\,R\,a$;
+    \item $R$ è \emph{simmetrica}, cioè se $a\,R\,b$, allora $b\,R\,a$, per ogni $a,b\in E$;
+    \item $R$ è \emph{transitiva}, cioè se $a\,R\,b$ e $b\,R\,c$, allora $a\,R\,c$, per ogni $a,b,c\in E$.
+\end{itemize}
+\end{rema}
+
+Intuitivamente $u\equiv_\alpha u'$ significa che $u'$ è ottenuto da $u$ rinominando le variabili legate di $u$; in altre parole, si ha $u\equiv_\alpha u'$ se e soltanto se $u$ e $u'$ sono costruite con la stessa sequenza di regole sintattiche (hanno stesso albero sintattico), le stesse occorrenze libere delle stesse variabili e se ogni $\lambda$ lega occorrenze di variabili di $u$ e $u'$ che si trovano nella stessa posizione dell'albero sintattico.
+
+Formalmente si definisce la relazione binaria $u\equiv_\alpha u'$ su $\Lambda$, per induzione sulla lunghezza di $u$, secondo lo schema seguente:
+
+\begin{defi}[$\alpha$-equivalenza]
+Dati $u,u'\in\Lambda$
+\begin{enumerate}
+    \item[a)] Se $u$ è una variabile, allora si ha $u\equiv_\alpha u'$ se e soltanto se $u=u'$;
+    \item[b)] Se $u=(w)v$, allora si ha $u\equiv_\alpha u'$ se e soltanto se $u'=(w')v'$, con $v\equiv_\alpha v'$ e $w\equiv_\alpha w'$;
+    \item[c)] Se $u=\lambda x\,v$, allora si ha $u\equiv_\alpha u'$ se e soltanto se $u'=\lambda x'\,v'$, con $v\sbl{y/x}\equiv_\alpha v'\sbl{y/x'}$ per ogni variabile $y$ salvo un numero finito.
+\end{enumerate}
 \end{defi}
 
 \begin{rema}
-Il risultato della sostituzione, appena definita, resta inalterato se viene modificato l'ordine delle variabili.
+$v\sbl{y/x}$ ha la stessa lunghezza di $v$ (lo si dimostra facilmente per induzione) e, quindi, è più corto di $u$. Ne deriva che anche il terzo caso della definizione per induzione è corretto.
 \end{rema}
 
-Più formalmente, per ogni permutazione $\sigma$ degli indici $\{1,\dots,k\}$ delle variabili da sostituire si ha che:
+\begin{prop}\label{prop:alpha-equiv}
+La relazione $\equiv_\alpha$ è una relazione di equivalenza.
+\end{prop}
+\vediprova{alpha-equiv}
+
+\begin{lemm}\label{lem:alpha-fv}
+Se $u\equiv_\alpha u'$, allora $u$ e $u'$ hanno la stessa lunghezza e le stesse variabili libere.
+\end{lemm}
+\vediprova{alpha-fv}
+
+\begin{prop}\label{prop:alpha-sost-ipotesi}
+Siano $u,u',t_1,\dots,t_k$ dei $\lambda$-termini e $x_1,\dots,x_k$ delle variabili distinte. Se $u\equiv_\alpha u'$ e se nessuna variabile libera di $t_1,\dots,t_k$ è legata in $u,u'$, allora:
 \[
-u\langle t_1/x_1,\dots,t_k/x_k\rangle=u\langle t_{\sigma(1)}/x_{\sigma(1)},\dots,t_{\sigma(k)}/x_{\sigma(k)}\rangle.
+u\sbl{\Sx}\equiv_\alpha u'\sbl{\Sx}.
 \]
+\end{prop}
+\vediprova{alpha-sost-ipotesi}
 
-\begin{proof}
-La dimostrazione di questa affermazione è immediata, e può essere fatta per induzione sulla lunghezza di $u$ distinguendo i sotto-casi della definizione di sostituzione semplice; poniamo $j$ l'indice tale che $\sigma(j)=i$, allora:
-\begin{itemize}
-    \item se $u\in V$, distinguiamo due casi:
-    \begin{enumerate}
-        \item[i)] Se $u=x_i$ per qualche $1\le i\le k$ allora $u\langle t_1/x_1,\dots,t_k/x_k\rangle=t_i$ e poiché $i=\sigma(j)$ avremo che $u=x_{\sigma(j)}$; di conseguenza per definizione $u\langle t_{\sigma(1)}/x_{\sigma(1)},\dots,t_{\sigma(k)}/x_{\sigma(k)}\rangle=t_{\sigma(j)}$.
-        \item[ii)] Se $u\neq x_i$ per ogni $1\le i\le k$ allora $u\neq x_{\sigma(j)}$ per ogni $1\le j\le k$ e dunque avremo che $u\langle t_1/x_1,\dots,t_k/x_k\rangle=u$ ma anche $u\langle t_{\sigma(1)}/x_{\sigma(1)},\dots,t_{\sigma(k)}/x_{\sigma(k)}\rangle=u$.
-    \end{enumerate}
-    \item Se $u=(w)v$, allora
-    \[
-    u\langle t_1/x_1,\dots,t_k/x_k\rangle=(w\langle t_1/x_1,\dots,t_k/x_k\rangle)\,v\langle t_1/x_1,\dots,t_k/x_k\rangle;
-    \]
-    e inoltre
-    \begin{align*}
-    u\langle t_{\sigma(1)}/x_{\sigma(1)},\dots,t_{\sigma(k)}/x_{\sigma(k)}\rangle={}&(w\langle t_{\sigma(1)}/x_{\sigma(1)},\dots,t_{\sigma(k)}/x_{\sigma(k)}\rangle)\\
-    &\cdot\,v\langle t_{\sigma(1)}/x_{\sigma(1)},\dots,t_{\sigma(k)}/x_{\sigma(k)}\rangle
-    \end{align*}
-    dunque per ipotesi induttiva avremo che
-    \[
-    w\langle t_1/x_1,\dots,t_k/x_k\rangle=w\langle t_{\sigma(1)}/x_{\sigma(1)},\dots,t_{\sigma(k)}/x_{\sigma(k)}\rangle
-    \]
-    e
-    \[
-    v\langle t_1/x_1,\dots,t_k/x_k\rangle=v\langle t_{\sigma(1)}/x_{\sigma(1)},\dots,t_{\sigma(k)}/x_{\sigma(k)}\rangle.
-    \]
-    \item Se $u=\lambda x\,v$ abbiamo ancora due sottocasi:
-    \begin{enumerate}
-        \item[i)] se $x=x_i$ per qualche $1\le i\le k$, allora si avrà che $x=x_{\sigma(j)}$ per $j$ tale che $\sigma(j)=i$ e dunque
-        \[
-        u\langle t_1/x_1,\dots,t_k/x_k\rangle=\lambda x_i\,v'
-        \]
-        dove $v'=v\langle t_1/x_1,\dots,t_{i-1}/x_{i-1},t_{i+1}/x_{i+1},\dots,t_k/x_k\rangle$ e
-        \[
-        u\langle t_{\sigma(1)}/x_{\sigma(1)},\dots,t_{\sigma(k)}/x_{\sigma(k)}\rangle=\lambda x_{\sigma(j)}\,v''
-        \]
-        dove $v''=v\langle t_{\sigma(1)}/x_{\sigma(1)},\dots,t_{\sigma(j)-1}/x_{\sigma(j)-1},t_{\sigma(j)+1}/x_{\sigma(j)+1},\dots,t_{\sigma(k)}/x_{\sigma(k)}\rangle$;
-        \item[ii)] se $x\neq x_i$ per ogni $1\le i\le k$ allora
-        \[
-        u\langle t_1/x_1,\dots,t_k/x_k\rangle=\lambda x\,w
-        \quad\text{dove}\quad
-        w=v\langle t_1/x_1,\dots,t_k/x_k\rangle.
-        \]
-    \end{enumerate}
-\end{itemize}
-\end{proof}
+\begin{rema}
+È falso dire che $u\equiv_\alpha u' \Rightarrow u\sbl{t/x}\equiv_\alpha u'\sbl{t/x}$, poiché non sono verificate tutte le ipotesi della proposizione precedente. Per esempio, se $u=\lambda y\,x$, $u'=\lambda z\,x$ e $t=y$, si ha $u\equiv_\alpha u'$, ma non $u\sbl{t/x}\equiv_\alpha u'\sbl{t/x}$; infatti, in questo caso $y$ è libera in $t$ ma non in $u$.
+\end{rema}
 
-\begin{defi}[Sostituibilità]
-Un termine $t$ si dice \emph{liberamente sostituibile} al posto di $x$ in $u$ se e soltanto se ogni occorrenza libera delle variabili in $t$ resta libera in $u\langle t/x\rangle$.
+Prima di enunciare una conseguenza di quanto dimostrato, è necessario dare una definizione:
+
+\begin{defi}
+Sia $\rho$ una relazione binaria su $\Lambda$; si dice che $\rho$ \emph{passa al contesto} se $\rho$ è riflessiva e se si ha:
+\[
+\begin{array}{rl}
+t\,\rho\,t' & \Rightarrow \lambda x\,t\,\rho\,\lambda x\,t';\\
+t\,\rho\,t',\, u\,\rho\,u' & \Rightarrow (u)t\,\rho\,(u')t'.
+\end{array}
+\]
 \end{defi}
 
-Ad esempio, il termine $t=y$ non è liberamente sostituibile in $u=\lambda y\,((z)x)t$ al posto di $x$, perché in $u\langle t/x\rangle=\lambda y\,((z)y)t$ la variabile $y$, che in $t$ era libera, risulterebbe legata.
+\begin{prop}\label{prop:alpha-contesto}
+La relazione $\equiv_\alpha$ passa al contesto.
+\end{prop}
+\vediprova{alpha-contesto}
 
-\begin{lemm}
-Siano $v,t_1,\dots,t_k,u_1,\dots,u_l$ dei $\lambda$-termini, e $x_1,\dots,x_k,y_1,\dots,y_l$ delle variabili distinte. Se $y_1,\dots,y_l$ non sono libere in $v$, si ha:
+\begin{lemm}\label{lem:contesto-sost}
+Se $\rho$ passa al contesto e $t_1\,\rho\,t'_1,\dots,t_k\,\rho\,t'_k$, si ha:
 \[
-v\langle t_1/x_1,\dots,t_k/x_k,u_1/y_1,\dots,u_l/y_l\rangle=v\langle t_1/x_1,\dots,t_k/x_k\rangle.
+u\sbl{\Sx}\,\rho\,u\sbl{\Sxp}.
 \]
 \end{lemm}
+\vediprova{contesto-sost}
 
-\begin{proof}
-La dimostrazione verrà fatta per induzione sulla lunghezza di $v$.
-\begin{itemize}
-    \item Se $v$ è una variabile, deve essere $v=x_i$ con $(1\le i\le k)$ oppure $v=z$ con $z\neq x_1,\dots,x_k,y_1,\dots,y_l$, poiché se fosse $v=y_j$ $(1\le j\le l)$, $y_j$ sarebbe libera in $v$.
-    \begin{itemize}
-        \item Se $v=x_i$ allora
-        \[
-        v\langle t_1/x_1,\dots,t_k/x_k,u_1/y_1,\dots,u_l/y_l\rangle=t_i=v\langle t_1/x_1,\dots,t_k/x_k\rangle.
-        \]
-        \item Se $v=z$ allora
-        \[
-        v\langle t_1/x_1,\dots,t_k/x_k,u_1/y_1,\dots,u_l/y_l\rangle=v=v\langle t_1/x_1,\dots,t_k/x_k\rangle.
-        \]
-    \end{itemize}
-    \item Se $v=(v_1)v_2$ e $y_1,\dots,y_l$ non sono libere in $v$, allora $y_1,\dots,y_l$ non sono libere né in $v_1$ né in $v_2$ e, quindi, la tesi si ottiene immediatamente applicando l'ipotesi induttiva a $v_1$ e $v_2$. Infatti,
-    \begin{align*}
-    v\langle t_1/x_1,\dots,t_k/x_k,u_1/y_1,\dots,u_l/y_l\rangle={}&(v_1\langle t_1/x_1,\dots,t_k/x_k,u_1/y_1,\dots,u_l/y_l\rangle)\\
-    &\cdot\,v_2\langle t_1/x_1,\dots,t_k/x_k,u_1/y_1,\dots,u_l/y_l\rangle
-    \end{align*}
-    per l'ipotesi induttiva,
-    \begin{align*}
-    &={}(v_1\langle t_1/x_1,\dots,t_k/x_k\rangle)\,v_2\langle t_1/x_1,\dots,t_k/x_k\rangle\\
-    &={}v\langle t_1/x_1,\dots,t_k/x_k\rangle.
-    \end{align*}
-    \item Se $v=\lambda x\,w$, allora:
-    \begin{itemize}
-        \item se $x=x_i$ $(1\le i\le k)$, si ha:
-        \begin{align*}
-        v\langle t_1/x_1,\dots,t_k/x_k,u_1/y_1,\dots,u_l/y_l\rangle={}&\lambda x_i\,w\langle x_1/y_1,\dots,x_{i-1}/y_{i-1},x_{i+1}/y_{i+1},\dots,x_k/y_k,u_1/y_1,\dots,u_l/y_l\rangle\\
-        ={}&\lambda x_i\,w\langle x_1/y_1,\dots,x_{i-1}/y_{i-1},x_{i+1}/y_{i+1},\dots,x_k/y_k\rangle
-        \end{align*}
-        per l'ipotesi induttiva,
-        \[
-        =v\langle t_1/x_1,\dots,t_k/x_k\rangle;
-        \]
-        % la dimostrazione continua a pagina 127
-    \end{itemize}
-\end{itemize}
-\end{proof}
+\begin{prop}\label{prop:alpha-sost-termini}
+Se $t_1,\dots,t_k,t'_1,\dots,t'_k$ sono dei termini, e $x_1,\dots,x_k$ delle variabili distinte, si ha:
+\begin{multline*}
+t_1\equiv_\alpha t'_1,\dots,t_k\equiv_\alpha t'_k \Rightarrow\\
+u\sbl{\Sx}\equiv_\alpha u\sbl{\Sxp}.
+\end{multline*}
+\end{prop}
+\vediprova{alpha-sost-termini}
+
+\begin{lemm}\label{lem:alpha-rinomina}
+Sia $u$ un $\lambda$-termine e $y$ una variabile che non figura in $u$. Si ha: $\lambda x\,u\equiv_\alpha\lambda y\,u\sbl{y/x}$.
+\end{lemm}
+\vediprova{alpha-rinomina}
+
+\begin{lemm}\label{lem:alpha-non-legate}
+Sia $t$ un $\lambda$-termine, e $x_1,\dots,x_k$ delle variabili. Esiste un $\lambda$-termine $t'$, $t'\equiv_\alpha t$, in cui le variabili $x_1,\dots,x_k$ non sono legate.
+\end{lemm}
+\vediprova{alpha-non-legate}
+
+\subsection{Sostituzione}
+
+Nel seguito i $\lambda$-termini $\alpha$-equivalenti saranno identificati e ci si occuperà dell'insieme quoziente $\Lambda/{\equiv_\alpha}$, che d'ora in poi denoteremo ancora con $\Lambda$.
+
+Dal momento che le operazioni
+\begin{align*}
+(u,v) &\mapsto (u)v \\
+(x,u) &\mapsto \lambda x\,u
+\end{align*}
+definite sui termini sono compatibili con la relazione $\equiv_\alpha$ (cfr.\ la sua definizione e la Proposizione~\ref{prop:alpha-contesto}), si deduce che esse sono ben definite anche in $\Lambda$.
+
+In più, dato che $u,u'$, tali che $u\equiv_\alpha u'$, hanno le stesse variabili libere (Lemma~\ref{lem:alpha-fv}), si può parlare di variabili libere in un elemento di $\Lambda$. Infine, stabiliamo di denotare la classe di equivalenza di una variabile $x$ ancora con $x$ (questa è, infatti, costituita dal solo elemento $x$).
+
+Nella sezione precedente si è parlato della sostituzione chiamata ``semplice'' appunto per distinguerla dalla sostituzione che verrà definita in questo paragrafo e che si serve di una ridenominazione delle variabili legate.
+
+\begin{defi}[Sostituzione]
+Consideriamo i termini $u,t_1,\dots,t_k$ e le variabili distinte $x_1,\dots,x_k$. Si definisce $u\sbq{\Sx}$ (risultato della sostituzione di $t_i$ alle occorrenze libere di $x_i$ in $u$, per $i=1,\dots,k$) come $u'\sbl{\Sx}$ per un termine $u'\equiv_\alpha u$, tale che nessuna variabile legata di $u'$ è libera in $t_1,\dots,t_k$.
+\end{defi}
+
+\begin{rema}
+Il termine $u'$ della definizione esiste per il Lemma~\ref{lem:alpha-non-legate}. Dalla Proposizione~\ref{prop:alpha-sost-ipotesi} si deduce che $u\sbq{\Sx}$ non dipende dalla scelta di $u'$ e, quindi, si ha:
+\[
+u\equiv_\alpha u' \Rightarrow u\sbq{\Sx}\equiv_\alpha u'\sbq{\Sx}.
+\]
+Inoltre, dalla Proposizione~\ref{prop:alpha-sost-termini} deriva che:
+\begin{multline*}
+t_1\equiv_\alpha t'_1,\dots,t_k\equiv_\alpha t'_k \Rightarrow\\
+u\sbq{\Sx}\equiv_\alpha u\sbq{\Sxp}.
+\end{multline*}
+Ne risulta che l'operazione di sostituzione
+\[
+(u,t_1,\dots,t_k)\mapsto u\sbq{\Sx}
+\]
+è ben definita su $\Lambda$. L'operazione di sostituzione appena definita soddisfa gli stessi lemmi enunciati e dimostrati per la sostituzione semplice.
+\end{rema}
+
+\begin{lemm}\label{lem:S-var-non-libere}
+Siano $v,t_1,\dots,t_k,u_1,\dots,u_l$ dei termini del $\lambda$-calcolo, $x_1,\dots,x_k,y_1,\dots,y_l$ delle variabili distinte. Se $y_1,\dots,y_l$ non sono libere in $v$, si ha:
+\begin{multline*}
+v\sbq{\Sx,\Sy}\\
+\equiv_\alpha v\sbq{\Sx}.
+\end{multline*}
+\end{lemm}
+\vediprova{S-lemmi}
+
+\begin{lemm}\label{lem:S-composta}
+Siano $v,t_1,\dots,t_k,u_1,\dots,u_l$ termini del $\lambda$-calcolo, $x_1,\dots,x_k$ e $y_1,\dots,y_l$ delle variabili distinte. Se $y_1,\dots,y_l$ non sono libere in $t_1,\dots,t_k$ si ha:
+\begin{multline*}
+v\sbq{\Sx}\sbq{\Sy}\\
+\equiv_\alpha v\sbq{\Sx,\Sy}.
+\end{multline*}
+\end{lemm}
+\vediprova{S-lemmi}
+
+\begin{lemm}\label{lem:S-rinomina}
+Siano $u,t_1,\dots,t_k$ termini, $\{x_1,\dots,x_k\}$, $\{y_1,\dots,y_k\}$ due insiemi di variabili distinte tali che le $y_i$ non siano libere in $u$. Si ha quindi:
+\begin{multline*}
+u\sbq{\Sr}\sbq{\Sty}\\
+\equiv_\alpha u\sbq{\Sx}.
+\end{multline*}
+\end{lemm}
+\vediprova{S-lemmi}
+
+Il lemma seguente, al contrario, non è vero per la sostituzione semplice.
+
+\begin{lemm}\label{lem:S-doppia}
+Siano $u,a_1,\dots,a_k,b_1,\dots,b_l$ dei termini e $x_1,\dots,x_k,y_1,\dots,y_l$ delle variabili distinte. Si ha allora:
+\begin{multline*}
+u\sbq{\Sb}\sbq{\Sa}\\
+\equiv_\alpha u\sbq{\Sa,\Sbp}
+\end{multline*}
+con $b'_j := b_j\sbq{\Sa}$ per $1\le j\le l$.
+
+Se inoltre $y_1,\dots,y_l$ non sono libere nei termini $a_1,\dots,a_k$, allora:
+\begin{multline*}
+u\sbq{\Sb}\sbq{\Sa}\\
+\equiv_\alpha u\sbq{\Sa}\sbq{\Sbp}.
+\end{multline*}
+\end{lemm}
+\vediprova{S-doppia}
+
+Come abbiamo già osservato, questo lemma non è verificato per la sostituzione semplice: basta il controesempio $u=\lambda x\,y$, $a=\lambda x\,y$, $b=x$. Qui $b'=b\sbq{a/x}=a$, quindi
+\[
+u\sbl{a/x,b'/y}=\lambda x\,b'=\lambda x\,a,
+\qquad\text{mentre}\qquad
+u\sbl{b/y}\sbl{a/x}=\lambda x\,x.
+\]

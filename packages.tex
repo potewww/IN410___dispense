@@ -78,3 +78,24 @@
 }
 \makeatother
 
+\newcommand{\sbl}[1]{\langle #1\rangle}   % sostituzione semplice
+\newcommand{\sbq}[1]{[#1]}                % sostituzione con rinomina
+
+% liste di sostituzioni ricorrenti
+\newcommand{\Sx}{t_1/x_1,\dots,t_k/x_k}
+\newcommand{\Sxp}{t'_1/x_1,\dots,t'_k/x_k}
+\newcommand{\Sxi}{t_1/x_1,\dots,t_{i-1}/x_{i-1},t_{i+1}/x_{i+1},\dots,t_k/x_k}
+\newcommand{\Sxpi}{t'_1/x_1,\dots,t'_{i-1}/x_{i-1},t'_{i+1}/x_{i+1},\dots,t'_k/x_k}
+\newcommand{\Sy}{u_1/y_1,\dots,u_l/y_l}
+\newcommand{\Syj}{u_1/y_1,\dots,u_{j-1}/y_{j-1},u_{j+1}/y_{j+1},\dots,u_l/y_l}
+\newcommand{\Sr}{y_1/x_1,\dots,y_k/x_k}
+\newcommand{\Sri}{y_1/x_1,\dots,y_{i-1}/x_{i-1},y_{i+1}/x_{i+1},\dots,y_k/x_k}
+\newcommand{\Sty}{t_1/y_1,\dots,t_k/y_k}
+\newcommand{\Styi}{t_1/y_1,\dots,t_{i-1}/y_{i-1},t_{i+1}/y_{i+1},\dots,t_k/y_k}
+\newcommand{\Ssg}{t_{\sigma(1)}/x_{\sigma(1)},\dots,t_{\sigma(k)}/x_{\sigma(k)}}
+\newcommand{\Sa}{a_1/x_1,\dots,a_k/x_k}
+\newcommand{\Sb}{b_1/y_1,\dots,b_l/y_l}
+\newcommand{\Sbp}{b'_1/y_1,\dots,b'_l/y_l}
+
+% rimando alla dimostrazione in appendice
+\newcommand{\vediprova}[1]{\par\smallskip\noindent\textit{Dimostrazione a pagina~\pageref{pf:#1}.}\par\smallskip}
