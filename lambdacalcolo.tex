@@ -139,6 +139,54 @@ Siano $u,t_1,\dots,t_k\in\Lambda$ e $x_1,\dots,x_k\in V$, tali che $x_i\neq x_j$
 \end{itemize}
 \end{defi}
 
+\begin{exam}
+    Supponiamo di voler sostituire $y$ al posto di $x$ (ovvero applicare $\langle y/x \rangle$) nel termine:
+\[
+u = \lambda x. (x + z)
+\]
+Qui la variabile $x$ è legata da $\lambda x$. Se ignorassimo la condizione $x = x_i$ e sostituissimo ciecamente ogni $x$, otterremmo $\lambda x. (y + z)$, alterando completamente la semantica della funzione (che passerebbe dall'essere \emph{``aggiungi $z$ all'argomento''} a \emph{``restituisci costantemente $y + z$''}).
+
+Applicando invece il sottocaso \textbf{i)}, la coppia $y/x$ viene scartata prima di entrare nel corpo:
+\[
+(\lambda x. (x + z))\langle y/x \rangle = \lambda x. (x + z)\langle \rangle = \lambda x. (x + z)
+\]
+Il termine rimane invariato, coerentemente con il fatto che in $u$ non esistono occorrenze \emph{libere} di $x$.
+\end{exam}
+\begin{rema}
+    Nel sottocaso \textbf{ii)} ($x \neq x_i$ per ogni $1 \le i \le k$), la definizione propaga la sostituzione direttamente nel corpo $v$ senza verificare se i termini $t_i$ contengano occorrenze libere della variabile $x$:
+\[
+(\lambda x \, v)\langle t_1/x_1, \dots, t_k/x_k \rangle = \lambda x \, v\langle t_1/x_1, \dots, t_k/x_k \rangle.
+\]
+È esattamente in questa situazione che può verificarsi la \textbf{cattura di variabile}.
+\end{rema}
+Quello che faremo è quindi risolvere questo provlemna di cattura della variabile.
+\begin{exam}
+
+Consideriamo la funzione costante che prende un argomento $x$ e restituisce sempre la variabile libera $y$:
+\[
+u = \lambda x. y
+\]
+Vogliamo sostituire il termine $t = x$ al posto della variabile libera $y$, calcolando quindi:
+\[
+(\lambda x. y)\langle x/y \rangle
+\]
+
+\begin{enumerate}
+    \item Il termine ha la forma $u = \lambda x \, v$ con $v = y$.
+    \item Confrontiamo la variabile legata ($x$) con la variabile oggetto della sostituzione ($y$): poiché $x \neq y$, ricadiamo nel \textbf{sottocaso ii)}.
+    \item La regola mantiene invariato il legante $\lambda x$ e applica la sostituzione al corpo $y$:
+    \[
+    (\lambda x. y)\langle x/y \rangle = \lambda x. (y\langle x/y \rangle) = \lambda x. x
+    \]
+\end{enumerate}
+
+\begin{itemize}
+    \item Prima della sostituzione, $\lambda x. y$ rappresentava la \textbf{funzione costante} (qualunque argomento venisse passato, il risultato era $y$).
+    \item La variabile $x$ nel termine sostituito ($t = x$) era una variabile \textbf{libera}.
+    \item Entrando nello scope di $\lambda x$, tale occorrenza libera viene \textbf{catturata} dal legante $\lambda x$, trasformando il termine risultante nella \textbf{funzione identità} ($\lambda x. x$, che restituisce il proprio argomento).
+\end{itemize}
+\end{exam}
+
 \begin{lemm}[Indipendenza dall'ordine]\label{lem:sost-perm}
 Il risultato della sostituzione semplice resta inalterato se viene modificato l'ordine delle variabili: per ogni permutazione $\sigma$ degli indici $\{1,\dots,k\}$ si ha
 \begin{multline*}
