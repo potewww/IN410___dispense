@@ -1,7 +1,33 @@
-
 % ============================================================
 % CORPO
 % ============================================================
+
+\subsection{Perché questa notazione}
+
+Prima di dare le definizioni formali conviene spiegare da dove viene la notazione, che a prima vista può sembrare insolita. L'idea guida è che i $\lambda$-termini rappresentano \emph{funzioni}, e che l'unica operazione che si può fare con due funzioni è \emph{applicare} l'una all'altra. Ci sono quindi solo due costruzioni sintattiche.
+\begin{itemize}
+    \item \textbf{Applicazione.} Come in analisi scriviamo $f(a)$ per ``la funzione $f$ applicata ad $a$'', nel $\lambda$-calcolo scriviamo $(t)u$ per ``il termine $t$ applicato al termine $u$''. L'unica differenza è che le parentesi racchiudono la funzione e non l'argomento: $(f)a$ è l'analogo di $f(a)$. Non c'è distinzione tra ``funzioni'' e ``argomenti'': $t$ e $u$ sono termini qualsiasi, quindi una funzione può essere applicata a un'altra funzione, o anche a se stessa.
+    \item \textbf{Astrazione.} $\lambda x\,t$ rappresenta la funzione che ad $x$ associa $t$, cioè $x\mapsto t$, dove $t$ è un termine che può contenere $x$. La lettera $\lambda$ serve solo a indicare che $x$ è la variabile della funzione (la variabile \emph{legata}).
+\end{itemize}
+Le funzioni hanno un solo argomento. Per le funzioni di più variabili si usa il trucco usuale (\emph{currying}): la funzione $(x,y)\mapsto t$ si vede come $x\mapsto(y\mapsto t)$, ovvero $\lambda x\,\lambda y\,t$, una funzione che dato $x$ restituisce un'altra funzione. Applicarla a due argomenti $a,b$ significa allora applicarla prima ad $a$ e poi, al risultato, a $b$: $((\lambda x\,\lambda y\,t)a)b$. È per questo che si adotta la convenzione, introdotta più avanti, di scrivere
+\[
+(u)t_1\dots t_k \quad\text{per}\quad (\dots(((u)t_1)t_2)\dots)t_k,
+\]
+che si legge ``$u$ applicato a $t_1,\dots,t_k$'', proprio come $f(a_1,\dots,a_k)$.
+
+\begin{exam}
+Il termine $\lambda x\,x$ rappresenta la funzione identità $x\mapsto x$. Il termine $(\lambda x\,x)y$ è l'identità applicata a $y$, e ci aspettiamo che ``valga'' $y$, come $\mathrm{id}(y)=y$.
+
+Il termine $\lambda x\,\lambda y\,x$ rappresenta $x\mapsto(y\mapsto x)$: dato $a$, restituisce la funzione costante di valore $a$. Il termine $(\lambda x\,\lambda y\,x)ab$ rappresenta allora il calcolo
+\[
+\bigl((\lambda x\,\lambda y\,x)a\bigr)b
+\;\leadsto\; (\lambda y\,a)\,b
+\;\leadsto\; a,
+\]
+dove ogni passo consiste nel sostituire l'argomento al posto della variabile legata.
+\end{exam}
+
+Calcolare un termine significa dunque \emph{sostituire} l'argomento alla variabile legata (questo sarà formalizzato più avanti con la $\beta$-riduzione). Per questo la nozione di sostituzione è centrale, e per questo bisogna definirla con cura: come vedremo, sostituire ``ciecamente'' può far cambiare significato a un termine (\emph{cattura di variabile}), e per evitarlo bisognerà poter rinominare le variabili legate, cioè introdurre l'$\alpha$-equivalenza.
 
 \subsection{I $\lambda$-termini}
 
@@ -159,7 +185,7 @@ Il termine rimane invariato, coerentemente con il fatto che in $u$ non esistono 
 \]
 È esattamente in questa situazione che può verificarsi la \textbf{cattura di variabile}.
 \end{rema}
-Quello che faremo è quindi risolvere questo provlemna di cattura della variabile.
+Quello che faremo è quindi risolvere questo problema di cattura della variabile.
 \begin{exam}
 
 Consideriamo la funzione costante che prende un argomento $x$ e restituisce sempre la variabile libera $y$:
@@ -296,7 +322,13 @@ t\,\rho\,t',\, u\,\rho\,u' & \Rightarrow (u)t\,\rho\,(u')t'.
 \begin{prop}\label{prop:alpha-contesto}
 La relazione $\equiv_\alpha$ passa al contesto.
 \end{prop}
-\vediprova{alpha-contesto}
+\begin{proof}
+La riflessività è la Proposizione~\ref{prop:alpha-equiv}.
+\begin{enumerate}
+    \item[(1)] Supponiamo $u\equiv_\alpha u'$; dobbiamo mostrare $\lambda x\,u\equiv_\alpha\lambda x\,u'$, cioè $u\sbl{y/x}\equiv_\alpha u'\sbl{y/x}$ per ogni $y$ salvo un numero finito. Se $y\notin\mathrm{BV}(u)\cup\mathrm{BV}(u')$, nessuna variabile libera di $y$ (cioè $y$ stessa) è legata in $u,u'$, e la Proposizione~\ref{prop:alpha-sost-ipotesi} (con $k=1$, $t_1=y$) dà $u\sbl{y/x}\equiv_\alpha u'\sbl{y/x}$. Le eccezioni sono quindi al più le variabili di $\mathrm{BV}(u)\cup\mathrm{BV}(u')$, un insieme finito.
+    \item[(2)] Se $u\equiv_\alpha u'$ e $v\equiv_\alpha v'$, allora $(u)v\equiv_\alpha(u')v'$ per il punto b) della definizione di $\equiv_\alpha$. \qedhere
+\end{enumerate}
+\end{proof}
 
 \begin{lemm}\label{lem:contesto-sost}
 Se $\rho$ passa al contesto e $t_1\,\rho\,t'_1,\dots,t_k\,\rho\,t'_k$, si ha:
@@ -313,12 +345,20 @@ t_1\equiv_\alpha t'_1,\dots,t_k\equiv_\alpha t'_k \Rightarrow\\
 u\sbl{\Sx}\equiv_\alpha u\sbl{\Sxp}.
 \end{multline*}
 \end{prop}
-\vediprova{alpha-sost-termini}
+\begin{proof}
+Per la Proposizione~\ref{prop:alpha-contesto} la relazione $\equiv_\alpha$ passa al contesto; l'affermazione è allora il Lemma~\ref{lem:contesto-sost} applicato a $\rho={\equiv_\alpha}$.
+\end{proof}
 
 \begin{lemm}\label{lem:alpha-rinomina}
 Sia $u$ un $\lambda$-termine e $y$ una variabile che non figura in $u$. Si ha: $\lambda x\,u\equiv_\alpha\lambda y\,u\sbl{y/x}$.
 \end{lemm}
-\vediprova{alpha-rinomina}
+\begin{proof}
+Dato che $y$ non compare in $u$, per il Lemma~\ref{lem:sost-rinomina} (con $k=1$) si ha, per ogni variabile $z$,
+\[
+u\sbl{z/x}=u\sbl{y/x}\sbl{z/y}.
+\]
+Applicando il punto c) della definizione di $\equiv_\alpha$ con $v=u$, $x'=y$ e $v'=u\sbl{y/x}$, la condizione richiesta diventa $u\sbl{z/x}\equiv_\alpha u\sbl{y/x}\sbl{z/y}$, che vale (con uguaglianza) per ogni $z$. Quindi $\lambda x\,u\equiv_\alpha\lambda y\,u\sbl{y/x}$.
+\end{proof}
 
 \begin{lemm}\label{lem:alpha-non-legate}
 Sia $t$ un $\lambda$-termine, e $x_1,\dots,x_k$ delle variabili. Esiste un $\lambda$-termine $t'$, $t'\equiv_\alpha t$, in cui le variabili $x_1,\dots,x_k$ non sono legate.
@@ -368,7 +408,6 @@ v\sbq{\Sx,\Sy}\\
 \equiv_\alpha v\sbq{\Sx}.
 \end{multline*}
 \end{lemm}
-\vediprova{S-lemmi}
 
 \begin{lemm}\label{lem:S-composta}
 Siano $v,t_1,\dots,t_k,u_1,\dots,u_l$ termini del $\lambda$-calcolo, $x_1,\dots,x_k$ e $y_1,\dots,y_l$ delle variabili distinte. Se $y_1,\dots,y_l$ non sono libere in $t_1,\dots,t_k$ si ha:
@@ -377,7 +416,6 @@ v\sbq{\Sx}\sbq{\Sy}\\
 \equiv_\alpha v\sbq{\Sx,\Sy}.
 \end{multline*}
 \end{lemm}
-\vediprova{S-lemmi}
 
 \begin{lemm}\label{lem:S-rinomina}
 Siano $u,t_1,\dots,t_k$ termini, $\{x_1,\dots,x_k\}$, $\{y_1,\dots,y_k\}$ due insiemi di variabili distinte tali che le $y_i$ non siano libere in $u$. Si ha quindi:
@@ -386,7 +424,9 @@ u\sbq{\Sr}\sbq{\Sty}\\
 \equiv_\alpha u\sbq{\Sx}.
 \end{multline*}
 \end{lemm}
-\vediprova{S-lemmi}
+\begin{proof}[Dimostrazione dei Lemmi~\ref{lem:S-var-non-libere}, \ref{lem:S-composta} e \ref{lem:S-rinomina}]
+Sono i Lemmi~\ref{lem:sost-var-non-libere}, \ref{lem:sost-composta} e \ref{lem:sost-rinomina} per la sostituzione con rinomina. Per il Lemma~\ref{lem:alpha-non-legate} si scelgono rappresentanti dei termini coinvolti le cui variabili legate non siano né tra le $x_i$, $y_j$ né libere in uno qualsiasi dei termini coinvolti. Per tali rappresentanti $\sbq{\cdot}$ coincide con $\sbl{\cdot}$, e il risultato segue dal corrispondente lemma sulla sostituzione semplice; poiché, per la Proposizione~\ref{prop:alpha-sost-ipotesi} e la Proposizione~\ref{prop:alpha-sost-termini}, il risultato di $\sbq{\cdot}$ è ben definito a meno di $\equiv_\alpha$, si ottiene la tesi per tutti i rappresentanti.
+\end{proof}
 
 Il lemma seguente, al contrario, non è vero per la sostituzione semplice.
 

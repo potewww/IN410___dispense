@@ -51,13 +51,14 @@
 \contentsline {subsection}{\numberline {12.1}Considerazioni conclusive sulla gerarchia in tempo}{125}{subsection.12.1}%
 \contentsline {section}{\numberline {13}Proiezioni e testimoni}{126}{section.13}%
 \contentsline {section}{\numberline {14}Lambda calcolo}{128}{section.14}%
-\contentsline {subsection}{\numberline {14.1}I $\lambda $-termini}{128}{subsection.14.1}%
-\contentsline {subsection}{\numberline {14.2}Variabili libere e legate}{129}{subsection.14.2}%
-\contentsline {subsection}{\numberline {14.3}Sostituzione semplice}{130}{subsection.14.3}%
-\contentsline {subsection}{\numberline {14.4}$\alpha $-equivalenza}{132}{subsection.14.4}%
-\contentsline {subsection}{\numberline {14.5}Sostituzione}{134}{subsection.14.5}%
-\contentsline {section}{\numberline {15}Lemmi}{136}{section.15}%
-\contentsline {section}{\numberline {A}Dimostrazioni dei lemmi e delle proposizioni sul $\lambda $-calcolo}{136}{appendix.Alph1}%
+\contentsline {subsection}{\numberline {14.1}Perché questa notazione}{128}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}I $\lambda $-termini}{128}{subsection.14.2}%
+\contentsline {subsection}{\numberline {14.3}Variabili libere e legate}{129}{subsection.14.3}%
+\contentsline {subsection}{\numberline {14.4}Sostituzione semplice}{130}{subsection.14.4}%
+\contentsline {subsection}{\numberline {14.5}$\alpha $-equivalenza}{133}{subsection.14.5}%
+\contentsline {subsection}{\numberline {14.6}Sostituzione}{135}{subsection.14.6}%
+\contentsline {section}{\numberline {15}Lemmi}{137}{section.15}%
+\contentsline {section}{\numberline {A}Dimostrazioni dei lemmi e delle proposizioni sul $\lambda $-calcolo}{137}{appendix.Alph1}%
 \contentsline {section}{\numberline {B}Prerequisiti}{144}{appendix.Alph2}%
 \contentsline {subsection}{\numberline {B.1}Definizioni Preliminari}{144}{subsection.Alph2.1}%
 \contentsline {subsection}{\numberline {B.2}Grafi e Matrici di Adiacenza}{144}{subsection.Alph2.2}%

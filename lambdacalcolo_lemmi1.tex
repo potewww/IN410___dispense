@@ -2,6 +2,8 @@
 % APPENDICE: DIMOSTRAZIONI
 % (usa le macro definite in corpo_lambda.tex)
 % Ogni dimostrazione ha \label{pf:...} usata da \vediprova.
+% Le dimostrazioni brevi (che si riducono a pochi passaggi
+% usando i risultati precedenti) sono nel corpo del testo.
 % ============================================================
 
 \appendix
@@ -251,15 +253,6 @@ e lo stesso per $u'$. Procediamo per induzione sulla lunghezza di $u$.
 \end{proof}
 
 % ------------------------------------------------------------
-\begin{proof}[Dimostrazione della Proposizione~\ref{prop:alpha-contesto}]\label{pf:alpha-contesto}
-La riflessività è la Proposizione~\ref{prop:alpha-equiv}.
-\begin{enumerate}
-    \item[(1)] Supponiamo $u\equiv_\alpha u'$; dobbiamo mostrare $\lambda x\,u\equiv_\alpha\lambda x\,u'$, cioè $u\sbl{y/x}\equiv_\alpha u'\sbl{y/x}$ per ogni $y$ salvo un numero finito. Se $y\notin\mathrm{BV}(u)\cup\mathrm{BV}(u')$, nessuna variabile libera di $y$ (cioè $y$ stessa) è legata in $u,u'$, e la Proposizione~\ref{prop:alpha-sost-ipotesi} (con $k=1$, $t_1=y$) dà $u\sbl{y/x}\equiv_\alpha u'\sbl{y/x}$. Le eccezioni sono quindi al più le variabili di $\mathrm{BV}(u)\cup\mathrm{BV}(u')$, un insieme finito.
-    \item[(2)] Se $u\equiv_\alpha u'$ e $v\equiv_\alpha v'$, allora $(u)v\equiv_\alpha(u')v'$ per il punto b) della definizione di $\equiv_\alpha$. \qedhere
-\end{enumerate}
-\end{proof}
-
-% ------------------------------------------------------------
 \begin{proof}[Dimostrazione del Lemma~\ref{lem:contesto-sost}]\label{pf:contesto-sost}
 Per induzione sulla lunghezza di $u$.
 \begin{itemize}
@@ -290,20 +283,6 @@ Per induzione sulla lunghezza di $u$.
 \end{proof}
 
 % ------------------------------------------------------------
-\begin{proof}[Dimostrazione della Proposizione~\ref{prop:alpha-sost-termini}]\label{pf:alpha-sost-termini}
-Per la Proposizione~\ref{prop:alpha-contesto} la relazione $\equiv_\alpha$ passa al contesto; l'affermazione è allora il Lemma~\ref{lem:contesto-sost} applicato a $\rho={\equiv_\alpha}$.
-\end{proof}
-
-% ------------------------------------------------------------
-\begin{proof}[Dimostrazione del Lemma~\ref{lem:alpha-rinomina}]\label{pf:alpha-rinomina}
-Dato che $y$ non compare in $u$, per il Lemma~\ref{lem:sost-rinomina} (con $k=1$) si ha, per ogni variabile $z$,
-\[
-u\sbl{z/x}=u\sbl{y/x}\sbl{z/y}.
-\]
-Applicando il punto c) della definizione di $\equiv_\alpha$ con $v=u$, $x'=y$ e $v'=u\sbl{y/x}$, la condizione richiesta diventa $u\sbl{z/x}\equiv_\alpha u\sbl{y/x}\sbl{z/y}$, che vale (con uguaglianza) per ogni $z$. Quindi $\lambda x\,u\equiv_\alpha\lambda y\,u\sbl{y/x}$.
-\end{proof}
-
-% ------------------------------------------------------------
 \begin{proof}[Dimostrazione del Lemma~\ref{lem:alpha-non-legate}]\label{pf:alpha-non-legate}
 Per induzione sulla lunghezza di $t$.
 \begin{itemize}
@@ -311,11 +290,6 @@ Per induzione sulla lunghezza di $t$.
     \item Se $t=(v)u$, per ipotesi induttiva esistono $v'\equiv_\alpha v$ e $u'\equiv_\alpha u$ in cui $x_1,\dots,x_k$ non sono legate. Per definizione di $\equiv_\alpha$, $t\equiv_\alpha(v')u'$ e in $(v')u'$ le $x_i$ non sono legate: si prende $t'=(v')u'$.
     \item Se $t=\lambda x\,u$, per ipotesi induttiva esiste $u'\equiv_\alpha u$ in cui $x_1,\dots,x_k$ non sono legate. Scegliamo una variabile $y\neq x_1,\dots,x_k$ che non compare in $u'$ (possibile, perché $V$ è infinito). Poiché $\equiv_\alpha$ passa al contesto (Proposizione~\ref{prop:alpha-contesto}), $\lambda x\,u\equiv_\alpha\lambda x\,u'$, e per il Lemma~\ref{lem:alpha-rinomina}, $\lambda x\,u'\equiv_\alpha\lambda y\,u'\sbl{y/x}$. Per transitività, $t\equiv_\alpha t':=\lambda y\,u'\sbl{y/x}$. In $t'$ le $x_i$ non sono legate: la sostituzione $\sbl{y/x}$ non introduce nuovi $\lambda$ e $y\neq x_i$. \qedhere
 \end{itemize}
-\end{proof}
-
-% ------------------------------------------------------------
-\begin{proof}[Dimostrazione dei Lemmi~\ref{lem:S-var-non-libere}, \ref{lem:S-composta} e \ref{lem:S-rinomina}]\label{pf:S-lemmi}
-Sono i Lemmi~\ref{lem:sost-var-non-libere}, \ref{lem:sost-composta} e \ref{lem:sost-rinomina} per la sostituzione con rinomina. Per il Lemma~\ref{lem:alpha-non-legate} si scelgono rappresentanti dei termini coinvolti le cui variabili legate non siano né tra le $x_i$, $y_j$ né libere in uno qualsiasi dei termini coinvolti. Per tali rappresentanti $\sbq{\cdot}$ coincide con $\sbl{\cdot}$, e il risultato segue dal corrispondente lemma sulla sostituzione semplice; poiché, per la Proposizione~\ref{prop:alpha-sost-ipotesi} e la Proposizione~\ref{prop:alpha-sost-termini}, il risultato di $\sbq{\cdot}$ è ben definito a meno di $\equiv_\alpha$, si ottiene la tesi per tutti i rappresentanti.
 \end{proof}
 
 % ------------------------------------------------------------
