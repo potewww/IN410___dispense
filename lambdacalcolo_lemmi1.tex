@@ -20,10 +20,14 @@ Per induzione sulla lunghezza di $u$, distinguendo i sotto-casi della definizion
     \end{enumerate}
     \item Se $u=(w)v$, allora
     \begin{align*}
-    u\sbl{\Sx}&=\bigl(w\sbl{\Sx}\bigr)\,v\sbl{\Sx},\\
-    u\sbl{\Ssg}&=\bigl(w\sbl{\Ssg}\bigr)\,v\sbl{\Ssg},
+    u\sbl{\Sx}&=\bigl(w\sbl{\Sx}\bigr)v\sbl{\Sx},\\
+    u\sbl{\Ssg}&=\bigl(w\sbl{\Ssg}\bigr)v\sbl{\Ssg},
     \end{align*}
-    e per ipotesi induttiva $w\sbl{\Sx}=w\sbl{\Ssg}$ e $v\sbl{\Sx}=v\sbl{\Ssg}$.
+    e per ipotesi induttiva
+    \begin{align*}
+    w\sbl{\Sx}&=w\sbl{\Ssg},\\
+    v\sbl{\Sx}&=v\sbl{\Ssg}.
+    \end{align*}
     \item Se $u=\lambda x\,v$ abbiamo ancora due sottocasi:
     \begin{enumerate}
         \item[i)] Se $x=x_i$ per qualche $i$, sia $j$ tale che $\sigma(j)=i$, cosicché $x=x_{\sigma(j)}$. Allora
@@ -33,7 +37,12 @@ Per induzione sulla lunghezza di $u$, distinguendo i sotto-casi della definizion
         u\sbl{\Ssg}=\lambda x_{i}\,v'',
         \]
         dove $v'=v\sbl{\Sxi}$ e $v''$ è la sostituzione in $v$ delle sole coppie $t_{\sigma(m)}/x_{\sigma(m)}$ con $m\neq j$, cioè delle stesse coppie di $v'$ in ordine permutato. Per ipotesi induttiva $v'=v''$.
-        \item[ii)] Se $x\neq x_i$ per ogni $i$, allora $u\sbl{\Sx}=\lambda x\,v\sbl{\Sx}$ e $u\sbl{\Ssg}=\lambda x\,v\sbl{\Ssg}$, che coincidono per ipotesi induttiva. \qedhere
+        \item[ii)] Se $x\neq x_i$ per ogni $i$, allora
+        \begin{align*}
+        u\sbl{\Sx}&=\lambda x\,v\sbl{\Sx},\\
+        u\sbl{\Ssg}&=\lambda x\,v\sbl{\Ssg},
+        \end{align*}
+        che coincidono per ipotesi induttiva. \qedhere
     \end{enumerate}
 \end{itemize}
 \end{proof}
@@ -134,7 +143,10 @@ Per induzione sulla lunghezza di $u$.
 \begin{itemize}
     \item Se $u$ è una variabile, per ipotesi non può essere una $y_i$, quindi:
     \begin{itemize}
-        \item se $u=x_i$: $u\sbl{\Sr}\sbl{\Sty}=y_i\sbl{\Sty}=t_i=u\sbl{\Sx}$;
+        \item se $u=x_i$:
+        \[
+        u\sbl{\Sr}\sbl{\Sty}=y_i\sbl{\Sty}=t_i=u\sbl{\Sx};
+        \]
         \item se $u=z\neq x_1,\dots,x_k,y_1,\dots,y_k$: entrambi i membri valgono $u$.
     \end{itemize}
     \item Se $u=(u_1)u_2$, le $y_i$ non compaiono né in $u_1$ né in $u_2$, e il risultato segue dall'ipotesi induttiva:
@@ -146,14 +158,21 @@ Per induzione sulla lunghezza di $u$.
     \item Se $u=\lambda x\,w$, si ha $x\notin\{y_1,\dots,y_k\}$ essendo $y_i\notin\mathrm{BV}(u)$. Allora:
     \begin{itemize}
         \item se $x=x_i$:
-        \begin{flalign*}
-        &u\sbl{\Sr}\sbl{\Sty}&\\
-        &\quad=\lambda x_i\,w\sbl{\Sri}\sbl{\Sty}&\\
-        &\quad=\lambda x_i\,w\sbl{\Sri}\sbl{\Styi}&\\
-        &\quad=\lambda x_i\,w\sbl{\Sxi}&\\
-        &\quad=u\sbl{\Sx}.&
-        \end{flalign*}
-        La seconda uguaglianza segue dal Lemma~\ref{lem:sost-var-non-libere}, perché $y_i$ non è libera in $w\sbl{\Sri}$ (che contiene solo le $y_m$ con $m\neq i$); la terza è l'ipotesi induttiva;
+        {\small
+        \begin{align*}
+        u\sbl{\Sr}\sbl{\Sty}
+        &=\lambda x_i\,w\sbl{\Sri}\\
+        &\hphantom{{}=\lambda x_i\,w}\sbl{\Sty}\\
+        &=\lambda x_i\,w\sbl{\Sri}\\
+        &\hphantom{{}=\lambda x_i\,w}\sbl{\Styi}\\
+        &=\lambda x_i\,w\sbl{\Sxi}\\
+        &=u\sbl{\Sx}.
+        \end{align*}}
+        La seconda uguaglianza segue dal Lemma~\ref{lem:sost-var-non-libere}, perché $y_i$ non è libera in
+        \[
+        w\sbl{\Sri}
+        \]
+        (che contiene solo le $y_m$ con $m\neq i$); la terza è l'ipotesi induttiva;
         \item se $x\neq x_1,\dots,x_k$:
         \begin{flalign*}
         &u\sbl{\Sr}\sbl{\Sty}=\lambda x\,w\sbl{\Sr}\sbl{\Sty}&\\
@@ -230,11 +249,10 @@ e lo stesso per $u'$. Procediamo per induzione sulla lunghezza di $u$.
     \]
     e quindi, per definizione di $\equiv_\alpha$, la tesi.
     \item Se $u=\lambda x\,v$, allora $u'=\lambda x'\,v'$ con $v\sbl{y/x}\equiv_\alpha v'\sbl{y/x'}$ per ogni $y$ salvo un numero finito. Poiché $x_1,\dots,x_k$ sono libere in $u,u'$, si ha $x,x'\neq x_i$. Quindi
-    \[
-    u\sbl{\Sx}=\lambda x\,v\sbl{\Sx},
-    \qquad
-    u'\sbl{\Sx}=\lambda x'\,v'\sbl{\Sx}.
-    \]
+    \begin{align*}
+    u\sbl{\Sx}&=\lambda x\,v\sbl{\Sx},\\
+    u'\sbl{\Sx}&=\lambda x'\,v'\sbl{\Sx}.
+    \end{align*}
     Per definizione di $\equiv_\alpha$ basta mostrare che
     \[
     v\sbl{\Sx}\sbl{y/x}\equiv_\alpha v'\sbl{\Sx}\sbl{y/x'}
@@ -273,12 +291,21 @@ Per induzione sulla lunghezza di $u$.
     &\quad\rho\ \bigl(w\sbl{\Sxp}\bigr)\,v\sbl{\Sxp},&
     \end{flalign*}
     cioè $u\sbl{\Sx}\,\rho\,u\sbl{\Sxp}$.
-    \item Se $u=\lambda x\,v$ con $x\neq x_1,\dots,x_k$, allora $u\sbl{\Sx}=\lambda x\,v\sbl{\Sx}$. Per ipotesi induttiva $v\sbl{\Sx}\,\rho\,v\sbl{\Sxp}$ e, poiché $\rho$ passa al contesto, $\lambda x\,v\sbl{\Sx}\,\rho\,\lambda x\,v\sbl{\Sxp}$, cioè la tesi.
+    \item Se $u=\lambda x\,v$ con $x\neq x_1,\dots,x_k$, allora $u\sbl{\Sx}=\lambda x\,v\sbl{\Sx}$. Per ipotesi induttiva $v\sbl{\Sx}\,\rho\,v\sbl{\Sxp}$ e, poiché $\rho$ passa al contesto,
+    \[
+    \lambda x\,v\sbl{\Sx}\ \rho\ \lambda x\,v\sbl{\Sxp},
+    \]
+    cioè la tesi.
     \item Se $u=\lambda x_i\,v$, allora $u\sbl{\Sx}=\lambda x_i\,v\sbl{\Sxi}$. Per ipotesi induttiva
     \[
     v\sbl{\Sxi}\,\rho\,v\sbl{\Sxpi},
     \]
-    e poiché $\rho$ passa al contesto si ottiene $\lambda x_i\,v\sbl{\Sxi}\,\rho\,\lambda x_i\,v\sbl{\Sxpi}$, cioè $u\sbl{\Sx}\,\rho\,u\sbl{\Sxp}$. \qedhere
+    e poiché $\rho$ passa al contesto si ottiene
+    \begin{multline*}
+    \lambda x_i\,v\sbl{\Sxi}\\
+    \rho\ \lambda x_i\,v\sbl{\Sxpi},
+    \end{multline*}
+    cioè $u\sbl{\Sx}\,\rho\,u\sbl{\Sxp}$. \qedhere
 \end{itemize}
 \end{proof}
 
@@ -294,7 +321,10 @@ Per induzione sulla lunghezza di $t$.
 
 % ------------------------------------------------------------
 \begin{proof}[Dimostrazione del Lemma~\ref{lem:S-doppia}]\label{pf:S-doppia}
-La seconda parte segue dalla prima e dal Lemma~\ref{lem:S-composta}: se le $y_j$ non sono libere nei termini $a_i$, si ha $u\sbq{\Sa,\Sbp}\equiv_\alpha u\sbq{\Sa}\sbq{\Sbp}$.
+La seconda parte segue dalla prima e dal Lemma~\ref{lem:S-composta}: se le $y_j$ non sono libere nei termini $a_i$, si ha
+\[
+u\sbq{\Sa,\Sbp}\equiv_\alpha u\sbq{\Sa}\sbq{\Sbp}.
+\]
 
 Dimostriamo la prima parte per induzione su $u$. Il caso $u$ variabile (esaminando i casi $u=x_i$, $u=y_j$ e $u$ diversa da tutte) e il caso $u=(w)v$ sono immediati.
 
@@ -320,4 +350,118 @@ quindi le variabili libere dei $b'_j$ non sono legate in $v$. Dunque
 &\quad\equiv_\alpha u\sbq{\Sa,\Sbp},&
 \end{flalign*}
 dove la seconda relazione segue dal Lemma~\ref{lem:sost-composta} (le variabili $y_j$ non sono libere nei termini $a_i$ dopo la scelta dei rappresentanti).
+\end{proof}
+
+% ============================================================
+% LEMMI TECNICI SULLA β-RIDUZIONE E LA CONFLUENZA
+% ============================================================
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione del Lemma~\ref{lem:CR-chiusura}]\label{pf:CR-chiusura}
+Sia $\phi'$ la chiusura transitiva di $\phi$. Procediamo in due passi.
+
+\emph{Passo 1.} Mostriamo che, se $t\,\phi'\,u$ e $t\,\phi\,u'$, allora esiste $v$ tale che $u\,\phi\,v$ e $u'\,\phi'\,v$. Sia $t=v_0,v_1,\dots,v_n=u$ con $v_i\,\phi\,v_{i+1}$ per $0\le i<n$, e ragioniamo per induzione su $n$.
+
+Se $n=1$, da $t\,\phi\,u$ e $t\,\phi\,u'$ la proprietà di Church-Rosser di $\phi$ dà $v$ con $u\,\phi\,v$ e $u'\,\phi\,v$, quindi in particolare $u'\,\phi'\,v$.
+
+Se $n>1$, si ha $t\,\phi'\,v_{n-1}$ in $n-1$ passi e $v_{n-1}\,\phi\,u$. Per ipotesi induttiva (applicata a $t\,\phi'\,v_{n-1}$ e $t\,\phi\,u'$) esiste $w$ tale che $v_{n-1}\,\phi\,w$ e $u'\,\phi'\,w$, come in Figura~\ref{fig:CR-chiusura-1}. Da $v_{n-1}\,\phi\,u$ e $v_{n-1}\,\phi\,w$, per la proprietà di Church-Rosser di $\phi$ esiste $v$ tale che $u\,\phi\,v$ e $w\,\phi\,v$ (Figura~\ref{fig:CR-chiusura-2}). Poiché $u'\,\phi'\,w\,\phi\,v$, si ha $u'\,\phi'\,v$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    >=stealth', shorten >=1pt, auto
+]
+% Termini
+\node (t)  at (0,3)    {$t$};
+\node (vn) at (-2,1.5) {$v_{n-1}$};
+\node (u1) at (3,1.5)  {$u'$};
+\node (u)  at (-4,0)   {$u$};
+\node (w)  at (0.5,0)  {$w$};
+
+% Ipotesi
+\draw[->] (t)  -- node[swap] {$\phi'$} (vn);
+\draw[->] (t)  -- node {$\phi$} (u1);
+\draw[->] (vn) -- node[swap] {$\phi$} (u);
+
+% Ipotesi induttiva
+\draw[->, dashed] (vn) -- node[swap] {$\phi$} (w);
+\draw[->, dashed] (u1) -- node {$\phi'$} (w);
+\end{tikzpicture}
+\caption{Passo induttivo: applicazione dell'ipotesi induttiva a $t\,\phi'\,v_{n-1}$ e $t\,\phi\,u'$.}
+\label{fig:CR-chiusura-1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    >=stealth', shorten >=1pt, auto
+]
+% Termini
+\node (t)  at (0,3)    {$t$};
+\node (vn) at (-2,1.5) {$v_{n-1}$};
+\node (u1) at (3,1.5)  {$u'$};
+\node (u)  at (-4,0)   {$u$};
+\node (w)  at (0.5,0)  {$w$};
+\node (v)  at (-1.75,-1.5) {$v$};
+
+% Ipotesi
+\draw[->] (t)  -- node[swap] {$\phi'$} (vn);
+\draw[->] (t)  -- node {$\phi$} (u1);
+\draw[->] (vn) -- node[swap] {$\phi$} (u);
+\draw[->, dashed] (vn) -- node[swap] {$\phi$} (w);
+\draw[->, dashed] (u1) -- node {$\phi'$} (w);
+
+% Chiusura del diagramma
+\draw[->, very thick] (u) -- node[swap] {$\phi$} (v);
+\draw[->, very thick] (w) -- node {$\phi$} (v);
+\end{tikzpicture}
+\caption{Chiusura del diagramma tramite la proprietà di Church-Rosser di $\phi$ su $v_{n-1}$.}
+\label{fig:CR-chiusura-2}
+\end{figure}
+
+\emph{Passo 2.} Siano ora $t\,\phi'\,u$ e $t\,\phi'\,u'$, e sia $t=v'_0,v'_1,\dots,v'_m=u'$ con $v'_i\,\phi\,v'_{i+1}$. Procediamo per induzione su $m$. Il caso $m=1$ è il Passo~1 (scambiando i ruoli di $u$ e $u'$): esiste $v$ con $u'\,\phi\,v$ e $u\,\phi'\,v$. Se $m>1$, si ha $t\,\phi'\,v'_{m-1}$ in $m-1$ passi e $v'_{m-1}\,\phi\,u'$. Per ipotesi induttiva esiste $w$ con $u\,\phi'\,w$ e $v'_{m-1}\,\phi'\,w$. Applicando il Passo~1 a $v'_{m-1}\,\phi'\,w$ e $v'_{m-1}\,\phi\,u'$ si trova $v$ con $w\,\phi\,v$ e $u'\,\phi'\,v$. Poiché $u\,\phi'\,w\,\phi\,v$, si ha $u\,\phi'\,v$, e $u'\,\phi'\,v$. \qedhere
+\end{proof}
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione della Proposizione~\ref{prop:beta-compat}]\label{pf:beta-compat}
+Dalla definizione di $\equiv_\alpha$ l'ipotesi significa $t\equiv_\alpha t'$ e $\lambda x\,u\equiv_\alpha\lambda x'\,u'$, cioè $u\sbl{y/x}\equiv_\alpha u'\sbl{y/x'}$ per ogni variabile $y$ salvo un numero finito. Per il Lemma~\ref{lem:alpha-non-legate} e la Proposizione~\ref{prop:alpha-contesto} possiamo scegliere rappresentanti di $u$ e $u'$ in cui nessuna variabile libera di $t$ o di $t'$ è legata. Scegliamo una variabile $y$ che non compare né in $u$, né in $u'$, né in $t$, $t'$ e che non è tra le eccezioni.
+
+Per la Proposizione~\ref{prop:alpha-sost-ipotesi} (le variabili libere di $t$ non sono legate in $u\sbl{y/x}$ e $u'\sbl{y/x'}$, che hanno le stesse variabili legate di $u$ e $u'$) si ha
+\[
+u\sbl{y/x}\sbl{t/y}\equiv_\alpha u'\sbl{y/x'}\sbl{t/y}.
+\]
+Per il Lemma~\ref{lem:sost-rinomina} (con $k=1$, essendo $y$ assente da $u$ e $u'$) si ha $u\sbl{y/x}\sbl{t/y}=u\sbl{t/x}$ e $u'\sbl{y/x'}\sbl{t/y}=u'\sbl{t/x'}$, quindi $u\sbl{t/x}\equiv_\alpha u'\sbl{t/x'}$. Infine, poiché $t\equiv_\alpha t'$, la Proposizione~\ref{prop:alpha-sost-termini} dà $u'\sbl{t/x'}\equiv_\alpha u'\sbl{t'/x'}$. Per la scelta dei rappresentanti la sostituzione semplice coincide con quella con rinomina, e dunque
+\[
+u\sbq{t/x}\equiv_\alpha u'\sbq{t'/x'}. \qedhere
+\]
+\end{proof}
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione del Lemma~\ref{lem:rho-struttura}]\label{pf:rho-struttura}
+Consideriamo l'ultima regola applicata per ottenere la relazione indicata.
+\begin{itemize}
+    \item Per ottenere $x\,\rho\,t'$ l'unica regola applicabile è la regola~1, da cui $t'=x$.
+    \item Per ottenere $\lambda x\,u\,\rho\,t'$, data la forma del termine a sinistra, la regola applicata è necessariamente la~1 oppure la~2. Nel primo caso $t'=\lambda x\,u$, nel secondo $t'\equiv_\alpha\lambda x\,u'$ con $u\,\rho\,u'$ (e nel primo caso si può prendere $u'=u$, per la regola~1).
+    \item Per ottenere $(v)u\,\rho\,t'$ la regola applicata può essere la~1, la~3 o la~4. Nei primi due casi $t'\equiv_\alpha(v')u'$ con $v\,\rho\,v'$ e $u\,\rho\,u'$ (per la regola~1 si prende $v'=v$ e $u'=u$). Nel terzo $v\equiv_\alpha\lambda x\,w$ e $t'\equiv_\alpha w'\sbq{u'/x}$ con $u\,\rho\,u'$ e $w\,\rho\,w'$. \qedhere
+\end{itemize}
+\end{proof}
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione del Lemma~\ref{lem:rho-sost}]\label{pf:rho-sost}
+Per induzione sulla lunghezza della derivazione di $u\,\rho\,u'$ per mezzo delle regole da~1 a~4; consideriamo l'ultima regola utilizzata.
+\begin{itemize}
+    \item Regola~1: $u\equiv_\alpha u'$. Poiché $\rho$ passa al contesto e $t\,\rho\,t'$, il Lemma~\ref{lem:contesto-sost} dà $u\sbq{t/x}\,\rho\,u\sbq{t'/x}$, da cui la tesi perché $u\sbq{t'/x}\equiv_\alpha u'\sbq{t'/x}$.
+    \item Regola~2: $u\equiv_\alpha\lambda y\,v$, $u'\equiv_\alpha\lambda y\,v'$ e $v\,\rho\,v'$. Scegliendo opportunamente i rappresentanti, possiamo supporre $y\neq x$ e $y$ non libera in $t,t'$. Per ipotesi induttiva $v\sbq{t/x}\,\rho\,v'\sbq{t'/x}$, quindi per la regola~2 $\lambda y\,v\sbq{t/x}\,\rho\,\lambda y\,v'\sbq{t'/x}$, cioè $u\sbq{t/x}\,\rho\,u'\sbq{t'/x}$.
+    \item Regola~3: $u\equiv_\alpha(w)v$, $u'\equiv_\alpha(w')v'$ con $v\,\rho\,v'$ e $w\,\rho\,w'$. Per ipotesi induttiva $v\sbq{t/x}\,\rho\,v'\sbq{t'/x}$ e $w\sbq{t/x}\,\rho\,w'\sbq{t'/x}$. Applicando la regola~3,
+    \[
+    \bigl(w\sbq{t/x}\bigr)\,v\sbq{t/x}\ \rho\ \bigl(w'\sbq{t'/x}\bigr)\,v'\sbq{t'/x},
+    \]
+    cioè $u\sbq{t/x}\,\rho\,u'\sbq{t'/x}$.
+    \item Regola~4: $u\equiv_\alpha(\lambda y\,w)v$ e $u'\equiv_\alpha w'\sbq{v'/y}$ con $v\,\rho\,v'$ e $w\,\rho\,w'$. Scegliendo opportunamente i rappresentanti possiamo supporre che $y\neq x$ e che $y$ non sia libera in $t,t'$. Per ipotesi induttiva $v\sbq{t/x}\,\rho\,v'\sbq{t'/x}$ e $w\sbq{t/x}\,\rho\,w'\sbq{t'/x}$. Per la regola~4,
+    \begin{multline*}
+    \bigl(\lambda y\,w\sbq{t/x}\bigr)\,v\sbq{t/x}\\
+    \rho\ w'\sbq{t'/x}\sbq{v'\sbq{t'/x}/y}.
+    \end{multline*}
+    Il membro sinistro è $\alpha$-equivalente a $u\sbq{t/x}$, perché $(\lambda y\,w)\sbq{t/x}\equiv_\alpha\lambda y\,w\sbq{t/x}$ (essendo $y\neq x$ e $y$ non libera in $t$). Il membro destro è $\alpha$-equivalente a $w'\sbq{v'/y}\sbq{t'/x}$ per il Lemma~\ref{lem:S-doppia} (seconda parte, con $y$ non libera in $t'$), cioè a $u'\sbq{t'/x}$. \qedhere
+\end{itemize}
 \end{proof}

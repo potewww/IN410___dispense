@@ -452,3 +452,333 @@ u\sbl{a/x,b'/y}=\lambda x\,b'=\lambda x\,a,
 \qquad\text{mentre}\qquad
 u\sbl{b/y}\sbl{a/x}=\lambda x\,x.
 \]
+
+% ============================================================
+% β-RIDUZIONE E CONFLUENZA
+% ============================================================
+
+\subsection{$\beta$-riduzione}
+
+Calcolare con un $\lambda$-termine significa sostituire l'argomento alla variabile legata, cioè trasformare un termine della forma $(\lambda x\,u)v$ in $u\sbq{v/x}$. Un termine può contenere più di un'espressione di questo tipo, e scegliere di calcolarne una piuttosto che un'altra porta in generale a termini diversi. Perché il calcolo abbia senso serve che il risultato non dipenda dalle scelte fatte, o meglio che due strade qualsiasi possano sempre essere richiuse in un termine comune (\emph{confluenza}). Prima di enunciare questa proprietà ci servono due nozioni generali sulle relazioni binarie.
+
+\begin{defi}[Chiusura transitiva]
+Sia $\phi$ una relazione binaria. La più piccola relazione binaria transitiva contenente $\phi$ è la relazione $\phi'$ definita da: $t\,\phi'\,t'$ se e soltanto se esistono un intero $n\ge1$ e dei termini $t_0=t,\dots,t_n=t'$ tali che $t_i\,\phi\,t_{i+1}$ per $0\le i<n$. La relazione $\phi'$ si chiama la \emph{chiusura transitiva} di $\phi$.
+\end{defi}
+
+\begin{defi}[Proprietà di Church-Rosser]
+Sia $\phi$ una relazione binaria tale che: se $t\,\phi\,u$ e $t\,\phi\,u'$, allora esiste $v$ tale che $u\,\phi\,v$ e $u'\,\phi\,v$. Diremo allora che $\phi$ gode della \emph{proprietà di Church-Rosser}.
+\end{defi}
+
+L'idea è che due calcoli che partono dallo stesso termine $t$ e arrivano a termini diversi $u$ e $u'$ possano sempre essere completati a un diamante, cioè possano riconvergere in un termine $v$ (nella figura le frecce tratteggiate sono quelle garantite dalla proprietà).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    >=stealth', shorten >=1pt, auto
+]
+% Termini
+\node (t)  at (0,2)  {$t$};
+\node (u)  at (-2,0) {$u$};
+\node (u1) at (2,0)  {$u'$};
+\node (v)  at (0,-2) {$v$};
+\node at (0,0) {$\exists v$};
+
+% Calcoli di partenza
+\draw[->] (t) -- node[swap] {$\phi$} (u);
+\draw[->] (t) -- node {$\phi$} (u1);
+
+% Calcoli che richiudono il diamante
+\draw[->, dashed] (u)  -- node[swap] {$\phi$} (v);
+\draw[->, dashed] (u1) -- node {$\phi$} (v);
+\end{tikzpicture}
+\caption{La proprietà di Church-Rosser: i due calcoli che partono da $t$ si richiudono in $v$.}
+\label{fig:church-rosser}
+\end{figure}
+
+\begin{lemm}\label{lem:CR-chiusura}
+Sia $\phi$ una relazione binaria che verifica la proprietà di Church-Rosser. Allora anche la sua chiusura transitiva $\phi'$ la verifica.
+\end{lemm}
+\vediprova{CR-chiusura}
+
+\begin{prop}\label{prop:beta-compat}
+Se $(\lambda x\,u)t\equiv_\alpha(\lambda x'\,u')t'$, allora $u\sbq{t/x}\equiv_\alpha u'\sbq{t'/x'}$.
+\end{prop}
+\vediprova{beta-compat}
+
+\begin{defi}[Redesso]
+Un termine $t\in\Lambda$ si dice \emph{redesso} se è della forma $(\lambda x\,u)v$. Dei redessi \emph{di testa} parleremo più avanti (Definizione~\ref{def:forma-normale-testa}).
+\end{defi}
+
+\begin{defi}[Contratto]
+Un termine $t'$ si dice \emph{contratto} (o \emph{ridotto}) del redesso $t=(\lambda x\,u)v$ se è della forma $u\sbq{v/x}$.
+\end{defi}
+
+\begin{rema}
+La Proposizione~\ref{prop:beta-compat} mostra che la nozione di contratto è ben definita su $\Lambda$.
+\end{rema}
+
+\begin{defi}\label{def:beta0}
+Sia $\beta_0$ la seguente relazione binaria definita su $\Lambda$:
+\begin{itemize}
+    \item se $t$ è una variabile allora $t\,\beta_0\,t'$ è falso per ogni $t'$;
+    \item se $t=\lambda x\,u$ allora $t\,\beta_0\,t'$ se e soltanto se $t'=\lambda x\,u'$ con $u\,\beta_0\,u'$;
+    \item se $t=(v)u$ allora $t\,\beta_0\,t'$ se e soltanto se
+    \begin{itemize}
+        \item $t'=(v)u'$ con $u\,\beta_0\,u'$, oppure
+        \item $t'=(v')u$ con $v\,\beta_0\,v'$, oppure
+        \item $v=\lambda x\,w$ e $t'=w\sbq{u/x}$.
+    \end{itemize}
+\end{itemize}
+In altre parole $t\,\beta_0\,t'$ se e soltanto se $t'$ è ottenuto da $t$ contraendo un solo redesso.
+\end{defi}
+
+\begin{defi}[$\beta$-riduzione]
+Sia $\beta$ la più piccola relazione binaria definita su $\Lambda$ che sia riflessiva, transitiva e che contenga la relazione $\beta_0$.
+\end{defi}
+
+\begin{rema}
+Si ha $t\,\beta\,t'$ se e soltanto se esiste una successione di termini $t_0=t,t_1,\dots,t_n=t'$ con $t_i\,\beta_0\,t_{i+1}$ per $0\le i<n$ (con $n\ge0$). Inoltre, se $t\,\beta\,t'$ allora ogni variabile libera di $t'$ è libera in $t$.
+\end{rema}
+
+Daremo ora delle semplici caratterizzazioni della relazione $\beta$ appena definita.
+
+\begin{prop}\label{prop:beta-contesto}
+La $\beta$-riduzione è la più piccola relazione binaria transitiva $\beta$ che passa al contesto e tale che $(\lambda x\,u)t\,\beta\,u\sbq{t/x}$ per ogni coppia di termini $t,u$ ed ogni variabile $x$.
+\end{prop}
+\begin{proof}
+Da $t\,\beta_0\,t'$ segue $\lambda x\,t\,\beta_0\,\lambda x\,t'$, $(u)t\,\beta_0\,(u)t'$ e $(t)u\,\beta_0\,(t')u$; poiché $\beta$ è riflessiva e transitiva, se $t\,\beta\,t'$ e $u\,\beta\,u'$ si ha
+\[
+\lambda x\,t\ \beta\ \lambda x\,t',
+\qquad
+(u)t\ \beta\ (u')t,\quad (u')t\ \beta\ (u')t',
+\]
+quindi $(u)t\,\beta\,(u')t'$ per transitività. Dunque $\beta$ passa al contesto. Inoltre $(\lambda x\,u)t\,\beta_0\,u\sbq{t/x}$ per definizione di $\beta_0$, quindi $(\lambda x\,u)t\,\beta\,u\sbq{t/x}$.
+
+Viceversa, sia $\phi$ una relazione binaria transitiva che passa al contesto e tale che $(\lambda x\,u)t\,\phi\,u\sbq{t/x}$ per ogni $t,u,x$. Mostriamo che $\phi\supseteq\beta_0$, ragionando per induzione sulla lunghezza di $t$ e sui casi della Definizione~\ref{def:beta0}. Se $t\,\beta_0\,t'$ con $t=\lambda x\,u$, allora $t'=\lambda x\,u'$ con $u\,\beta_0\,u'$; per ipotesi induttiva $u\,\phi\,u'$ e, poiché $\phi$ passa al contesto, $t\,\phi\,t'$. Se $t=(v)u$ e $t'=(v)u'$ (rispettivamente $t'=(v')u$) con $u\,\beta_0\,u'$ (rispettivamente $v\,\beta_0\,v'$), per ipotesi induttiva $u\,\phi\,u'$ (rispettivamente $v\,\phi\,v'$) e, poiché $\phi$ passa al contesto (in particolare è riflessiva), $t\,\phi\,t'$. Se infine $v=\lambda x\,w$ e $t'=w\sbq{u/x}$, allora $t\,\phi\,t'$ per ipotesi su $\phi$. Essendo $\phi$ riflessiva e transitiva, e contenendo $\beta_0$, contiene $\beta$.
+\end{proof}
+
+Per mostrare che $\beta$ ha la proprietà di Church-Rosser, dobbiamo trovare una relazione $\rho$ che abbia la proprietà di Church-Rosser e la cui chiusura transitiva sia $\beta$ (si veda il Lemma~\ref{lem:CR-chiusura}). La scelta $\rho=\beta_0$ non funziona per due motivi:
+\begin{enumerate}
+    \item $\beta_0$ non ha la proprietà di Church-Rosser;
+    \item $\beta$ è la chiusura transitiva \emph{e riflessiva} di $\beta_0$, quindi la chiusura transitiva di $\beta_0$ non è $\beta$ (non è riflessiva).
+\end{enumerate}
+Per vedere il punto 1, sia $t=(\lambda x\,(x)x)r$, dove $r$ è un redesso di contratto $r'$, e siano $u=(r)r$ e $v=(\lambda x\,(x)x)r'$. Allora $t\,\beta_0\,u$ e $t\,\beta_0\,v$, ma non esiste un termine $w$ tale che $u\,\beta_0\,w$ e $v\,\beta_0\,w$: da $u$ in un passo si ottiene $(r')r$ oppure $(r)r'$, da $v$ si ottiene $(r')r'$ oppure $(\lambda x\,(x)x)r''$ con $r'\,\beta_0\,r''$. Lo stesso controesempio mostra che non funziona nemmeno la chiusura riflessiva di $\beta_0$, cioè la relazione $x\,\rho\,y$ se e soltanto se $x=y$ oppure $x\,\beta_0\,y$.
+
+\begin{prop}\label{prop:beta-chiusura-rho0}
+$\beta$ è la chiusura transitiva della relazione binaria $\rho_0$ su $\Lambda$ definita nel seguente modo: $u\,\rho_0\,u'$ se e soltanto se esiste un termine $v$ e dei redessi $t_1,\dots,t_k$ che si contraggono in $t'_1,\dots,t'_k$ tali che
+\[
+u\equiv_\alpha v\sbl{t_1/x_1,\dots,t_k/x_k}
+\qquad\text{e}\qquad
+u'\equiv_\alpha v\sbl{t'_1/x_1,\dots,t'_k/x_k}.
+\]
+\end{prop}
+
+\begin{prop}\label{prop:beta-sost}
+Se $t\,\beta\,t'$ e $u\,\beta\,u'$, allora $u\sbq{t/x}\,\beta\,u'\sbq{t'/x}$.
+\end{prop}
+
+\begin{defi}[Forma normale]
+Un termine si dice \emph{normale} (o \emph{in forma normale}) se non contiene nessun redesso. L'insieme dei termini in forma normale è l'insieme dei termini che si ottengono applicando un numero finito di volte le seguenti regole:
+\begin{itemize}
+    \item una variabile è un termine normale;
+    \item se $t$ è normale, allora $\lambda x\,t$ è normale;
+    \item se $t,u$ sono normali e se $u$ non comincia per $\lambda$, allora $(u)t$ è normale.
+\end{itemize}
+\end{defi}
+
+\begin{defi}
+Un termine $t$ si dice \emph{normalizzabile} se esiste un termine normale $t'$ tale che $t\,\beta\,t'$.
+\end{defi}
+
+\begin{defi}
+Un termine $t$ si dice \emph{fortemente normalizzabile} se non esiste nessuna sequenza infinita $t_0=t,t_1,\dots,t_n,\dots$ tale che $t_i\,\beta_0\,t_{i+1}$ per ogni $i\ge0$ (il termine $t$ è allora evidentemente normalizzabile).
+\end{defi}
+
+% ------------------------------------------------------------
+\subsection{Confluenza}
+
+\emph{Il teorema di Church-Rosser} afferma che $\beta$ possiede la proprietà di Church-Rosser, e risolve così il problema dell'unicità della forma normale. Seguiamo la strategia appena descritta.
+
+Poniamo $\rho$ uguale alla più piccola relazione binaria su $\Lambda$ che passa al contesto e tale che, se $t\,\rho\,t'$ e $u\,\rho\,u'$, allora $(\lambda x\,u)t\,\rho\,u'\sbq{t'/x}$. Gli elementi di $\rho$ sono per definizione le coppie di (classi di equivalenza di) termini ottenute applicando un numero finito di volte le seguenti regole:
+\begin{enumerate}
+    \item $t\,\rho\,t$;
+    \item se $t\,\rho\,t'$ allora $\lambda x\,t\,\rho\,\lambda x\,t'$;
+    \item se $t\,\rho\,t'$ e $u\,\rho\,u'$ allora $(u)t\,\rho\,(u')t'$;
+    \item se $t\,\rho\,t'$ e $u\,\rho\,u'$ allora $(\lambda x\,u)t\,\rho\,u'\sbq{t'/x}$.
+\end{enumerate}
+Intuitivamente $t\,\rho\,t'$ significa che $t'$ è ottenuto da $t$ contraendo simultaneamente alcuni redessi di $t$ (anche annidati). Per esempio $(\lambda x\,(x)x)\lambda x\,x\ \rho\ (\lambda x\,x)\lambda x\,x$: si crea un nuovo redesso, che però non viene contratto nello stesso passo.
+
+\begin{lemm}\label{lem:rho-struttura}
+La relazione $\rho$ verifica le seguenti proprietà:
+\begin{itemize}
+    \item se $x\,\rho\,t'$, con $x$ una variabile, allora $t'=x$;
+    \item se $\lambda x\,u\,\rho\,t'$, allora $t'\equiv_\alpha\lambda x\,u'$ e $u\,\rho\,u'$;
+    \item se $(v)u\,\rho\,t'$, allora
+    \begin{itemize}
+        \item $t'\equiv_\alpha(v')u'$ con $u\,\rho\,u'$ e $v\,\rho\,v'$, oppure
+        \item $v\equiv_\alpha\lambda x\,w$ e $t'\equiv_\alpha w'\sbq{u'/x}$ con $u\,\rho\,u'$ e $w\,\rho\,w'$.
+    \end{itemize}
+\end{itemize}
+\end{lemm}
+\vediprova{rho-struttura}
+
+\begin{lemm}\label{lem:rho-sost}
+Se $t\,\rho\,t'$ e $u\,\rho\,u'$, allora $u\sbq{t/x}\,\rho\,u'\sbq{t'/x}$.
+\end{lemm}
+\vediprova{rho-sost}
+
+\begin{theo}\label{thm:rho-CR}
+La relazione $\rho$ ha la proprietà di Church-Rosser.
+\end{theo}
+\begin{proof}
+Supponiamo $t_0\,\rho\,t_1$ e $t_0\,\rho\,t_2$ e cerchiamo $t_3$ tale che $t_1\,\rho\,t_3$ e $t_2\,\rho\,t_3$. La dimostrazione è per induzione sulla lunghezza di $t_0$.
+\begin{enumerate}
+    \item Se $t_0$ ha lunghezza $1$, è una variabile, quindi $t_0=t_1=t_2$ per il Lemma~\ref{lem:rho-struttura}; basta porre $t_3=t_0$.
+    \item Se $t_0=\lambda x\,u_0$, per il Lemma~\ref{lem:rho-struttura} si ha $t_1\equiv_\alpha\lambda x\,u_1$, $t_2\equiv_\alpha\lambda x\,u_2$ con $u_0\,\rho\,u_1$ e $u_0\,\rho\,u_2$. Per ipotesi induttiva esiste $u_3$ con $u_1\,\rho\,u_3$ e $u_2\,\rho\,u_3$; basta porre $t_3=\lambda x\,u_3$.
+    \item Se $t_0=(v_0)u_0$, per il Lemma~\ref{lem:rho-struttura} le possibilità sono le seguenti (il caso in cui i ruoli di $t_1$ e $t_2$ sono scambiati nel punto (b) è simmetrico).
+    \begin{enumerate}
+        \item[(a)] $t_1\equiv_\alpha(v_1)u_1$ e $t_2\equiv_\alpha(v_2)u_2$ con $u_0\,\rho\,u_1$, $v_0\,\rho\,v_1$, $u_0\,\rho\,u_2$, $v_0\,\rho\,v_2$. Per ipotesi induttiva esistono $u_3$ e $v_3$ con $u_1\,\rho\,u_3$, $u_2\,\rho\,u_3$, $v_1\,\rho\,v_3$, $v_2\,\rho\,v_3$. Basta porre $t_3=(v_3)u_3$.
+        \item[(b)] $t_1\equiv_\alpha(v_1)u_1$ con $u_0\,\rho\,u_1$, $v_0\,\rho\,v_1$, e inoltre $v_0\equiv_\alpha\lambda x\,w_0$ e $t_2\equiv_\alpha w_2\sbq{u_2/x}$ con $u_0\,\rho\,u_2$, $w_0\,\rho\,w_2$. Poiché $v_0\,\rho\,v_1$, per il Lemma~\ref{lem:rho-struttura} si ha $v_1\equiv_\alpha\lambda x\,w_1$ con $w_0\,\rho\,w_1$, quindi $t_1\equiv_\alpha(\lambda x\,w_1)u_1$. Da $u_0\,\rho\,u_1$, $u_0\,\rho\,u_2$ e $w_0\,\rho\,w_1$, $w_0\,\rho\,w_2$, per ipotesi induttiva esistono $u_3$ e $w_3$ con $u_1\,\rho\,u_3$, $u_2\,\rho\,u_3$, $w_1\,\rho\,w_3$, $w_2\,\rho\,w_3$. Per la regola~4 si ha $t_1\,\rho\,w_3\sbq{u_3/x}$ e, per il Lemma~\ref{lem:rho-sost}, $w_2\sbq{u_2/x}\,\rho\,w_3\sbq{u_3/x}$. Basta porre $t_3=w_3\sbq{u_3/x}$.
+        \item[(c)] $v_0\equiv_\alpha\lambda x\,w_0$, $t_1\equiv_\alpha w_1\sbq{u_1/x}$, $t_2\equiv_\alpha w_2\sbq{u_2/x}$ con $u_0\,\rho\,u_1$, $u_0\,\rho\,u_2$, $w_0\,\rho\,w_1$, $w_0\,\rho\,w_2$. Per ipotesi induttiva esistono $u_3$ e $w_3$ con $u_1\,\rho\,u_3$, $u_2\,\rho\,u_3$, $w_1\,\rho\,w_3$, $w_2\,\rho\,w_3$. Per il Lemma~\ref{lem:rho-sost}
+        \[
+        w_1\sbq{u_1/x}\,\rho\,w_3\sbq{u_3/x}
+        \qquad\text{e}\qquad
+        w_2\sbq{u_2/x}\,\rho\,w_3\sbq{u_3/x},
+        \]
+        cioè $t_1\,\rho\,w_3\sbq{u_3/x}$ e $t_2\,\rho\,w_3\sbq{u_3/x}$. Basta porre $t_3=w_3\sbq{u_3/x}$. \qedhere
+    \end{enumerate}
+\end{enumerate}
+\end{proof}
+
+\begin{coro}\label{coro:beta-CR}
+La $\beta$-riduzione ha la proprietà di Church-Rosser.
+\end{coro}
+\begin{proof}
+Mostriamo che $\beta$ è la chiusura transitiva $\rho'$ di $\rho$; il risultato segue allora dal Teorema~\ref{thm:rho-CR} e dal Lemma~\ref{lem:CR-chiusura}.
+
+Si ha $\rho\subseteq\beta$: lo si verifica per induzione sulle regole che definiscono $\rho$. La regola~1 segue dalla riflessività di $\beta$; le regole~2 e~3 dal fatto che $\beta$ passa al contesto (Proposizione~\ref{prop:beta-contesto}); per la regola~4, se $t\,\rho\,t'$ e $u\,\rho\,u'$, per ipotesi induttiva $t\,\beta\,t'$ e $u\,\beta\,u'$, quindi
+\[
+(\lambda x\,u)t\ \beta\ (\lambda x\,u')t'\ \beta\ u'\sbq{t'/x},
+\]
+ancora per la Proposizione~\ref{prop:beta-contesto}. Poiché $\beta$ è transitiva, $\rho'\subseteq\beta$.
+
+Viceversa $\rho'$ è transitiva e passa al contesto: infatti se $t\,\rho'\,t'$ tramite $t_0,\dots,t_n$, allora $\lambda x\,t_0,\dots,\lambda x\,t_n$ collega $\lambda x\,t$ a $\lambda x\,t'$ in $\rho$. Se inoltre $u\,\rho'\,u'$ tramite $u_0,\dots,u_m$, la successione
+\[
+(u_0)t_0,\ (u_1)t_0,\ \dots,\ (u_m)t_0,\ (u_m)t_1,\ \dots,\ (u_m)t_n
+\]
+collega $(u)t$ a $(u')t'$ in $\rho$ per le regole~1 e~3. Inoltre $(\lambda x\,u)t\,\rho\,u\sbq{t/x}$ per la regola~4 (con $t\,\rho\,t$ e $u\,\rho\,u$). Per la Proposizione~\ref{prop:beta-contesto}, $\beta\subseteq\rho'$. Dunque $\beta=\rho'$.
+\end{proof}
+
+Si definisce sull'insieme $\Lambda$ la \emph{$\beta$-equivalenza}, come la più piccola relazione binaria di equivalenza che contiene $\beta_0$ (oppure $\beta$, che è lo stesso). Equivalentemente, $t\simeq_\beta t'$ se e soltanto se esiste una successione
+\[
+t=t_1,t_2,\dots,t_n=t'
+\]
+con $t_i\,\beta_0\,t_{i+1}$ oppure $t_{i+1}\,\beta_0\,t_i$ per $1\le i<n$. In tal caso si dice che $t$ è \emph{$\beta$-equivalente} a $t'$, e si scrive $t\simeq_\beta t'$.
+
+\begin{prop}\label{prop:beta-equiv-confluenza}
+$t\simeq_\beta t'$ se e soltanto se esiste un termine $u$ tale che $t\,\beta\,u$ e $t'\,\beta\,u$.
+\end{prop}
+\begin{proof}
+La necessità della condizione segue da $\beta\subseteq\simeq_\beta$ e dal fatto che $\simeq_\beta$ è simmetrica e transitiva: $t\simeq_\beta u\simeq_\beta t'$.
+
+Per la sufficienza, consideriamo la relazione $\simeq$ definita da: $t\simeq t'$ se e soltanto se esiste $u$ tale che $t\,\beta\,u$ e $t'\,\beta\,u$. Essa contiene $\beta$ ed è riflessiva e simmetrica. È transitiva: se $t\simeq t'$ e $t'\simeq t''$, si ha $t\,\beta\,u$, $t'\,\beta\,u$ e $t'\,\beta\,v$, $t''\,\beta\,v$; per il Corollario~\ref{coro:beta-CR} esiste $w$ con $u\,\beta\,w$ e $v\,\beta\,w$, quindi $t\,\beta\,w$ e $t''\,\beta\,w$. Dunque $\simeq$ è una relazione di equivalenza che contiene $\beta_0$, e perciò contiene $\simeq_\beta$.
+\end{proof}
+
+\begin{coro}[Unicità della forma normale]\label{coro:unicita-forma-normale}
+Dato un termine $t$, se esiste $t'$ in forma normale tale che $t\simeq_\beta t'$, allora ogni $t''$ normale e $\beta$-equivalente a $t$ è $\alpha$-equivalente a $t'$.
+\end{coro}
+\begin{proof}
+Da $t'\simeq_\beta t\simeq_\beta t''$ segue $t'\simeq_\beta t''$, quindi per la Proposizione~\ref{prop:beta-equiv-confluenza} esiste $u$ con $t'\,\beta\,u$ e $t''\,\beta\,u$. Un termine normale non contiene redessi, quindi non esiste $s$ con $t'\,\beta_0\,s$, e lo stesso per $t''$: dunque $u\equiv_\alpha t'$ e $u\equiv_\alpha t''$, cioè $t'\equiv_\alpha t''$.
+\end{proof}
+
+% ------------------------------------------------------------
+\subsection{Riduzione di testa}
+
+Ad ogni sequenza di simboli ``$(\lambda$'' nella scrittura di un termine corrisponde uno ed un solo redesso (un redesso si scrive $(\lambda x\,u)t$). Si può dunque definire, per un qualsiasi termine non normale, il suo \emph{redesso più a sinistra}.
+
+\begin{defi}[$\beta$-riduzione sinistra]
+Sia $\succ$ la relazione binaria così definita su $\Lambda$: $t\succ t'$ se e soltanto se $t,t'\in\Lambda$ e $t'$ è ottenuto da $t$ riducendo il suo redesso più a sinistra (se esiste).
+\end{defi}
+
+\begin{prop}\label{prop:forma-testa}
+Ogni termine $t\in\Lambda$ si scrive in uno ed un solo modo nella forma
+\[
+\lambda x_1\dots\lambda x_m\,(v)t_1\dots t_n,
+\]
+essendo $x_1,\dots,x_m$ delle variabili, $t_1,\dots,t_n$ dei termini ($m,n\ge0$) e con $v$ una variabile oppure un redesso.
+\end{prop}
+\begin{proof}
+Per induzione sulla lunghezza di $t$.
+\begin{itemize}
+    \item Se $t$ è una variabile, l'unica scrittura è con $m=0$, $n=0$ e $v=t$.
+    \item Se $t=\lambda x\,t'$, allora in ogni scrittura di $t$ si ha $m\ge1$ e $x_1=x$, e le scritture di $t$ sono in corrispondenza biunivoca con quelle di $t'$ (che sono una sola per ipotesi induttiva, essendo $t'$ più corto di $t$), con $m=m'+1$ e $n=n'$.
+    \item Se $t=(w)s$, in ogni scrittura di $t$ si ha $m=0$.
+    \begin{itemize}
+        \item Se $w$ comincia per $\lambda$, allora $t$ è un redesso, e una scrittura è $v=t$, $n=0$. Non ce ne sono altre: se fosse $n\ge1$ si avrebbe $w=(v)t_1\dots t_{n-1}$, che non comincia per $\lambda$.
+        \item Se $w$ non comincia per $\lambda$, allora $t$ non è un redesso, quindi $n\ge1$ in ogni scrittura, e $t=((v)t_1\dots t_{n-1})t_n$ con $s=t_n$ e $w=(v)t_1\dots t_{n-1}$. Dunque le scritture di $t$ sono in corrispondenza biunivoca con quelle di $w$ (con $m=0$), che esiste ed è unica per ipotesi induttiva. \qedhere
+    \end{itemize}
+\end{itemize}
+\end{proof}
+
+\begin{defi}[Forma normale di testa]\label{def:forma-normale-testa}
+Dato un termine $t$ si dirà che $t$ è in \emph{forma normale di testa} se si scrive nella prima forma della proposizione precedente, cioè $t=\lambda x_1\dots\lambda x_m\,(x)t_1\dots t_n$ essendo $x$ una variabile. Nel caso in cui il termine sia del secondo tipo, cioè
+\[
+t=\lambda x_1\dots\lambda x_m\,(\lambda x\,u)v\,t_1\dots t_n,
+\]
+chiameremo $(\lambda x\,u)v$ il \emph{redesso di testa} di $t$.
+\end{defi}
+
+\begin{defi}[$\beta$-riduzione di testa]
+Sia $\succ_\tau$ la relazione binaria così definita su $\Lambda$: $t\succ_\tau t'$ se e soltanto se $t,t'\in\Lambda$ e $t'$ è ottenuto da $t$ riducendo il suo redesso di testa (se esiste).
+\end{defi}
+
+% ------------------------------------------------------------
+\subsection{Termini risolubili}
+
+\begin{defi}[Termini risolubili]\label{def:risolubile}
+Un termine $t$ del $\lambda$-calcolo si dice \emph{risolubile} se, per ogni termine $u$, esistono delle variabili $x_1,\dots,x_k$ e dei termini $u_1,\dots,u_k,v_1,\dots,v_j$ ($k,j\ge0$) tali che
+\[
+\bigl(t\sbq{u_1/x_1,\dots,u_k/x_k}\bigr)v_1\dots v_j\ \simeq_\beta\ u.
+\]
+\end{defi}
+
+\begin{prop}[Proprietà dei termini risolubili]\label{prop:risolubili}
+Valgono le seguenti caratterizzazioni.
+\begin{enumerate}
+    \item Se $t$ è un termine chiuso, allora $t$ è risolubile se e soltanto se esistono $v_1,\dots,v_j$ tali che $(t)v_1\dots v_j\simeq_\beta I$, dove $I=\lambda x\,x$.
+    \item Un termine $t$ è risolubile se e soltanto se lo è la sua chiusura, cioè $\lambda x_1\dots\lambda x_n\,t$, con $\{x_1,\dots,x_n\}$ l'insieme delle variabili libere di $t$.
+    \item Se $(t)v$ è un termine risolubile, allora anche $t$ lo è.
+    \item Se $t$ ha una forma normale di testa $t_0=\lambda x_1\dots\lambda x_m\,(x)u_1\dots u_n$ (cioè $t\,\beta\,t_0$), allora ogni forma normale di testa $t'$ di $t$ si scrive, a meno di $\equiv_\alpha$,
+    \[
+    \lambda x_1\dots\lambda x_m\,(x)u'_1\dots u'_n
+    \qquad\text{con }u'_i\simeq_\beta u_i.
+    \]
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Useremo due fatti. Il primo: se $a\simeq_\beta b$ allora $a\sbq{s/z}\simeq_\beta b\sbq{s/z}$, perché per la Proposizione~\ref{prop:beta-equiv-confluenza} esiste $c$ con $a\,\beta\,c$ e $b\,\beta\,c$, e per la Proposizione~\ref{prop:beta-sost} (con $u=u'$ e $t=t'$) si ha $a\sbq{s/z}\,\beta\,c\sbq{s/z}$ e $b\sbq{s/z}\,\beta\,c\sbq{s/z}$. Il secondo: per ogni scelta dei termini $w_1,\dots,w_n$ si ha
+\[
+(\lambda x_1\dots\lambda x_n\,t)\,w_1\dots w_n\ \simeq_\beta\ t\sbq{w_1/x_1,\dots,w_n/x_n},
+\]
+come si vede contraendo successivamente gli $n$ redessi di testa e usando i Lemmi~\ref{lem:S-composta} e~\ref{lem:S-doppia}. Inoltre $\simeq_\beta$ passa al contesto, perché lo fa $\beta$ (Proposizione~\ref{prop:beta-contesto}), e $(I)a\,\beta\,a$ per ogni $a$.
+
+\emph{Punto 1.} Se $t$ è chiuso, $t\sbq{u_1/x_1,\dots,u_k/x_k}\equiv_\alpha t$ per il Lemma~\ref{lem:S-var-non-libere}. Quindi, scegliendo $u=I$ nella definizione, $t$ risolubile implica $(t)v_1\dots v_j\simeq_\beta I$ per opportuni $v_1,\dots,v_j$. Viceversa, se $(t)v_1\dots v_j\simeq_\beta I$, per ogni $u$ si ha $(t)v_1\dots v_j\,u\simeq_\beta(I)u\simeq_\beta u$, quindi $t$ è risolubile (con $k=0$ e i termini $v_1,\dots,v_j,u$).
+
+\emph{Punto 2.} Sia $t^c=\lambda x_1\dots\lambda x_n\,t$.
+
+($\Leftarrow$) Se $t^c$ è risolubile, essendo chiuso, per il punto~1 esistono $v_1,\dots,v_j$ con $(t^c)v_1\dots v_j\simeq_\beta I$. Possiamo supporre $j\ge n$: altrimenti si aggiungono $n-j$ termini uguali a $I$, e $(I)\,I\dots I\simeq_\beta I$. Allora
+\[
+\bigl(t\sbq{v_1/x_1,\dots,v_n/x_n}\bigr)v_{n+1}\dots v_j\ \simeq_\beta\ (t^c)v_1\dots v_j\ \simeq_\beta\ I,
+\]
+e, come nel punto~1, per ogni $u$ si ottiene $(t\sbq{v_1/x_1,\dots,v_n/x_n})v_{n+1}\dots v_j\,u\simeq_\beta u$: $t$ è risolubile.
+
+($\Rightarrow$) Se $t$ è risolubile, scegliendo $u=I$ esistono $y_1,\dots,y_k$ e $u_1,\dots,u_k,v_1,\dots,v_j$ con $T:=\bigl(t\sbq{u_1/y_1,\dots,u_k/y_k}\bigr)v_1\dots v_j\simeq_\beta I$. Siano $z_1,\dots,z_r$ le variabili libere di $T$, e sostituiamo $I$ a ciascuna di esse: per il primo fatto $T\sbq{I/z_1,\dots,I/z_r}\simeq_\beta I$. Per i Lemmi~\ref{lem:S-composta} e~\ref{lem:S-doppia}, il termine $T\sbq{I/z_1,\dots,I/z_r}$ si scrive $(t\sbq{\tilde u_1/y_1,\dots,\tilde u_k/y_k,\,I/z'_1,\dots})\tilde v_1\dots\tilde v_j$, dove $\tilde u_i,\tilde v_i$ sono i termini $u_i,v_i$ con $I$ sostituito alle $z_l$, e $z'_1,\dots$ sono le $z_l$ che sono variabili libere di $t$ e diverse dalle $y_i$. In questo termine i sostituenti sono tutti chiusi e tutte le variabili libere di $t$ sono sostituite. Siano $w_1,\dots,w_n$ i sostituenti delle variabili libere $x_1,\dots,x_n$ di $t$ (chiusi). Allora, essendo i $w_i$ chiusi, $(t^c)w_1\dots w_n\tilde v_1\dots\tilde v_j\simeq_\beta I$, e $t^c$ è risolubile per il punto~1.
+
+\emph{Punto 3.} Per ogni $w$ esistono $x_1,\dots,x_k$ e $u_1,\dots,u_k,v_1,\dots,v_j$ tali che
+\[
+\bigl((t)v\bigr)\sbq{u_1/x_1,\dots,u_k/x_k}\,v_1\dots v_j\ \simeq_\beta\ w.
+\]
+Posto $\mathbf S=u_1/x_1,\dots,u_k/x_k$, si ha $\bigl((t)v\bigr)\sbq{\mathbf S}=\bigl(t\sbq{\mathbf S}\bigr)\,v\sbq{\mathbf S}$, quindi gli stessi $x_i,u_i$ e i termini $v\sbq{\mathbf S},v_1,\dots,v_j$ mostrano che $t$ è risolubile.
+
+\emph{Punto 4.} Sia $t'$ in forma normale di testa con $t\,\beta\,t'$. Per il Corollario~\ref{coro:beta-CR} esiste $s$ con $t_0\,\beta\,s$ e $t'\,\beta\,s$. Un termine della forma $\lambda x_1\dots\lambda x_m\,(x)u_1\dots u_n$ ha solo redessi dentro gli $u_i$: infatti il suo redesso più esterno non può essere in testa, perché $x$ è una variabile. Per la Definizione~\ref{def:beta0}, ogni passo $\beta_0$ ne modifica quindi un solo $u_i$, e per induzione sul numero di passi si ha $s\equiv_\alpha\lambda x_1\dots\lambda x_m\,(x)s_1\dots s_n$ con $u_i\,\beta\,s_i$. Analogamente, se $t'=\lambda y_1\dots\lambda y_{m'}\,(y)u'_1\dots u'_{n'}$, si ha $s\equiv_\alpha\lambda y_1\dots\lambda y_{m'}\,(y)s'_1\dots s'_{n'}$ con $u'_i\,\beta\,s'_i$. Per l'unicità della scrittura (Proposizione~\ref{prop:forma-testa}) si ha $m=m'$, $n=n'$, la stessa variabile di testa (a meno di $\equiv_\alpha$) e $s_i\equiv_\alpha s'_i$. Quindi $u_i\simeq_\beta s_i\equiv_\alpha s'_i\simeq_\beta u'_i$.
+\end{proof}
