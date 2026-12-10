@@ -215,10 +215,10 @@ Vogliamo sostituire il termine $t = x$ al posto della variabile libera $y$, calc
 
 \begin{lemm}[Indipendenza dall'ordine]\label{lem:sost-perm}
 Il risultato della sostituzione semplice resta inalterato se viene modificato l'ordine delle variabili: per ogni permutazione $\sigma$ degli indici $\{1,\dots,k\}$ si ha
-\begin{multline*}
-u\sbl{\Sx}\\
+\[
+u\sbl{\Sx}
 =u\sbl{\Ssg}.
-\end{multline*}
+\]
 \end{lemm}
 \vediprova{sost-perm}
 
@@ -230,28 +230,28 @@ Ad esempio, il termine $t=y$ non è liberamente sostituibile in $u=\lambda y\,((
 
 \begin{lemm}\label{lem:sost-var-non-libere}
 Siano $v,t_1,\dots,t_k,u_1,\dots,u_l$ dei $\lambda$-termini, e $x_1,\dots,x_k,y_1,\dots,y_l$ delle variabili distinte. Se $y_1,\dots,y_l$ non sono libere in $v$, si ha:
-\begin{multline*}
+\[
 v\sbl{\Sx,\Sy}\\
 =v\sbl{\Sx}.
-\end{multline*}
+\]
 \end{lemm}
 \vediprova{sost-var-non-libere}
 
 \begin{lemm}\label{lem:sost-composta}
 Siano $v,t_1,\dots,t_k,u_1,\dots,u_l$ dei $\lambda$-termini, e $x_1,\dots,x_k,y_1,\dots,y_l$ delle variabili distinte. Se $y_1,\dots,y_l$ non sono libere in $t_1,\dots,t_k$, si ha:
-\begin{multline*}
+\[
 v\sbl{\Sx}\sbl{\Sy}\\
 =v\sbl{\Sx,\Sy}.
-\end{multline*}
+\]
 \end{lemm}
 \vediprova{sost-composta}
 
 \begin{lemm}\label{lem:sost-rinomina}
 Siano $u,t_1,\dots,t_k$ dei $\lambda$-termini e $\{x_1,\dots,x_k\}$, $\{y_1,\dots,y_k\}$ due insiemi di variabili distinte. Se le $y_i$ $(1\le i\le k)$ non compaiono in $u$ (ovvero $y_i\notin \mathrm{FV}(u)\cup\mathrm{BV}(u)$) si ha:
-\begin{multline*}
+\[
 u\sbl{\Sr}\sbl{\Sty}\\
 =u\sbl{\Sx}.
-\end{multline*}
+\]
 \end{lemm}
 \vediprova{sost-rinomina}
 
@@ -318,7 +318,10 @@ t\,\rho\,t',\, u\,\rho\,u' & \Rightarrow (u)t\,\rho\,(u')t'.
 \end{array}
 \]
 \end{defi}
-
+Questa definizzione dice sostanzialmente
+che, una relazione con questa proprietà ammette delle sosttuzioni locali:
+se due sottotermini di due termini sono equivalenti ... allora se tutto il resto
+dei termini sono equivalenti allora tutto il termine anche dopo le sostituizini sono equicalenti.
 \begin{prop}\label{prop:alpha-contesto}
 La relazione $\equiv_\alpha$ passa al contesto.
 \end{prop}
@@ -340,10 +343,10 @@ u\sbl{\Sx}\,\rho\,u\sbl{\Sxp}.
 
 \begin{prop}\label{prop:alpha-sost-termini}
 Se $t_1,\dots,t_k,t'_1,\dots,t'_k$ sono dei termini, e $x_1,\dots,x_k$ delle variabili distinte, si ha:
-\begin{multline*}
+\[
 t_1\equiv_\alpha t'_1,\dots,t_k\equiv_\alpha t'_k \Rightarrow\\
 u\sbl{\Sx}\equiv_\alpha u\sbl{\Sxp}.
-\end{multline*}
+\]
 \end{prop}
 \begin{proof}
 Per la Proposizione~\ref{prop:alpha-contesto} la relazione $\equiv_\alpha$ passa al contesto; l'affermazione è allora il Lemma~\ref{lem:contesto-sost} applicato a $\rho={\equiv_\alpha}$.
@@ -390,10 +393,10 @@ Il termine $u'$ della definizione esiste per il Lemma~\ref{lem:alpha-non-legate}
 u\equiv_\alpha u' \Rightarrow u\sbq{\Sx}\equiv_\alpha u'\sbq{\Sx}.
 \]
 Inoltre, dalla Proposizione~\ref{prop:alpha-sost-termini} deriva che:
-\begin{multline*}
+\[
 t_1\equiv_\alpha t'_1,\dots,t_k\equiv_\alpha t'_k \Rightarrow\\
 u\sbq{\Sx}\equiv_\alpha u\sbq{\Sxp}.
-\end{multline*}
+\]
 Ne risulta che l'operazione di sostituzione
 \[
 (u,t_1,\dots,t_k)\mapsto u\sbq{\Sx}
@@ -403,26 +406,26 @@ Ne risulta che l'operazione di sostituzione
 
 \begin{lemm}\label{lem:S-var-non-libere}
 Siano $v,t_1,\dots,t_k,u_1,\dots,u_l$ dei termini del $\lambda$-calcolo, $x_1,\dots,x_k,y_1,\dots,y_l$ delle variabili distinte. Se $y_1,\dots,y_l$ non sono libere in $v$, si ha:
-\begin{multline*}
+\[
 v\sbq{\Sx,\Sy}\\
 \equiv_\alpha v\sbq{\Sx}.
-\end{multline*}
+\]
 \end{lemm}
 
 \begin{lemm}\label{lem:S-composta}
 Siano $v,t_1,\dots,t_k,u_1,\dots,u_l$ termini del $\lambda$-calcolo, $x_1,\dots,x_k$ e $y_1,\dots,y_l$ delle variabili distinte. Se $y_1,\dots,y_l$ non sono libere in $t_1,\dots,t_k$ si ha:
-\begin{multline*}
+\[
 v\sbq{\Sx}\sbq{\Sy}\\
 \equiv_\alpha v\sbq{\Sx,\Sy}.
-\end{multline*}
+\]
 \end{lemm}
 
 \begin{lemm}\label{lem:S-rinomina}
 Siano $u,t_1,\dots,t_k$ termini, $\{x_1,\dots,x_k\}$, $\{y_1,\dots,y_k\}$ due insiemi di variabili distinte tali che le $y_i$ non siano libere in $u$. Si ha quindi:
-\begin{multline*}
+\[
 u\sbq{\Sr}\sbq{\Sty}\\
 \equiv_\alpha u\sbq{\Sx}.
-\end{multline*}
+\]
 \end{lemm}
 \begin{proof}[Dimostrazione dei Lemmi~\ref{lem:S-var-non-libere}, \ref{lem:S-composta} e \ref{lem:S-rinomina}]
 Sono i Lemmi~\ref{lem:sost-var-non-libere}, \ref{lem:sost-composta} e \ref{lem:sost-rinomina} per la sostituzione con rinomina. Per il Lemma~\ref{lem:alpha-non-legate} si scelgono rappresentanti dei termini coinvolti le cui variabili legate non siano né tra le $x_i$, $y_j$ né libere in uno qualsiasi dei termini coinvolti. Per tali rappresentanti $\sbq{\cdot}$ coincide con $\sbl{\cdot}$, e il risultato segue dal corrispondente lemma sulla sostituzione semplice; poiché, per la Proposizione~\ref{prop:alpha-sost-ipotesi} e la Proposizione~\ref{prop:alpha-sost-termini}, il risultato di $\sbq{\cdot}$ è ben definito a meno di $\equiv_\alpha$, si ottiene la tesi per tutti i rappresentanti.
@@ -432,17 +435,17 @@ Il lemma seguente, al contrario, non è vero per la sostituzione semplice.
 
 \begin{lemm}\label{lem:S-doppia}
 Siano $u,a_1,\dots,a_k,b_1,\dots,b_l$ dei termini e $x_1,\dots,x_k,y_1,\dots,y_l$ delle variabili distinte. Si ha allora:
-\begin{multline*}
+\[
 u\sbq{\Sb}\sbq{\Sa}\\
 \equiv_\alpha u\sbq{\Sa,\Sbp}
-\end{multline*}
+\]
 con $b'_j := b_j\sbq{\Sa}$ per $1\le j\le l$.
 
 Se inoltre $y_1,\dots,y_l$ non sono libere nei termini $a_1,\dots,a_k$, allora:
-\begin{multline*}
+\[
 u\sbq{\Sb}\sbq{\Sa}\\
 \equiv_\alpha u\sbq{\Sa}\sbq{\Sbp}.
-\end{multline*}
+\]
 \end{lemm}
 \vediprova{S-doppia}
 
