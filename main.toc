@@ -94,19 +94,20 @@
 \contentsline {subsection}{\numberline {D.2}Macchine di Turing}{213}{subsection.Alph4.2}%
 \contentsline {subsection}{\numberline {D.3}Pumping lemma}{228}{subsection.Alph4.3}%
 \contentsline {subsection}{\numberline {D.4}Funzioni ricorsive}{232}{subsection.Alph4.4}%
-\contentsline {section}{\numberline {E}Esoneri ed esami}{242}{appendix.Alph5}%
-\contentsline {subsection}{\numberline {E.1}Esonero 1 - 13/11/2024}{242}{subsection.Alph5.1}%
-\contentsline {subsection}{\numberline {E.2}Esonero 1 - 10/11/2023}{248}{subsection.Alph5.2}%
-\contentsline {subsection}{\numberline {E.3}Esonero 1 - 08/11/2022}{252}{subsection.Alph5.3}%
-\contentsline {subsection}{\numberline {E.4}Esonero 1 - 10/11/2021}{262}{subsection.Alph5.4}%
-\contentsline {subsection}{\numberline {E.5}Esonero 1 - 11/11/2019}{269}{subsection.Alph5.5}%
-\contentsline {subsection}{\numberline {E.6}Esonero 1 - 08/11/2018}{274}{subsection.Alph5.6}%
-\contentsline {subsection}{\numberline {E.7}Esonero 1 - 13/04/2017}{279}{subsection.Alph5.7}%
-\contentsline {subsection}{\numberline {E.8}Esonero 1 - 10/11/2017}{285}{subsection.Alph5.8}%
-\contentsline {subsection}{\numberline {E.9}Esonero 1 - 30/10/2012}{290}{subsection.Alph5.9}%
-\contentsline {subsection}{\numberline {E.10}Esonero 1 - 10/11/2008}{295}{subsection.Alph5.10}%
-\contentsline {subsection}{\numberline {E.11}Esonero 1 - 08/11/2006}{299}{subsection.Alph5.11}%
-\contentsline {subsection}{\numberline {E.12}Esonero 1 - 04/11/2005}{306}{subsection.Alph5.12}%
-\contentsline {subsection}{\numberline {E.13}Esonero 2 - 10/01/2023}{311}{subsection.Alph5.13}%
-\contentsline {subsection}{\numberline {E.14}Lavoro individuale 1 - Consegna 30/10/2012}{314}{subsection.Alph5.14}%
-\contentsline {subsection}{\numberline {E.15}Lavoro individuale 1 - Consegna 05/11/2009}{322}{subsection.Alph5.15}%
+\contentsline {subsection}{\numberline {D.5}Lambda calcolo}{242}{subsection.Alph4.5}%
+\contentsline {section}{\numberline {E}Esoneri ed esami}{248}{appendix.Alph5}%
+\contentsline {subsection}{\numberline {E.1}Esonero 1 - 13/11/2024}{248}{subsection.Alph5.1}%
+\contentsline {subsection}{\numberline {E.2}Esonero 1 - 10/11/2023}{254}{subsection.Alph5.2}%
+\contentsline {subsection}{\numberline {E.3}Esonero 1 - 08/11/2022}{258}{subsection.Alph5.3}%
+\contentsline {subsection}{\numberline {E.4}Esonero 1 - 10/11/2021}{268}{subsection.Alph5.4}%
+\contentsline {subsection}{\numberline {E.5}Esonero 1 - 11/11/2019}{275}{subsection.Alph5.5}%
+\contentsline {subsection}{\numberline {E.6}Esonero 1 - 08/11/2018}{280}{subsection.Alph5.6}%
+\contentsline {subsection}{\numberline {E.7}Esonero 1 - 13/04/2017}{285}{subsection.Alph5.7}%
+\contentsline {subsection}{\numberline {E.8}Esonero 1 - 10/11/2017}{291}{subsection.Alph5.8}%
+\contentsline {subsection}{\numberline {E.9}Esonero 1 - 30/10/2012}{296}{subsection.Alph5.9}%
+\contentsline {subsection}{\numberline {E.10}Esonero 1 - 10/11/2008}{301}{subsection.Alph5.10}%
+\contentsline {subsection}{\numberline {E.11}Esonero 1 - 08/11/2006}{305}{subsection.Alph5.11}%
+\contentsline {subsection}{\numberline {E.12}Esonero 1 - 04/11/2005}{312}{subsection.Alph5.12}%
+\contentsline {subsection}{\numberline {E.13}Esonero 2 - 10/01/2023}{317}{subsection.Alph5.13}%
+\contentsline {subsection}{\numberline {E.14}Lavoro individuale 1 - Consegna 30/10/2012}{320}{subsection.Alph5.14}%
+\contentsline {subsection}{\numberline {E.15}Lavoro individuale 1 - Consegna 05/11/2009}{328}{subsection.Alph5.15}%

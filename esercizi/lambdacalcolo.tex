@@ -1,0 +1,254 @@
+\begin{ex}
+Sia $t$ il $\lambda$-termine
+\[
+t=\lambda x\big((\underline{2})(x)(y)x\big)x
+\]
+dove gli interi sottolineati indicano i termini numerali di Church:
+\[
+\underline{n}=\lambda f\lambda x\underbrace{(f)\dots(f)}_{n\text{-volte}}x .
+\]
+Rispondere ai seguenti quesiti (motivando le risposte):
+\begin{enumerate}
+    \item dire se il termine $t$ sia in forma normale;
+    \item calcolare la forma normale (se esiste) di $(t)\delta$, dove $\delta:=\lambda x(x)x$;
+    \item rappresentare $(t)\delta$ come grafo di condivisione;
+    \item ridurre il grafo alla forma normale;
+    \item mostrare la procedura di rilettura del $\lambda$-termine a partire dal grafo ottenuto.
+\end{enumerate}
+\end{ex}
+
+\begin{sol}
+Poniamo $A:=(x)(y)x$, così che
+\[
+t=\lambda x\big((\underline{2})A\big)x,
+\qquad
+\underline{2}=\lambda f\lambda x(f)(f)x .
+\]
+
+\begin{enumerate}
+    \item Il termine $t$ \emph{non} è in forma normale, perché contiene il redesso
+    \[
+    (\underline{2})A=(\lambda f\,\lambda x(f)(f)x)A,
+    \]
+    cioè un'applicazione il cui primo termine è un'astrazione.
+
+    \item Cerchiamo la forma normale di $(t)\delta$. Riduciamo prima $t$ al suo interno.
+    Il redesso $(\underline{2})A$ si riduce sostituendo $A$ a $f$ nel corpo $\lambda x(f)(f)x$.
+    Poiché $x$ compare libera in $A$, prima di sostituire dobbiamo rinominare la variabile legata $x$ in $w$
+    ($\equiv_\alpha$), altrimenti $x$ verrebbe catturata dall'astrazione:
+    \begin{align*}
+    t &= \lambda x\big((\lambda f\,\lambda x(f)(f)x)\,A\big)x\\
+      &\equiv_\alpha \lambda x\big((\lambda f\,\lambda w(f)(f)w)\,A\big)x\\
+      &\to_\beta \lambda x\big(\lambda w(f)(f)w\big)[A/f]\,x
+       = \lambda x\big(\lambda w(A)(A)w\big)x .
+    \end{align*}
+    Il termine ottenuto contiene ancora il redesso $(\lambda w(A)(A)w)x$, che si riduce con $x$ come argomento
+    e $(A)(A)w$ come corpo:
+    \[
+    \lambda x\big(\lambda w(A)(A)w\big)x
+    \to_\beta
+    \lambda x\,\big((A)(A)w\big)[x/w]
+    =\lambda x(A)(A)x
+    =\lambda x\big((x)(y)x\big)\big((x)(y)x\big)x ,
+    \]
+    che non contiene redessi, ed è dunque la forma normale di $t$.
+
+    Applichiamo ora $\delta=\lambda x(x)x$ a questo termine. Sostituendo $\delta$ a $x$ nel corpo otteniamo
+    \[
+    (t)\delta\to_\beta^{*}
+    \big((\delta)(y)\delta\big)\big((\delta)(y)\delta\big)\delta .
+    \]
+    Il sottotermine $(\delta)(y)\delta$ è un redesso: sostituendo $B':=(y)\delta$ alla variabile $x$ nel corpo $(x)x$
+    di $\delta$ si ha
+    \[
+    (\delta)(y)\delta\to_\beta \big((y)\delta\big)(y)\delta .
+    \]
+    Il redesso compare due volte, e riducendole entrambe si ottiene
+    \[
+    \big[\big((y)\delta\big)(y)\delta\big]\big[\big((y)\delta\big)(y)\delta\big]\delta .
+    \]
+    Questo termine è in forma normale: le sole applicazioni che compaiono hanno come testa la variabile $y$
+    oppure un'applicazione di testa $y$, mentre $\delta$ compare solo come argomento (ed è a sua volta in forma normale).
+    Per la confluenza (Church--Rosser) la forma normale è unica, quindi questa è \emph{la} forma normale di $(t)\delta$.
+\end{enumerate}
+\end{sol}
+
+\newpage
+
+\begin{ex}
+Codifichiamo le stringhe binarie nel $\lambda$-calcolo. Per una stringa binaria $(b_{n-1}\dots b_0)_2$, che rappresenta un numero $x$, poniamo
+\[
+(x)_2:=\lambda x_0\lambda x_1\lambda z\,\big(\cdots(((z)x_{b_0})x_{b_1})\cdots\big)x_{b_{n-1}} .
+\]
+Siano $\mathsf{true}:=\lambda x\,\lambda y\,x$ e $\mathsf{false}:=\lambda x\,\lambda y\,y$ i booleani di Church, e sia $\langle a,b\rangle:=\lambda p\,((p)a)b$ la coppia.
+\begin{enumerate}
+    \item Scrivere $(7)_2$.
+    \item Sia $C:(b_{n-1}\dots b_0)\mapsto(\overline{b_{n-1}},\dots,\overline{b_0})$ la mappa che complementa la sequenza. Scrivere un $\lambda$-termine $C$ che la rappresenti e verificarlo calcolando $(C)(111)_2$.
+    \item Siano $A_0(b_{n-1}\dots b_0):=(0\,b_{n-1}\dots b_0)$ e $A_1(b_{n-1}\dots b_0):=(1\,b_{n-1}\dots b_0)$. Scrivere i $\lambda$-termini $A_0$ e $A_1$ e, più in generale, un $\lambda$-termine $A$ tale che
+    \[
+    A\big((b_{n-1}\dots b_0),b\big):=(b\,b_{n-1}\dots b_0).
+    \]
+    Verificarlo calcolando $((A)(111)_2)\,\mathsf{true}$.
+    \item Scrivere un $\lambda$-termine $A_0^{\mathrm{LSB}}$ tale che $(A_0^{\mathrm{LSB}})(b_{n-1}\dots b_0)_2\to_\beta^*(b_{n-1}\dots b_0\,0)_2$, cioè che scriva lo zero alla fine della stringa.
+    \item (Join) Scrivere un $\lambda$-termine $J$ che concateni due stringhe:
+    \[
+    (J)(b_2b_1b_0)_2\,(c_2c_1c_0)_2\to_\beta^*(b_2b_1b_0c_2c_1c_0)_2 .
+    \]
+    Verificarlo su $(100)_2$ e $(11)_2$.
+    \item (Iterazione sui bit, per definire $\mathrm{Map}$) Si vuole definire
+    \[
+    \mathrm{Map}(F,b_n\dots b_0):=(F(b_{n-1}),\dots,F(b_0))_2 .
+    \]
+    A tale scopo si usano le coppie $\langle a,b\rangle$.
+    \begin{enumerate}
+        \item Calcolare $(\langle u_0,v_0\rangle)\langle u_1,v_1\rangle$ e dedurne $(\langle M,v_0\rangle)\langle M,v_1\rangle$.
+        \item Dato un $\lambda$-termine $F$, trovare $M$ tale che
+        \[
+        (((M)M)v_1)v_0\to_\beta^*\langle M,((F)v_1)v_0\rangle \qquad\text{per ogni coppia di termini }v_0,v_1 .
+        \]
+        \item Calcolare, per $F:=\lambda x\lambda y\,(x)y$,
+        \[
+        \big(\big((0011)_2\,\langle M,s_0\rangle\big)\langle M,s_1\rangle\big)\langle M,\mathrm{Base}\rangle .
+        \]
+    \end{enumerate}
+    \item (Successione di Thue--Morse) Sia $(t_n)_{n\in\mathbb N}$ la successione di stringhe binarie definita da $t_0:=0$ e $t_{n+1}:=t_n\,\overline{t_n}$, ossia
+    \[
+    0,\quad 01,\quad 0110,\quad 01101001,\quad\dots
+    \]
+    Costruire un $\lambda$-termine che, applicato al numerale di Church $\underline{n}$, restituisca $(t_n)_2$.
+\end{enumerate}
+\end{ex}
+
+\begin{sol}\
+\begin{enumerate}
+    \item Poiché $7=(111)_2$, si ha $b_0=b_1=b_2=1$ e quindi
+    \[
+    (7)_2=\lambda x_0\lambda x_1\lambda z\,(((z)x_1)x_1)x_1 .
+    \]
+
+    \item Poniamo
+    \[
+    C:=\lambda s\,\lambda a\,\lambda b\,\lambda w\,(((s)b)a)w .
+    \]
+    L'idea è scambiare i ruoli di $x_0$ e $x_1$ nella stringa: nel corpo di $s$ si sostituisce $x_0$ con $b$ e $x_1$ con $a$. Dopo la rinomina $a\mapsto x_0$, $b\mapsto x_1$, $w\mapsto z$, ogni $x_0$ diventa $x_1$ e viceversa. Calcoliamo $(C)(111)_2$:
+    \begin{align*}
+    (C)(111)_2
+    &\to_\beta \lambda a\lambda b\lambda w\,\Big(\Big(\big((111)_2\big)b\Big)a\Big)w\\
+    &=\lambda a\lambda b\lambda w\,\Big(\Big(\big(\lambda x_0\lambda x_1\lambda z\,(((z)x_1)x_1)x_1\big)b\Big)a\Big)w\\
+    &\to_\beta \lambda a\lambda b\lambda w\,\Big(\big(\lambda x_1\lambda z\,(((z)x_1)x_1)x_1\big)a\Big)w\\
+    &\to_\beta \lambda a\lambda b\lambda w\,\big(\lambda z\,(((z)a)a)a\big)w\\
+    &\to_\beta \lambda a\lambda b\lambda w\,(((w)a)a)a=_\alpha(000)_2 .
+    \end{align*}
+    Il redesso $\big(\lambda x_0\lambda x_1\lambda z\,(\dots)\big)b$ è un redesso \emph{pivot}: la variabile $x_0$ non compare nel corpo, quindi la sostituzione $[b/x_0]$ non ha effetto.
+    In generale, $(C)(b_{n-1}\dots b_0)_2\to_\beta^*(\overline{b_{n-1}}\dots\overline{b_0})_2$.
+
+   \item Per anteporre il bit $0$ (rispettivamente $1$) poniamo
+    \[
+    A_0:=\lambda s\,\lambda a\,\lambda b\,\lambda w\,\big((((s)a)b)w\big)a,
+    \qquad
+    A_1:=\lambda s\,\lambda a\,\lambda b\,\lambda w\,\big((((s)a)b)w\big)b .
+    \]
+    Il termine $(((s)a)b)w$ ricostruisce la stringa di $s$ (con $a$ al posto di $x_0$, $b$ al posto di $x_1$ e $w$ al posto di $z$). L'ultimo argomento $a$ (rispettivamente $b$) aggiunge il bit più significativo $0$ (rispettivamente $1$). Ad esempio
+    \[
+    (A_0)(111)_2\to_\beta\lambda a\lambda b\lambda w\,\Big(\Big(\Big(\big((111)_2\big)a\Big)b\Big)w\Big)a
+    \to_\beta^{3}\lambda a\lambda b\lambda w\,((((w)b)b)b)a=_\alpha(0111)_2 .
+    \]
+    Per scegliere tra $A_0$ e $A_1$ usiamo i booleani di Church $\mathsf{true}:=\lambda x\lambda y\,x$ e $\mathsf{false}:=\lambda x\lambda y\,y$: infatti
+    \[
+    \big((\mathsf{true})A_0\big)A_1\to_\beta(\lambda y\,A_0)A_1\to_\beta A_0,
+    \qquad
+    \big((\mathsf{false})A_0\big)A_1\to_\beta^{*}A_1 .
+    \]
+    Definiamo allora
+    \[
+    A:=\lambda s\,\lambda p\,\big(((p)A_0)A_1\big)s
+    \qquad\Big(\text{equivalentemente } A':=\lambda s\,\lambda p\,\lambda c\,\lambda d\,\lambda e\,\Big(\big(((s)c)d\big)e\Big)\big(((p)c)d\big)\Big).
+    \]
+    Quando il secondo argomento è un booleano $P\in\{\mathsf{true},\mathsf{false}\}$, si ha infatti $((A)s)P\to_\beta^2 (((P)A_0)A_1)s$. Esempio:
+    \begin{align*}
+    ((A)(111)_2)\,\mathsf{true}
+    &=\big((\lambda s\,\lambda p\,(((p)A_0)A_1)s)(111)_2\big)\mathsf{true}\\
+    &\to_\beta^{2}\big(((\mathsf{true})A_0)A_1\big)(111)_2\\
+    &\to_\beta^{2}(A_0)(111)_2\\
+    &\to_\beta^{4}\lambda a\lambda b\lambda w\,((((w)b)b)b)a=_\alpha(0111)_2 .
+    \end{align*}
+
+    \item Per scrivere lo zero in fondo (bit meno significativo) occorre sostituire $z$ con $(z)x_0$ \emph{prima} di leggere i bit già presenti. Poniamo
+    \[
+    A_0^{\mathrm{LSB}}:=\lambda s\,\lambda x_0\,\lambda x_1\,\lambda z\,\big(((s)x_0)x_1\big)\big((z)x_0\big).
+    \]
+    Infatti, se $s=(b_{n-1}\dots b_0)_2$, il termine $((s)x_0)x_1$ si riduce a $\lambda z\,(\cdots(((z)x_{b_0})x_{b_1})\cdots)x_{b_{n-1}}$, che applicato a $(z)x_0$ dà
+    \[
+    \lambda x_0\lambda x_1\lambda z\,\big(\cdots\big(((\,(z)x_0\,)x_{b_0})x_{b_1}\big)\cdots\big)x_{b_{n-1}}=(b_{n-1}\dots b_0\,0)_2 .
+    \]
+
+    \item Poniamo
+    \[
+    J:=\lambda s_1\,\lambda s_2\,\lambda\alpha\,\lambda\beta\,\lambda\gamma\,\big(((s_1)\alpha)\beta\big)\big((((s_2)\alpha)\beta)\gamma\big).
+    \]
+    Il termine $(((s_2)\alpha)\beta)\gamma$ scrive i bit di $s_2$, che sono i meno significativi. Il risultato è poi passato come $z$ a $s_1$, che aggiunge i propri bit in cima. Verifichiamo su $s_1=(100)_2=\lambda x_0\lambda x_1\lambda z\,(((z)x_0)x_0)x_1$ e $s_2=(11)_2=\lambda x_0\lambda x_1\lambda z\,((z)x_1)x_1$:
+    \begin{align*}
+    (J)\,s_1\,s_2
+    &\to_\beta^{2}\lambda\alpha\lambda\beta\lambda\gamma\,\big(((s_1)\alpha)\beta\big)\big((((s_2)\alpha)\beta)\gamma\big)\\
+    &\to_\beta^{3}\lambda\alpha\lambda\beta\lambda\gamma\,\big(((s_1)\alpha)\beta\big)\big(((\gamma)\beta)\beta\big)\\
+    &\to_\beta^{2}\lambda\alpha\lambda\beta\lambda\gamma\,\big(\lambda z\,(((z)\alpha)\alpha)\beta\big)\big(((\gamma)\beta)\beta\big)\\
+    &\to_\beta\lambda\alpha\lambda\beta\lambda\gamma\,\big(((((\gamma)\beta)\beta)\alpha)\alpha\big)\beta=_\alpha(10011)_2 .
+    \end{align*}
+    Lo stesso ragionamento, per induzione sulla lunghezza di $s_2$, dà $(J)(\sigma)_2(\tau)_2\to_\beta^*(\sigma\tau)_2$ per ogni coppia di stringhe $\sigma,\tau$.
+
+    \item
+    \begin{enumerate}
+        \item Per definizione di coppia,
+        \[
+        (\langle u_0,v_0\rangle)\langle u_1,v_1\rangle
+        =\big(\lambda p\,((p)u_0)v_0\big)\langle u_1,v_1\rangle
+        \to_\beta\big((\langle u_1,v_1\rangle)u_0\big)v_0
+        \to_\beta^{*}(((u_0)u_1)v_1)v_0 .
+        \]
+        In particolare, scegliendo $u_0=u_1=M$ (e $v_0$, $v_1$ qualsiasi) si ottiene
+        \[
+        (\langle M,v_0\rangle)\langle M,v_1\rangle\to_\beta^{*}(((M)M)v_1)v_0 .
+        \]
+        Si ricorda inoltre che $(\langle a,b\rangle)\,\mathsf{true}\to_\beta^{*}a$ e $(\langle a,b\rangle)\,\mathsf{false}\to_\beta^{*}b$.
+
+        \item Cerchiamo $M$ tale che $(((M)M)v_1)v_0\to_\beta^*\langle M,((F)v_1)v_0\rangle$. Basta che $M$ abbia la forma
+        \[
+        M:=\lambda m\,\lambda x_1\,\lambda x_0\,\langle m,((F)x_1)x_0\rangle
+        =\lambda m\,\lambda x_1\,\lambda x_0\,\lambda p\,((p)m)\big(((F)x_1)x_0\big).
+        \]
+        Infatti $(((M)M)v_1)v_0\to_\beta^{3}\langle M,((F)v_1)v_0\rangle$. Dunque
+        \[
+        (\langle M,v_0\rangle)\langle M,v_1\rangle\to_\beta^{*}\langle M,((F)v_1)v_0\rangle ,
+        \]
+        cioè $M$ ``passa attraverso'' la coppia e la seconda componente viene aggiornata da $F$.
+
+        \item Per $F:=\lambda x\lambda y\,(x)y$ si ha $((F)v_1)v_0\to_\beta^*(v_1)v_0$. Il termine $(0011)_2$ è $\lambda x_0\lambda x_1\lambda z\,((((z)x_1)x_1)x_0)x_0$, quindi
+        \begin{align*}
+        &\big(\big((0011)_2\,\langle M,s_0\rangle\big)\langle M,s_1\rangle\big)\langle M,\mathrm{Base}\rangle\\
+        &\to_\beta^{*}\Big(\Big(\Big((\langle M,\mathrm{Base}\rangle)\langle M,s_1\rangle\Big)\langle M,s_1\rangle\Big)\langle M,s_0\rangle\Big)\langle M,s_0\rangle\\
+        &\to_\beta^{*}\Big(\Big((\langle M,(s_1)\mathrm{Base}\rangle)\langle M,s_1\rangle\Big)\langle M,s_0\rangle\Big)\langle M,s_0\rangle\\
+        &\to_\beta^{*}\Big((\langle M,(s_1)(s_1)\mathrm{Base}\rangle)\langle M,s_0\rangle\Big)\langle M,s_0\rangle\\
+        &\to_\beta^{*}(\langle M,(s_0)(s_1)(s_1)\mathrm{Base}\rangle)\langle M,s_0\rangle\\
+        &\to_\beta^{*}\langle M,(s_0)(s_0)(s_1)(s_1)\mathrm{Base}\rangle .
+        \end{align*}
+        In generale, per ogni stringa $(b_{n-1}\dots b_0)_2$ la seconda componente del risultato è $(s_{b_{n-1}})\cdots(s_{b_0})\mathrm{Base}$ (induzione su $n$, usando (b)).
+    \end{enumerate}
+
+    \item Poniamo
+    \[
+    \mathrm{Step}:=\lambda s\,\big((J)s\big)(C)s,
+    \qquad
+    \mathrm{Base}:=\lambda x_0\lambda x_1\lambda z\,(z)x_0=(0)_2 ,
+    \]
+    cioè $(\mathrm{Step})\,(\sigma)_2\to_\beta^*(\sigma\,\overline{\sigma})_2$ per i punti (2) e (5). Poiché $(\underline{n})\,\mathrm{Step}\,\mathrm{Base}\to_\beta^*\mathrm{Step}^{\,n}(\mathrm{Base})$, per induzione su $n$:
+    \begin{itemize}
+        \item $n=0$: $\mathrm{Base}=(0)_2=(t_0)_2$;
+        \item $n\to n+1$: $\mathrm{Step}\,(t_n)_2\to_\beta^*(t_n\,\overline{t_n})_2=(t_{n+1})_2$.
+    \end{itemize}
+    Dunque il termine cercato è
+    \[
+    \lambda n\,\big((n)\,\mathrm{Step}\big)\mathrm{Base},
+    \]
+    e, ad esempio, $\big(\lambda n\,((n)\,\mathrm{Step})\mathrm{Base}\big)\underline{10}\to_\beta^*(t_{10})_2$.
+\end{enumerate}
+\end{sol}
