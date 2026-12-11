@@ -60,47 +60,53 @@
 \contentsline {subsection}{\numberline {12.7}$\beta $-riduzione}{137}{subsection.12.7}%
 \contentsline {subsection}{\numberline {12.8}Confluenza}{140}{subsection.12.8}%
 \contentsline {subsection}{\numberline {12.9}Riduzione di testa}{142}{subsection.12.9}%
-\contentsline {subsection}{\numberline {12.10}Termini risolubili}{143}{subsection.12.10}%
-\contentsline {section}{\numberline {13}Grafi di condivisione}{145}{section.13}%
-\contentsline {subsection}{\numberline {13.1}L'idea}{145}{subsection.13.1}%
-\contentsline {subsection}{\numberline {13.2}Nodi e grafi}{145}{subsection.13.2}%
-\contentsline {subsection}{\numberline {13.3}Il grafo di un $\lambda $-termine}{146}{subsection.13.3}%
-\contentsline {subsection}{\numberline {13.4}Regole di riscrittura}{149}{subsection.13.4}%
-\contentsline {section}{\numberline {14}Lemmi}{156}{section.14}%
-\contentsline {section}{\numberline {A}Dimostrazioni dei lemmi e delle proposizioni sul $\lambda $-calcolo}{156}{appendix.Alph1}%
-\contentsline {section}{\numberline {B}Prerequisiti}{166}{appendix.Alph2}%
-\contentsline {subsection}{\numberline {B.1}Definizioni Preliminari}{166}{subsection.Alph2.1}%
-\contentsline {subsection}{\numberline {B.2}Grafi e Matrici di Adiacenza}{166}{subsection.Alph2.2}%
-\contentsline {subsection}{\numberline {B.3}Grafi Etichettati}{167}{subsection.Alph2.3}%
-\contentsline {subsection}{\numberline {B.4}Semianelli e Serie Formali}{167}{subsection.Alph2.4}%
-\contentsline {subsection}{\numberline {B.5}Matrici su Semianelli}{169}{subsection.Alph2.5}%
-\contentsline {subsection}{\numberline {B.6}Monoidi, Serie Formali e Algebre di Kleene}{170}{subsection.Alph2.6}%
-\contentsline {subsubsection}{\numberline {B.6.1}Monoidi}{170}{subsubsection.Alph2.6.1}%
-\contentsline {subsubsection}{\numberline {B.6.2}Serie formali}{170}{subsubsection.Alph2.6.2}%
-\contentsline {subsubsection}{\numberline {B.6.3}Algebra di Kleene}{172}{subsubsection.Alph2.6.3}%
-\contentsline {section}{\numberline {C}Wolfram}{173}{appendix.Alph3}%
-\contentsline {subsection}{\numberline {C.1}Introduzione}{173}{subsection.Alph3.1}%
-\contentsline {subsection}{\numberline {C.2}Entropia}{176}{subsection.Alph3.2}%
-\contentsline {subsection}{\numberline {C.3}Libreria TM-lib}{178}{subsection.Alph3.3}%
-\contentsline {subsection}{\numberline {C.4}Automi}{179}{subsection.Alph3.4}%
-\contentsline {section}{\numberline {D}Esercizi}{181}{appendix.Alph4}%
-\contentsline {subsection}{\numberline {D.1}Automi ed espressioni}{181}{subsection.Alph4.1}%
-\contentsline {subsection}{\numberline {D.2}Macchine di Turing}{206}{subsection.Alph4.2}%
-\contentsline {subsection}{\numberline {D.3}Pumping lemma}{221}{subsection.Alph4.3}%
-\contentsline {subsection}{\numberline {D.4}Funzioni ricorsive}{225}{subsection.Alph4.4}%
-\contentsline {section}{\numberline {E}Esoneri ed esami}{235}{appendix.Alph5}%
-\contentsline {subsection}{\numberline {E.1}Esonero 1 - 13/11/2024}{235}{subsection.Alph5.1}%
-\contentsline {subsection}{\numberline {E.2}Esonero 1 - 10/11/2023}{241}{subsection.Alph5.2}%
-\contentsline {subsection}{\numberline {E.3}Esonero 1 - 08/11/2022}{245}{subsection.Alph5.3}%
-\contentsline {subsection}{\numberline {E.4}Esonero 1 - 10/11/2021}{255}{subsection.Alph5.4}%
-\contentsline {subsection}{\numberline {E.5}Esonero 1 - 11/11/2019}{262}{subsection.Alph5.5}%
-\contentsline {subsection}{\numberline {E.6}Esonero 1 - 08/11/2018}{267}{subsection.Alph5.6}%
-\contentsline {subsection}{\numberline {E.7}Esonero 1 - 13/04/2017}{272}{subsection.Alph5.7}%
-\contentsline {subsection}{\numberline {E.8}Esonero 1 - 10/11/2017}{278}{subsection.Alph5.8}%
-\contentsline {subsection}{\numberline {E.9}Esonero 1 - 30/10/2012}{283}{subsection.Alph5.9}%
-\contentsline {subsection}{\numberline {E.10}Esonero 1 - 10/11/2008}{288}{subsection.Alph5.10}%
-\contentsline {subsection}{\numberline {E.11}Esonero 1 - 08/11/2006}{292}{subsection.Alph5.11}%
-\contentsline {subsection}{\numberline {E.12}Esonero 1 - 04/11/2005}{299}{subsection.Alph5.12}%
-\contentsline {subsection}{\numberline {E.13}Esonero 2 - 10/01/2023}{304}{subsection.Alph5.13}%
-\contentsline {subsection}{\numberline {E.14}Lavoro individuale 1 - Consegna 30/10/2012}{307}{subsection.Alph5.14}%
-\contentsline {subsection}{\numberline {E.15}Lavoro individuale 1 - Consegna 05/11/2009}{315}{subsection.Alph5.15}%
+\contentsline {subsection}{\numberline {12.10}Termini risolubili}{144}{subsection.12.10}%
+\contentsline {subsection}{\numberline {12.11}Equivalenza di testa}{148}{subsection.12.11}%
+\contentsline {subsection}{\numberline {12.12}Alberi di Böhm}{148}{subsection.12.12}%
+\contentsline {subsection}{\numberline {12.13}Rappresentazione di altri tipi di dato}{149}{subsection.12.13}%
+\contentsline {subsubsection}{\numberline {12.13.1}Booleani}{149}{subsubsection.12.13.1}%
+\contentsline {subsubsection}{\numberline {12.13.2}Interi di Church}{149}{subsubsection.12.13.2}%
+\contentsline {subsubsection}{\numberline {12.13.3}Funzioni rappresentabili}{150}{subsubsection.12.13.3}%
+\contentsline {section}{\numberline {13}Grafi di condivisione}{150}{section.13}%
+\contentsline {subsection}{\numberline {13.1}L'idea}{150}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}Nodi e grafi}{151}{subsection.13.2}%
+\contentsline {subsection}{\numberline {13.3}Il grafo di un $\lambda $-termine}{152}{subsection.13.3}%
+\contentsline {subsection}{\numberline {13.4}Regole di riscrittura}{155}{subsection.13.4}%
+\contentsline {section}{\numberline {14}Lemmi}{162}{section.14}%
+\contentsline {section}{\numberline {A}Dimostrazioni dei lemmi e delle proposizioni sul $\lambda $-calcolo}{162}{appendix.Alph1}%
+\contentsline {section}{\numberline {B}Prerequisiti}{173}{appendix.Alph2}%
+\contentsline {subsection}{\numberline {B.1}Definizioni Preliminari}{173}{subsection.Alph2.1}%
+\contentsline {subsection}{\numberline {B.2}Grafi e Matrici di Adiacenza}{173}{subsection.Alph2.2}%
+\contentsline {subsection}{\numberline {B.3}Grafi Etichettati}{174}{subsection.Alph2.3}%
+\contentsline {subsection}{\numberline {B.4}Semianelli e Serie Formali}{174}{subsection.Alph2.4}%
+\contentsline {subsection}{\numberline {B.5}Matrici su Semianelli}{176}{subsection.Alph2.5}%
+\contentsline {subsection}{\numberline {B.6}Monoidi, Serie Formali e Algebre di Kleene}{177}{subsection.Alph2.6}%
+\contentsline {subsubsection}{\numberline {B.6.1}Monoidi}{177}{subsubsection.Alph2.6.1}%
+\contentsline {subsubsection}{\numberline {B.6.2}Serie formali}{177}{subsubsection.Alph2.6.2}%
+\contentsline {subsubsection}{\numberline {B.6.3}Algebra di Kleene}{179}{subsubsection.Alph2.6.3}%
+\contentsline {section}{\numberline {C}Wolfram}{180}{appendix.Alph3}%
+\contentsline {subsection}{\numberline {C.1}Introduzione}{180}{subsection.Alph3.1}%
+\contentsline {subsection}{\numberline {C.2}Entropia}{183}{subsection.Alph3.2}%
+\contentsline {subsection}{\numberline {C.3}Libreria TM-lib}{185}{subsection.Alph3.3}%
+\contentsline {subsection}{\numberline {C.4}Automi}{186}{subsection.Alph3.4}%
+\contentsline {section}{\numberline {D}Esercizi}{188}{appendix.Alph4}%
+\contentsline {subsection}{\numberline {D.1}Automi ed espressioni}{188}{subsection.Alph4.1}%
+\contentsline {subsection}{\numberline {D.2}Macchine di Turing}{213}{subsection.Alph4.2}%
+\contentsline {subsection}{\numberline {D.3}Pumping lemma}{228}{subsection.Alph4.3}%
+\contentsline {subsection}{\numberline {D.4}Funzioni ricorsive}{232}{subsection.Alph4.4}%
+\contentsline {section}{\numberline {E}Esoneri ed esami}{242}{appendix.Alph5}%
+\contentsline {subsection}{\numberline {E.1}Esonero 1 - 13/11/2024}{242}{subsection.Alph5.1}%
+\contentsline {subsection}{\numberline {E.2}Esonero 1 - 10/11/2023}{248}{subsection.Alph5.2}%
+\contentsline {subsection}{\numberline {E.3}Esonero 1 - 08/11/2022}{252}{subsection.Alph5.3}%
+\contentsline {subsection}{\numberline {E.4}Esonero 1 - 10/11/2021}{262}{subsection.Alph5.4}%
+\contentsline {subsection}{\numberline {E.5}Esonero 1 - 11/11/2019}{269}{subsection.Alph5.5}%
+\contentsline {subsection}{\numberline {E.6}Esonero 1 - 08/11/2018}{274}{subsection.Alph5.6}%
+\contentsline {subsection}{\numberline {E.7}Esonero 1 - 13/04/2017}{279}{subsection.Alph5.7}%
+\contentsline {subsection}{\numberline {E.8}Esonero 1 - 10/11/2017}{285}{subsection.Alph5.8}%
+\contentsline {subsection}{\numberline {E.9}Esonero 1 - 30/10/2012}{290}{subsection.Alph5.9}%
+\contentsline {subsection}{\numberline {E.10}Esonero 1 - 10/11/2008}{295}{subsection.Alph5.10}%
+\contentsline {subsection}{\numberline {E.11}Esonero 1 - 08/11/2006}{299}{subsection.Alph5.11}%
+\contentsline {subsection}{\numberline {E.12}Esonero 1 - 04/11/2005}{306}{subsection.Alph5.12}%
+\contentsline {subsection}{\numberline {E.13}Esonero 2 - 10/01/2023}{311}{subsection.Alph5.13}%
+\contentsline {subsection}{\numberline {E.14}Lavoro individuale 1 - Consegna 30/10/2012}{314}{subsection.Alph5.14}%
+\contentsline {subsection}{\numberline {E.15}Lavoro individuale 1 - Consegna 05/11/2009}{322}{subsection.Alph5.15}%

@@ -465,3 +465,101 @@ Per induzione sulla lunghezza della derivazione di $u\,\rho\,u'$ per mezzo delle
     Il membro sinistro è $\alpha$-equivalente a $u\sbq{t/x}$, perché $(\lambda y\,w)\sbq{t/x}\equiv_\alpha\lambda y\,w\sbq{t/x}$ (essendo $y\neq x$ e $y$ non libera in $t$). Il membro destro è $\alpha$-equivalente a $w'\sbq{v'/y}\sbq{t'/x}$ per il Lemma~\ref{lem:S-doppia} (seconda parte, con $y$ non libera in $t'$), cioè a $u'\sbq{t'/x}$. \qedhere
 \end{itemize}
 \end{proof}
+% ============================================================
+% DA AGGIUNGERE IN FONDO A lambdacalcolo_lemmi1.tex
+% (dopo la dimostrazione del Lemma~\ref{lem:rho-sost})
+% ============================================================
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione del Lemma~\ref{lem:testa-sost}]\label{pf:testa-sost}
+Indichiamo con $\mathbf S$ la sostituzione $u_1/x_1,\dots,u_k/x_k$. Procediamo per induzione sul numero di passi $|t,t'|$ della riduzione di testa, riducendoci al caso di un solo passo. Se infatti $t\succ_\tau t_1\succ_\tau^{*}t'$ e il caso di un passo dà $t\sbq{\mathbf S}\succ_\tau t_1\sbq{\mathbf S}$, l'ipotesi induttiva dà $t_1\sbq{\mathbf S}\succ_\tau^{*}t'\sbq{\mathbf S}$ in $|t_1,t'|$ passi, da cui la tesi.
+
+Sia dunque $t'$ ottenuto da $t$ con un solo passo di riduzione di testa:
+\[
+t=\lambda y_1\dots\lambda y_r\,(\lambda y\,a)\,b\,s_1\dots s_n,
+\qquad
+t'=\lambda y_1\dots\lambda y_r\,\bigl(a\sbq{b/y}\bigr)\,s_1\dots s_n.
+\]
+Scegliendo opportunamente i rappresentanti, possiamo supporre che $y_1,\dots,y_r,y$ siano diverse dalle $x_i$ e non siano libere negli $u_i$. Posto $\tilde v:=v\sbq{\mathbf S}$ per ogni $v\in\Lambda$, si ha
+\[
+t\sbq{\mathbf S}=\lambda y_1\dots\lambda y_r\,(\lambda y\,\tilde a)\,\tilde b\,\tilde s_1\dots\tilde s_n,
+\]
+il cui redesso di testa è $(\lambda y\,\tilde a)\tilde b$, e quindi
+\[
+t\sbq{\mathbf S}\ \succ_\tau\ \lambda y_1\dots\lambda y_r\,\bigl(\tilde a\sbq{\tilde b/y}\bigr)\,\tilde s_1\dots\tilde s_n.
+\]
+D'altra parte, poiché $y$ non è libera negli $u_i$, la seconda parte del Lemma~\ref{lem:S-doppia} dà
+\[
+\tilde a\sbq{\tilde b/y}
+=a\sbq{\mathbf S}\sbq{b\sbq{\mathbf S}/y}
+\equiv_\alpha a\sbq{b/y}\sbq{\mathbf S},
+\]
+quindi il termine ottenuto è $t'\sbq{\mathbf S}$. \qedhere
+\end{proof}
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione del Lemma~\ref{lem:testa-appl-1}]\label{pf:testa-appl-1}
+Procediamo per induzione su $|t,t'|$. Se $|t,t'|=0$ si ha $t=t'$ e basta porre $v=tu$.
+
+Consideriamo prima il caso $|t,t'|=1$. Si può scrivere
+\[
+t=\lambda x_1\dots\lambda x_k\,(\lambda x\,a)\,b\,s_1\dots s_n,
+\qquad
+t'=\lambda x_1\dots\lambda x_k\,\bigl(a\sbq{b/x}\bigr)\,s_1\dots s_n.
+\]
+\begin{itemize}
+    \item Se $k=0$, il redesso di testa di $tu=(\lambda x\,a)\,b\,s_1\dots s_n\,u$ è lo stesso di $t$, quindi $tu\succ_\tau t'u$. Si pone $v=t'u$: $|tu,v|=1=|t,t'|+|t'u,v|$.
+    \item Se $k\ge1$, il termine $tu$ è esso stesso un redesso e, scegliendo i rappresentanti in modo che $x_1,\dots,x_k,x$ non siano libere in $u$ e $x\neq x_1$, il suo redesso di testa dà, posto $\tilde w:=w\sbq{u/x_1}$,
+    \[
+    tu\ \succ_\tau\ \lambda x_2\dots\lambda x_k\,(\lambda x\,\tilde a)\,\tilde b\,\tilde s_1\dots\tilde s_n,
+    \]
+    e in un secondo passo (il redesso di testa è ora $(\lambda x\,\tilde a)\tilde b$)
+    \[
+    \ \succ_\tau\ \lambda x_2\dots\lambda x_k\,\bigl(\tilde a\sbq{\tilde b/x}\bigr)\,\tilde s_1\dots\tilde s_n.
+    \]
+    D'altra parte, in un passo di riduzione di testa $t'u$ dà
+    \[
+    \lambda x_2\dots\lambda x_k\,\bigl(a\sbq{b/x}\sbq{u/x_1}\bigr)\,\tilde s_1\dots\tilde s_n.
+    \]
+    Poiché $x$ non è libera in $u$, si ha $\tilde a\sbq{\tilde b/x}=a\sbq{u/x_1}\sbq{b\sbq{u/x_1}/x}=a\sbq{b/x}\sbq{u/x_1}$ (Lemma~\ref{lem:S-doppia}), quindi i due termini coincidono: detto $v$ questo termine, $tu\succ_\tau^{*}v$ in $2$ passi e $t'u\succ_\tau v$ in $1$ passo, cioè $|tu,v|=2=|t,t'|+|t'u,v|$.
+\end{itemize}
+
+Sia ora $|t,t'|=m+1$ e sia $t\succ_\tau t_1\succ_\tau^{*}t'$ con $|t_1,t'|=m$. Per il caso di un passo esiste $v_1$ con $tu\succ_\tau^{*}v_1$, $t_1u\succ_\tau^{*}v_1$ e $|tu,v_1|=1+|t_1u,v_1|$. Per ipotesi induttiva esiste $v$ con $t_1u\succ_\tau^{*}v$, $t'u\succ_\tau^{*}v$ e $|t_1u,v|=|t_1,t'|+|t'u,v|$. Poiché $v_1$ e $v$ sono elementi della sequenza di $t_1u$, sono confrontabili.
+\begin{itemize}
+    \item Se $v_1\succ_\tau^{*}v$, allora $tu\succ_\tau^{*}v$ e
+    \[
+    |tu,v|=1+|t_1u,v|=1+|t_1,t'|+|t'u,v|=|t,t'|+|t'u,v|.
+    \]
+    \item Se $v\succ_\tau^{*}v_1$, allora $t'u\succ_\tau^{*}v\succ_\tau^{*}v_1$, quindi $t'u\succ_\tau^{*}v_1$ e, con $v_1$ al posto di $v$,
+    \[
+    |tu,v_1|=1+|t_1u,v_1|=1+|t_1u,v|+|v,v_1|=1+|t_1,t'|+|t'u,v_1|=|t,t'|+|t'u,v_1|.
+    \]
+\end{itemize}
+In entrambi i casi la tesi è verificata. \qedhere
+\end{proof}
+
+% ------------------------------------------------------------
+\begin{proof}[Dimostrazione del Lemma~\ref{lem:testa-appl-k}]\label{pf:testa-appl-k}
+Per induzione su $k$. Per $k=0$ basta prendere $v=t'$. Sia $k\ge1$ e poniamo $\vec u:=u_1\dots u_{k-1}$. Per ipotesi induttiva esiste $w$ con $t\vec u\succ_\tau^{*}w$, $t'\vec u\succ_\tau^{*}w$ e
+\[
+|t\vec u,w|=|t,t'|+|t'\vec u,w|.
+\]
+Applicando il Lemma~\ref{lem:testa-appl-1} a $t\vec u\succ_\tau^{*}w$ e a $t'\vec u\succ_\tau^{*}w$, con $u=u_k$, troviamo $v_0,v_1$ tali che
+\begin{align*}
+&t\vec u\,u_k\succ_\tau^{*}v_0,\quad w\,u_k\succ_\tau^{*}v_0,\quad |t\vec u\,u_k,v_0|=|t\vec u,w|+|w\,u_k,v_0|,\\
+&t'\vec u\,u_k\succ_\tau^{*}v_1,\quad w\,u_k\succ_\tau^{*}v_1,\quad |t'\vec u\,u_k,v_1|=|t'\vec u,w|+|w\,u_k,v_1|.
+\end{align*}
+Poiché $v_0,v_1$ sono elementi della sequenza di $w\,u_k$, sono confrontabili. Se $v_0\succ_\tau^{*}v_1$ poniamo $v=v_1$: allora $t\vec u\,u_k\succ_\tau^{*}v_0\succ_\tau^{*}v_1$ e
+\begin{align*}
+|t\vec u\,u_k,v_1|&=|t\vec u,w|+|w\,u_k,v_0|+|v_0,v_1|\\
+&=|t\vec u,w|+|w\,u_k,v_1|\\
+&=|t,t'|+|t'\vec u,w|+|w\,u_k,v_1|\\
+&=|t,t'|+|t'\vec u\,u_k,v_1|.
+\end{align*}
+Se invece $v_1\succ_\tau^{*}v_0$ poniamo $v=v_0$ e il calcolo è simmetrico:
+\begin{align*}
+|t\vec u\,u_k,v_0|&=|t\vec u,w|+|w\,u_k,v_0|\\
+&=|t,t'|+|t'\vec u,w|+|w\,u_k,v_1|+|v_1,v_0|\\
+&=|t,t'|+|t'\vec u\,u_k,v_0|. \qedhere
+\end{align*}
+\end{proof}

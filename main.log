@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.8.20)  10 DEC 2026 10:09
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.8.20)  11 DEC 2026 11:43
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1336,9 +1336,19 @@ Overfull \hbox (18.80374pt too wide) in paragraph at lines 560--561
 
 [143]
 
-[144]) (./graficondivisione.tex
+[144]
 
 [145]
+
+[146]
+
+[147]
+
+[148]
+
+[149]) (./graficondivisione.tex
+
+[150]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 116.
@@ -1353,23 +1363,25 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 
 
-[146]
-
-[147]
-
-[148]
-
-[149]
-
-[150]
-
 [151]
 
 [152]
 
 [153]
 
-[154]) (./lambdacalcolo_lemmi1.tex
+[154]
+
+[155]
+
+[156]
+
+[157]
+
+[158]
+
+[159]
+
+[160]) (./lambdacalcolo_lemmi1.tex
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 10.
@@ -1384,14 +1396,14 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 
 
-[155]
+[161]
 Overfull \hbox (19.33954pt too wide) detected at line 25
 []
  []
 
 
 
-[156]
+[162]
 Overfull \hbox (14.54662pt too wide) detected at line 87
 []
  []
@@ -1403,14 +1415,14 @@ Overfull \hbox (1.20422pt too wide) in paragraph at lines 99--100
 
 
 
-[157]
+[163]
 Overfull \hbox (21.54636pt too wide) detected at line 149
 \OML/cmm/m/it/12 u\OMS/cmsy/m/n/12 h\OML/cmm/m/it/12 y[]=x[]; [] ; y[]=x[]\OMS/cmsy/m/n/12 ih\OML/cmm/m/it/12 t[]=y[]; [] ; t[]=y[]\OMS/cmsy/m/n/12 i \OT1/cmr/m/n/12 = \OML/cmm/m/it/12 y[]\OMS/cmsy/m/n/12 h\OML/cmm/m/it/12 t[]=y[]; [] ; t[]=y[]\OMS/cmsy/m/n/12 i \OT1/cmr/m/n/12 = \OML/cmm/m/it/12 t[] \OT1/cmr/m/n/12 = \OML/cmm/m/it/12 u\OMS/cmsy/m/n/12 h\OML/cmm/m/it/12 t[]=x[]; [] ; t[]=x[]\OMS/cmsy/m/n/12 i\OT1/cmr/m/n/12 ;
  []
 
 
 
-[158]
+[164]
 Overfull \hbox (8.64703pt too wide) detected at line 170
 []
  []
@@ -1422,14 +1434,14 @@ Overfull \hbox (21.86623pt too wide) detected at line 180
 
 
 
-[159]
+[165]
 Overfull \hbox (26.92485pt too wide) detected at line 249
 \OML/cmm/m/it/12 w\OMS/cmsy/m/n/12 h\OML/cmm/m/it/12 t[]=x[]; [] ; t[]=x[]\OMS/cmsy/m/n/12 i ^^Q[] \OML/cmm/m/it/12 w[]\OMS/cmsy/m/n/12 h\OML/cmm/m/it/12 t[]=x[]; [] ; t[]=x[]\OMS/cmsy/m/n/12 i\OML/cmm/m/it/12 ;  v\OMS/cmsy/m/n/12 h\OML/cmm/m/it/12 t[]=x[]; [] ; t[]=x[]\OMS/cmsy/m/n/12 i ^^Q[] \OML/cmm/m/it/12 v[]\OMS/cmsy/m/n/12 h\OML/cmm/m/it/12 t[]=x[]; [] ; t[]=x[]\OMS/cmsy/m/n/12 i\OML/cmm/m/it/12 ;
  []
 
 
 
-[160]
+[166]
 Overfull \hbox (10.00597pt too wide) in paragraph at lines 299--300
 []\OT1/cmr/m/n/12 Se $\OML/cmm/m/it/12 u \OT1/cmr/m/n/12 = \OML/cmm/m/it/12 ^^Ux[] v$\OT1/cmr/m/n/12 , al-lo-ra $\OML/cmm/m/it/12 u\OMS/cmsy/m/n/12 h\OML/cmm/m/it/12 t[]=x[]; [] ; t[]=x[]\OMS/cmsy/m/n/12 i \OT1/cmr/m/n/12 = \OML/cmm/m/it/12 ^^Ux[] v\OMS/cmsy/m/n/12 h\OML/cmm/m/it/12 t[]=x[]; [] ; t[]=x[]; t[]=x[]; [] ; t[]=x[]\OMS/cmsy/m/n/12 i$\OT1/cmr/m/n/12 .
  []
@@ -1441,45 +1453,47 @@ Overfull \hbox (7.59438pt too wide) detected at line 302
 
 
 
-[161]
+[167]
 
-[162]
+[168]
 
-[163]
+[169]
 Overfull \hbox (7.41492pt too wide) in paragraph at lines 455--456
 []\OT1/cmr/m/n/12 Regola 3: $\OML/cmm/m/it/12 u \OMS/cmsy/m/n/12 ^^Q[] \OT1/cmr/m/n/12 (\OML/cmm/m/it/12 w\OT1/cmr/m/n/12 )\OML/cmm/m/it/12 v$\OT1/cmr/m/n/12 , $\OML/cmm/m/it/12 u[] \OMS/cmsy/m/n/12 ^^Q[] \OT1/cmr/m/n/12 (\OML/cmm/m/it/12 w[]\OT1/cmr/m/n/12 )\OML/cmm/m/it/12 v[]$ \OT1/cmr/m/n/12 con $\OML/cmm/m/it/12 v ^^Z v[]$ \OT1/cmr/m/n/12 e $\OML/cmm/m/it/12 w ^^Z w[]$\OT1/cmr/m/n/12 . Per ipo-te-si in-dut-ti-va $\OML/cmm/m/it/12 v\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 t=x\OT1/cmr/m/n/12 ] \OML/cmm/m/it/12 ^^Z v[]\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 t[]=x\OT1/cmr/m/n/12 ]$
  []
 
 
 
-[164])
-
-[165] (./prerequisiti.tex
-
-[166]
-
-[167]
-
-[168]
-
-[169]
-
 [170]
 
 [171])
 
-[172] (./wolfram.tex
+[172] (./prerequisiti.tex
+
+[173]
+
+[174]
+
+[175]
+
+[176]
+
+[177]
+
+[178])
+
+[179] (./wolfram.tex
 \g__tcobox_out_iow=\write7
 \openout7 = `main.listing'.
 
  (./main.listing)
 
-[173]
+[180]
 \openout7 = `main.listing'.
 
  (./main.listing)
 
-[174]
+[181]
 \openout7 = `main.listing'.
 
  (./main.listing)
@@ -1489,9 +1503,9 @@ Overfull \hbox (15.59825pt too wide) in paragraph at lines 148--149
 
 
 
-[175]
+[182]
 
-[176]
+[183]
 \openout7 = `main.listing'.
 
  (./main.listing)
@@ -1500,7 +1514,7 @@ LaTeX Font Info:    Trying to load font information for U+bbm on input line 227.
 File: ubbm.fd 1999/03/15 V 1.2 Font definition for bbm font - TH
 )
 
-[177]
+[184]
 Overfull \hbox (162.15921pt too wide) in paragraph at lines 246--247
 []\OT1/cmr/m/n/12 Assegnare la di-rec-to-ry cor-ren-te, cio^^Re la car-tel-la che con-tie-ne il pac-chet-to: [][][][][][][][] 
  []
@@ -1509,7 +1523,7 @@ Overfull \hbox (162.15921pt too wide) in paragraph at lines 246--247
 
 (./main.listing)
 
-[178]
+[185]
 \openout7 = `main.listing'.
 
  (./main.listing)
@@ -1517,26 +1531,12 @@ Overfull \hbox (162.15921pt too wide) in paragraph at lines 246--247
 
  (./main.listing)
 
-[179])
+[186])
 
-[180] (./esercizi/automi.tex
+[187] (./esercizi/automi.tex
 Package hyperref Info: bookmark level for unknown ex defaults to 0 on input line 1.
 Package hyperref Info: bookmark level for unknown sol defaults to 0 on input line 8.
 
-
-[181]
-
-[182]
-
-[183]
-
-[184]
-
-[185]
-
-[186]
-
-[187]
 
 [188]
 
@@ -1547,18 +1547,8 @@ Package hyperref Info: bookmark level for unknown sol defaults to 0 on input lin
 [191]
 
 [192]
-Underfull \hbox (badness 10000) in paragraph at lines 974--975
-
- []
-
-
 
 [193]
-Overfull \hbox (2.99716pt too wide) detected at line 1144
-[][]
- []
-
-
 
 [194]
 
@@ -1571,8 +1561,18 @@ Overfull \hbox (2.99716pt too wide) detected at line 1144
 [198]
 
 [199]
+Underfull \hbox (badness 10000) in paragraph at lines 974--975
+
+ []
+
+
 
 [200]
+Overfull \hbox (2.99716pt too wide) detected at line 1144
+[][]
+ []
+
+
 
 [201]
 
@@ -1582,24 +1582,13 @@ Overfull \hbox (2.99716pt too wide) detected at line 1144
 
 [204]
 
-[205]) (./esercizi/macchineturing.tex
-\openout7 = `main.listing'.
-
- (./main.listing)
+[205]
 
 [206]
-\openout7 = `main.listing'.
-
- (./main.listing)
 
 [207]
 
 [208]
-Overfull \hbox (14.85197pt too wide) in paragraph at lines 158--161
-[]\OT1/cmr/m/n/12 Se $\OML/cmm/m/it/12 X \OMS/cmsy/m/n/12 2 [][]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 T[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 n\OT1/cmr/m/n/12 ))$ e $\OML/cmm/m/it/12 Y \OMS/cmsy/m/n/12 2 []\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 T[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 n\OT1/cmr/m/n/12 ))$ al-lo-ra $\OML/cmm/m/it/12 X \OMS/cmsy/m/n/12 \ \OML/cmm/m/it/12 Y \OMS/cmsy/m/n/12 2 []\OT1/cmr/m/n/12 ([](\OML/cmm/m/it/12 T[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 n\OT1/cmr/m/n/12 )\OML/cmm/m/it/12 ; T[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 n\OT1/cmr/m/n/12 )))$. 
- []
-
-
 
 [209]
 
@@ -1607,13 +1596,24 @@ Overfull \hbox (14.85197pt too wide) in paragraph at lines 158--161
 
 [211]
 
-[212]
+[212]) (./esercizi/macchineturing.tex
+\openout7 = `main.listing'.
+
+ (./main.listing)
 
 [213]
+\openout7 = `main.listing'.
+
+ (./main.listing)
 
 [214]
 
 [215]
+Overfull \hbox (14.85197pt too wide) in paragraph at lines 158--161
+[]\OT1/cmr/m/n/12 Se $\OML/cmm/m/it/12 X \OMS/cmsy/m/n/12 2 [][]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 T[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 n\OT1/cmr/m/n/12 ))$ e $\OML/cmm/m/it/12 Y \OMS/cmsy/m/n/12 2 []\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 T[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 n\OT1/cmr/m/n/12 ))$ al-lo-ra $\OML/cmm/m/it/12 X \OMS/cmsy/m/n/12 \ \OML/cmm/m/it/12 Y \OMS/cmsy/m/n/12 2 []\OT1/cmr/m/n/12 ([](\OML/cmm/m/it/12 T[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 n\OT1/cmr/m/n/12 )\OML/cmm/m/it/12 ; T[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 n\OT1/cmr/m/n/12 )))$. 
+ []
+
+
 
 [216]
 
@@ -1623,46 +1623,36 @@ Overfull \hbox (14.85197pt too wide) in paragraph at lines 158--161
 
 [219]
 
-[220]) (./esercizi/pumpinglemma.tex
+[220]
 
 [221]
+
+[222]
+
+[223]
+
+[224]
+
+[225]
+
+[226]
+
+[227]) (./esercizi/pumpinglemma.tex
+
+[228]
 Overfull \hbox (3.19432pt too wide) detected at line 48
 \OML/cmm/m/it/12 X[] \OT1/cmr/m/n/12 = \OMS/cmsy/m/n/12 f\OML/cmm/m/it/12 w \OMS/cmsy/m/n/12 2 f\OML/cmm/m/it/12 a; b\OMS/cmsy/m/n/12 g[] j \OML/cmm/m/it/12 w \OT1/cmr/m/n/12 = \OML/cmm/m/it/12 a[]b[] [] a[]b[];  n \OMS/cmsy/m/n/12 2 \U/bbold/m/n/12 N\OML/cmm/m/it/12 ;  k[] \OMS/cmsy/m/n/12 2 \U/bbold/m/n/12 N\OMS/cmsy/m/n/12 g\OML/cmm/m/it/12 ;  X[] \OT1/cmr/m/n/12 = \OMS/cmsy/m/n/12 f\OML/cmm/m/it/12 a[]b[]c[] \OMS/cmsy/m/n/12 j \OML/cmm/m/it/12 n; m \OMS/cmsy/m/n/12 2 \U/bbold/m/n/12 N\OMS/cmsy/m/n/12 g\OML/cmm/m/it/12 :
  []
 
 
 
-[222]
+[229]
 
-[223])
+[230])
 
-[224] (./esercizi/ricorsione.tex
+[231] (./esercizi/ricorsione.tex
 Overfull \hbox (47.89896pt too wide) detected at line 29
 \OT1/cmss/m/n/12 A \OT1/cmr/m/n/12 := [][][]([]\OML/cmm/m/it/12 ; \OT1/cmss/m/n/12 E\OT1/cmr/m/n/12 )\OML/cmm/m/it/12 ;  [][];  \OT1/cmss/m/n/12 B \OT1/cmr/m/n/12 := [][][]([]\OML/cmm/m/it/12 ; []\OT1/cmr/m/n/12 )\OML/cmm/m/it/12 ;  [][]:
- []
-
-
-
-[225]
-
-[226]
-
-[227]
-
-[228]
-
-[229]
-Overfull \hbox (0.33955pt too wide) detected at line 256
-[][] \OT1/cmr/m/n/12 := []
- []
-
-
-
-[230]
-
-[231]
-Overfull \hbox (28.23949pt too wide) in paragraph at lines 333--335
-\OT1/cmr/m/n/12 dove $^^A$ ^^Re la dif-fe-ren-za tron-ca-ta, quin-di ha espres-sio-ne $[][] := []([][]\OML/cmm/m/it/12 ; []\OT1/cmr/m/n/12 )$,
  []
 
 
@@ -1671,54 +1661,64 @@ Overfull \hbox (28.23949pt too wide) in paragraph at lines 333--335
 
 [233]
 
-[234]) (./esercizi/APPELLI_ESONERI/gestione.tex (./esercizi/APPELLI_ESONERI/esonero1_13_11_24.tex
+[234]
 
 [235]
 
 [236]
+Overfull \hbox (0.33955pt too wide) detected at line 256
+[][] \OT1/cmr/m/n/12 := []
+ []
+
+
 
 [237]
 
 [238]
+Overfull \hbox (28.23949pt too wide) in paragraph at lines 333--335
+\OT1/cmr/m/n/12 dove $^^A$ ^^Re la dif-fe-ren-za tron-ca-ta, quin-di ha espres-sio-ne $[][] := []([][]\OML/cmm/m/it/12 ; []\OT1/cmr/m/n/12 )$,
+ []
 
-[239])
 
-[240] (./esercizi/APPELLI_ESONERI/esonero1_10_11_23.tex
 
-[241]
+[239]
+
+[240]
+
+[241]) (./esercizi/APPELLI_ESONERI/gestione.tex (./esercizi/APPELLI_ESONERI/esonero1_13_11_24.tex
 
 [242]
 
-[243])
+[243]
 
-[244] (./esercizi/APPELLI_ESONERI/esonero1_08_11_22.tex
+[244]
 
 [245]
 
-[246]
+[246])
 
-[247]
+[247] (./esercizi/APPELLI_ESONERI/esonero1_10_11_23.tex
 
 [248]
+
+[249]
+
+[250])
+
+[251] (./esercizi/APPELLI_ESONERI/esonero1_08_11_22.tex
+
+[252]
+
+[253]
+
+[254]
+
+[255]
 Overfull \hbox (16.3123pt too wide) detected at line 308
 \OML/cmm/m/it/12 X \OT1/cmr/m/n/12 = \OMS/cmsy/m/n/12 f\OML/cmm/m/it/12 w \OMS/cmsy/m/n/12 2 f\OML/cmm/m/it/12 a; b\OMS/cmsy/m/n/12 g[] j \OML/cmm/m/it/12 w \OT1/cmr/m/n/12 = \OML/cmm/m/it/12 u[] [] u[]v;  k \OMS/cmsy/m/n/12 ^^U \OT1/cmr/m/n/12 0\OML/cmm/m/it/12 ;  u[] \OMS/cmsy/m/n/12 2 f\OML/cmm/m/it/12 aab; bb\OMS/cmsy/m/n/12 g\OML/cmm/m/it/12 ;  v \OMS/cmsy/m/n/12 2 f\OML/cmm/m/it/12 aa; b\OMS/cmsy/m/n/12 gg \OT1/cmr/m/n/12 = \OMS/cmsy/m/n/12 f\OML/cmm/m/it/12 aab; bb\OMS/cmsy/m/n/12 g[]f\OML/cmm/m/it/12 aa; b\OMS/cmsy/m/n/12 g\OML/cmm/m/it/12 ;
  []
 
 
-
-[249]
-
-[250]
-
-[251]
-
-[252]
-
-[253])
-
-[254] (./esercizi/APPELLI_ESONERI/esonero1_10_11_21.tex
-
-[255]
 
 [256]
 
@@ -1727,15 +1727,10 @@ Overfull \hbox (16.3123pt too wide) detected at line 308
 [258]
 
 [259]
-Overfull \hbox (4.88411pt too wide) detected at line 307
-[]
- []
-
-
 
 [260])
 
-[261] (./esercizi/APPELLI_ESONERI/esonero1_11_11_19.tex
+[261] (./esercizi/APPELLI_ESONERI/esonero1_10_11_21.tex
 
 [262]
 
@@ -1743,17 +1738,36 @@ Overfull \hbox (4.88411pt too wide) detected at line 307
 
 [264]
 
-[265])
+[265]
 
-[266] (./esercizi/APPELLI_ESONERI/esonero1_08_11_18.tex
+[266]
+Overfull \hbox (4.88411pt too wide) detected at line 307
+[]
+ []
 
-[267]
 
-[268]
+
+[267])
+
+[268] (./esercizi/APPELLI_ESONERI/esonero1_11_11_19.tex
 
 [269]
 
 [270]
+
+[271]
+
+[272])
+
+[273] (./esercizi/APPELLI_ESONERI/esonero1_08_11_18.tex
+
+[274]
+
+[275]
+
+[276]
+
+[277]
 Overfull \hbox (54.44766pt too wide) in paragraph at lines 257--260
 [][]\OT1/cmr/bx/n/12 Soluzione eser-ci-zio E.6.3. []\OT1/cmr/m/n/12 Fis-sa-ta $\OML/cmm/m/it/12 ^^V$\OT1/cmr/m/n/12 , sia $\OML/cmm/m/it/12 Y \OT1/cmr/m/n/12 = \OMS/cmsy/m/n/12 f\OML/cmm/m/it/12 y \OMS/cmsy/m/n/12 2 \OML/cmm/m/it/12 A[] \OMS/cmsy/m/n/12 j []\OML/cmm/m/it/12 ^^V[]y[]\OMS/cmsy/m/n/12 g$\OT1/cmr/m/n/12 ,
  []
@@ -1770,108 +1784,94 @@ Overfull \hbox (30.80919pt too wide) detected at line 291
 
 )
 
-[271] (./esercizi/APPELLI_ESONERI/esonero1_13_04_17.tex
-
-[272]
-
-[273]
-
-[274]
-
-[275]
-
-[276])
-
-[277] (./esercizi/APPELLI_ESONERI/esonero1_10_11_17.tex
-
-[278]
+[278] (./esercizi/APPELLI_ESONERI/esonero1_13_04_17.tex
 
 [279]
 
 [280]
 
-[281])
+[281]
 
-[282] (./esercizi/APPELLI_ESONERI/esonero1_30_10_12.tex
+[282]
 
-[283]
+[283])
 
-[284]
+[284] (./esercizi/APPELLI_ESONERI/esonero1_10_11_17.tex
 
 [285]
 
-[286])
+[286]
 
-[287] (./esercizi/APPELLI_ESONERI/esonero1_10_11_08.tex
+[287]
 
-[288]
+[288])
 
-[289]
+[289] (./esercizi/APPELLI_ESONERI/esonero1_30_10_12.tex
 
-[290])
+[290]
 
-[291] (./esercizi/APPELLI_ESONERI/esonero1_08_11_06.tex
+[291]
 
 [292]
+
+[293])
+
+[294] (./esercizi/APPELLI_ESONERI/esonero1_10_11_08.tex
+
+[295]
+
+[296]
+
+[297])
+
+[298] (./esercizi/APPELLI_ESONERI/esonero1_08_11_06.tex
+
+[299]
 Overfull \hbox (18.46391pt too wide) detected at line 55
 \OML/cmm/m/it/12 ^^\\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 w; p; q; ^^Pb\OT1/cmr/m/n/12 ) = []
  []
 
 
 
-[293]
+[300]
 Overfull \hbox (10.87468pt too wide) in paragraph at lines 93--94
 []\OT1/cmr/m/n/12 Sia $\OML/cmm/m/it/12 X$ \OT1/cmr/m/n/12 de-ci-di-bi-le con un DFA $(\OML/cmm/m/it/12 Q; A; ^^N; q[]; F\OT1/cmr/m/n/12 )$. Po-nia-mo $\OML/cmm/m/it/12 B \OT1/cmr/m/n/12 = \OMS/cmsy/m/n/12 f\OML/cmm/m/it/12 Z[]\OMS/cmsy/m/n/12 g$ \OT1/cmr/m/n/12 e de-fi-nia-mo $\OML/cmm/m/it/12 T\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 q; a; Z[]\OT1/cmr/m/n/12 ) =
  []
 
 
 
-[294]
+[301]
 
-[295]
+[302]
 Overfull \hbox (14.7744pt too wide) in paragraph at lines 168--171
 []\OT1/cmr/m/n/12 Sia $\OML/cmm/m/it/12 M \OT1/cmr/m/n/12 = (\OML/cmm/m/it/12 T; q[]; Z[]; F\OT1/cmr/m/n/12 )$ un PD-FA' che de-ci-de $\OML/cmm/m/it/12 X$\OT1/cmr/m/n/12 . Co-struia-mo un PD-FA $\OML/cmm/m/it/12 M[] \OT1/cmr/m/n/12 = (\OML/cmm/m/it/12 T[]; q[]; Z[]; F[]\OT1/cmr/m/n/12 )$
  []
 
 
 
-[296]
-
-[297]
-
-[298]) (./esercizi/APPELLI_ESONERI/esonero1_04_11_05.tex
-
-[299]
-
-[300]
-
-[301]
-
-[302])
-
-[303] (./esercizi/APPELLI_ESONERI/esonero2_10_01_23.tex
+[303]
 
 [304]
 
-[305]
+[305]) (./esercizi/APPELLI_ESONERI/esonero1_04_11_05.tex
 
-[306]) (./esercizi/APPELLI_ESONERI/li_30_10_12.tex
+[306]
 
 [307]
 
 [308]
 
-[309]
+[309])
 
-[310]
+[310] (./esercizi/APPELLI_ESONERI/esonero2_10_01_23.tex
 
 [311]
 
 [312]
 
-[313])
+[313]) (./esercizi/APPELLI_ESONERI/li_30_10_12.tex
 
-[314] (./esercizi/APPELLI_ESONERI/li_05_11_09.tex
+[314]
 
 [315]
 
@@ -1881,7 +1881,21 @@ Overfull \hbox (14.7744pt too wide) in paragraph at lines 168--171
 
 [318]
 
-[319])) (./main.aux)
+[319]
+
+[320])
+
+[321] (./esercizi/APPELLI_ESONERI/li_05_11_09.tex
+
+[322]
+
+[323]
+
+[324]
+
+[325]
+
+[326])) (./main.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -1890,25 +1904,22 @@ L3 programming layer <2025-01-18>
 
 LaTeX Warning: There were undefined references.
 
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: F4D4A39FC889926034835B579D5B26FE;19400.
+(rerunfilecheck)             Checksum: 3E1580DFA829558141AACE4CA9AEA9FC;20444.
  ) 
 Here is how much of TeX's memory you used:
- 40125 strings out of 473190
- 797833 string characters out of 5715800
- 1254193 words of memory out of 5000000
- 60643 multiletter control sequences out of 15000+600000
+ 40248 strings out of 473190
+ 799922 string characters out of 5715800
+ 1255486 words of memory out of 5000000
+ 60698 multiletter control sequences out of 15000+600000
  582564 words of font info for 133 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  103i,18n,108p,1862b,1646s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </Users/filipporossi/Library/texlive/2025/texmf-var/fonts/pk/ljfour/public/bbm/bbm12.600pk></usr/local/texlive/2025/texmf-dist/fonts/type1/public/bbold-type1/bbold10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/bbold-type1/bbold7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmitt10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/stmaryrd/stmary10.pfb>
-Output written on main.pdf (319 pages, 1436965 bytes).
+Output written on main.pdf (326 pages, 1464346 bytes).
 PDF statistics:
- 4290 PDF objects out of 4296 (max. 8388607)
- 3835 compressed objects within 39 object streams
- 1989 named destinations out of 2073 (max. 500000)
- 989 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 4447 PDF objects out of 5155 (max. 8388607)
+ 3984 compressed objects within 40 object streams
+ 2057 named destinations out of 2073 (max. 500000)
+ 1037 words of extra memory for PDF output out of 10000 (max. 10000000)
 

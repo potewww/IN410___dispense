@@ -695,6 +695,19 @@ Da $t'\simeq_\beta t\simeq_\beta t''$ segue $t'\simeq_\beta t''$, quindi per la 
 \end{proof}
 
 % ------------------------------------------------------------
+
+
+
+% ============================================================
+% DA SOSTITUIRE A PARTIRE DA \subsection{Riduzione di testa}
+% FINO ALLA FINE DI lambdacalcolo.tex.
+% Ordine: riduzione di testa -> sostituzione e riduzione di testa
+% -> termini risolubili -> equivalenza di testa -> alberi di Böhm
+% -> booleani, interi di Church, rappresentabilità.
+% Le dimostrazioni nuove sono in lambdacalcolo_lemmi1_aggiunte.tex
+% ============================================================
+
+% ------------------------------------------------------------
 \subsection{Riduzione di testa}
 
 Ad ogni sequenza di simboli ``$(\lambda$'' nella scrittura di un termine corrisponde uno ed un solo redesso (un redesso si scrive $(\lambda x\,u)t$). Si può dunque definire, per un qualsiasi termine non normale, il suo \emph{redesso più a sinistra}.
@@ -735,6 +748,36 @@ chiameremo $(\lambda x\,u)v$ il \emph{redesso di testa} di $t$.
 Sia $\succ_\tau$ la relazione binaria così definita su $\Lambda$: $t\succ_\tau t'$ se e soltanto se $t,t'\in\Lambda$ e $t'$ è ottenuto da $t$ riducendo il suo redesso di testa (se esiste).
 \end{defi}
 
+\begin{defi}[Sequenza di $\beta$-riduzione di testa]\label{def:seq-testa}
+Dato un termine $t$ del $\lambda$-calcolo, si chiama \emph{sequenza di $\beta$-riduzione di testa} di $t$ la successione di termini $t_0,t_1,\dots,t_n,\dots$ tale che
+\[
+\begin{cases}
+t_0=t,\\
+t_n\succ_\tau t_{n+1}.
+\end{cases}
+\]
+\end{defi}
+
+Poiché il redesso di testa di un termine, se esiste, è unico, la sequenza di $\beta$-riduzione di testa di $t$ è determinata da $t$; essa si ferma all'$n$-esimo elemento se e solo se $t_n$ è in forma normale di testa.
+
+\begin{rema}[Notazione]
+Scriveremo $t\succ_\tau^{*}u$ se $u$ è un elemento della sequenza di $\beta$-riduzione di testa di $t$, e indicheremo con $|t,u|$ il numero di passi che portano da $t$ a $u$ in tale sequenza. Poiché la sequenza è unica, due elementi $v,v'$ della sequenza di $t$ sono sempre confrontabili: $v\succ_\tau^{*}v'$ oppure $v'\succ_\tau^{*}v$. Inoltre, se $t\succ_\tau^{*}v\succ_\tau^{*}w$, si ha $|t,w|=|t,v|+|v,w|$.
+\end{rema}
+
+\begin{lemm}\label{lem:testa-sost}
+Siano $t,t',u_1,\dots,u_k\in\Lambda$ e $x_1,\dots,x_k$ delle variabili distinte, con $t\succ_\tau^{*}t'$. Allora
+\[
+t\sbq{u_1/x_1,\dots,u_k/x_k}\ \succ_\tau^{*}\ t'\sbq{u_1/x_1,\dots,u_k/x_k}
+\]
+e
+\[
+|t,t'|=\bigl|\,t\sbq{u_1/x_1,\dots,u_k/x_k},\,t'\sbq{u_1/x_1,\dots,u_k/x_k}\,\bigr|.
+\]
+\end{lemm}
+\vediprova{testa-sost}
+
+Dunque per effettuare la riduzione di testa di $t\sbq{u_1/x_1,\dots,u_k/x_k}$ è equivalente (stesso risultato e stesso numero di passi) effettuare un certo numero di passi nella riduzione di testa di $t$, che produce un termine $t'$, e poi la riduzione di testa di $t'\sbq{u_1/x_1,\dots,u_k/x_k}$.
+
 % ------------------------------------------------------------
 \subsection{Termini risolubili}
 
@@ -744,6 +787,48 @@ Un termine $t$ del $\lambda$-calcolo si dice \emph{risolubile} se, per ogni term
 \bigl(t\sbq{u_1/x_1,\dots,u_k/x_k}\bigr)v_1\dots v_j\ \simeq_\beta\ u.
 \]
 \end{defi}
+
+Prima di caratterizzare i termini risolubili serve un fatto sulla $\beta$-equivalenza.
+
+\begin{lemm}\label{lem:beta-equiv-sost}
+La relazione $\simeq_\beta$ passa al contesto e, se $a\simeq_\beta b$, allora $a\sbq{s/z}\simeq_\beta b\sbq{s/z}$ per ogni termine $s$ e ogni variabile $z$.
+\end{lemm}
+\begin{proof}
+Se $a\simeq_\beta b$, per la Proposizione~\ref{prop:beta-equiv-confluenza} esiste $c$ con $a\,\beta\,c$ e $b\,\beta\,c$. Per la Proposizione~\ref{prop:beta-sost} (con $u=a$, $u'=c$ e $t=t'=s$, $\beta$ è riflessiva) si ha $a\sbq{s/z}\,\beta\,c\sbq{s/z}$ e, analogamente, $b\sbq{s/z}\,\beta\,c\sbq{s/z}$, quindi $a\sbq{s/z}\simeq_\beta b\sbq{s/z}$.
+
+Siano ora $a\simeq_\beta a'$ e $b\simeq_\beta b'$, con $a\,\beta\,c$, $a'\,\beta\,c$ e $b\,\beta\,d$, $b'\,\beta\,d$. Poiché $\beta$ passa al contesto (Proposizione~\ref{prop:beta-contesto}), $\lambda x\,a\,\beta\,\lambda x\,c$, $\lambda x\,a'\,\beta\,\lambda x\,c$ e $(a)b\,\beta\,(c)d$, $(a')b'\,\beta\,(c)d$. \qedhere
+\end{proof}
+
+\begin{prop}\label{prop:risolubili-equiv}
+Dato un termine $t$, allora $t$ è risolubile se e soltanto se vale una delle due condizioni seguenti (equivalenti tra loro).
+\begin{enumerate}
+    \item Esistono delle variabili $x_1,\dots,x_k$ e dei termini $u_1,\dots,u_k,v_1,\dots,v_j$ ($k,j\ge0$) tali che
+    \[
+    \bigl(t\sbq{u_1/x_1,\dots,u_k/x_k}\bigr)v_1\dots v_j\ \simeq_\beta\ \lambda x\,x.
+    \]
+    \item Esistono delle variabili $x_1,\dots,x_k$ e dei termini $u_1,\dots,u_k,v_1,\dots,v_j$ ($k,j\ge0$) tali che
+    \[
+    \bigl(t\sbq{u_1/x_1,\dots,u_k/x_k}\bigr)v_1\dots v_j\ \simeq_\beta\ x,
+    \]
+    con $x$ una variabile che non compare in $t$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Indichiamo con $(0)$ la condizione ``$t$ è risolubile'', cioè la Definizione~\ref{def:risolubile}, e scriviamo $T:=\bigl(t\sbq{u_1/x_1,\dots,u_k/x_k}\bigr)v_1\dots v_j$.
+\begin{enumerate}
+    \item[$(0\Rightarrow1)$] Evidente, prendendo $u=\lambda x\,x$.
+    \item[$(1\Rightarrow2)$] Per la $1$ esistono $x_i,u_i,v_j$ con $T\simeq_\beta\lambda x\,x$. Allora, per una variabile $x$ che non compare in $t$,
+    \[
+    T\,x\ \simeq_\beta\ (\lambda x\,x)\,x\ \,\beta\ x,
+    \]
+    perché $\simeq_\beta$ passa al contesto (Lemma~\ref{lem:beta-equiv-sost}). Aggiungendo $x$ ai termini $v_1,\dots,v_j$ si ottiene la $2$.
+    \item[$(2\Rightarrow0)$] Sia $u$ un termine qualsiasi. Per la $2$ si ha $T\simeq_\beta x$ con $x$ non presente in $t$ (e non è restrittivo supporre $x\neq x_i$ per ogni $i$). Per il Lemma~\ref{lem:beta-equiv-sost} si ottiene $T\sbq{u/x}\simeq_\beta x\sbq{u/x}=u$. Posti $u'_p:=u_p\sbq{u/x}$ e $v'_q:=v_q\sbq{u/x}$, e poiché $x$ non compare in $t$, dai Lemmi~\ref{lem:S-composta} e~\ref{lem:S-doppia} si ha
+    \[
+    T\sbq{u/x}=\bigl(t\sbq{u'_1/x_1,\dots,u'_k/x_k}\bigr)v'_1\dots v'_j,
+    \]
+    quindi $\bigl(t\sbq{u'_1/x_1,\dots,u'_k/x_k}\bigr)v'_1\dots v'_j\simeq_\beta u$. \qedhere
+\end{enumerate}
+\end{proof}
 
 \begin{prop}[Proprietà dei termini risolubili]\label{prop:risolubili}
 Valgono le seguenti caratterizzazioni.
@@ -759,11 +844,11 @@ Valgono le seguenti caratterizzazioni.
 \end{enumerate}
 \end{prop}
 \begin{proof}
-Useremo due fatti. Il primo: se $a\simeq_\beta b$ allora $a\sbq{s/z}\simeq_\beta b\sbq{s/z}$, perché per la Proposizione~\ref{prop:beta-equiv-confluenza} esiste $c$ con $a\,\beta\,c$ e $b\,\beta\,c$, e per la Proposizione~\ref{prop:beta-sost} (con $u=u'$ e $t=t'$) si ha $a\sbq{s/z}\,\beta\,c\sbq{s/z}$ e $b\sbq{s/z}\,\beta\,c\sbq{s/z}$. Il secondo: per ogni scelta dei termini $w_1,\dots,w_n$ si ha
+Useremo il Lemma~\ref{lem:beta-equiv-sost} e il fatto che, per ogni scelta dei termini $w_1,\dots,w_n$, si ha
 \[
 (\lambda x_1\dots\lambda x_n\,t)\,w_1\dots w_n\ \simeq_\beta\ t\sbq{w_1/x_1,\dots,w_n/x_n},
 \]
-come si vede contraendo successivamente gli $n$ redessi di testa e usando i Lemmi~\ref{lem:S-composta} e~\ref{lem:S-doppia}. Inoltre $\simeq_\beta$ passa al contesto, perché lo fa $\beta$ (Proposizione~\ref{prop:beta-contesto}), e $(I)a\,\beta\,a$ per ogni $a$.
+come si vede contraendo successivamente gli $n$ redessi di testa e usando i Lemmi~\ref{lem:S-composta} e~\ref{lem:S-doppia}. Inoltre $(I)a\,\beta\,a$ per ogni $a$.
 
 \emph{Punto 1.} Se $t$ è chiuso, $t\sbq{u_1/x_1,\dots,u_k/x_k}\equiv_\alpha t$ per il Lemma~\ref{lem:S-var-non-libere}. Quindi, scegliendo $u=I$ nella definizione, $t$ risolubile implica $(t)v_1\dots v_j\simeq_\beta I$ per opportuni $v_1,\dots,v_j$. Viceversa, se $(t)v_1\dots v_j\simeq_\beta I$, per ogni $u$ si ha $(t)v_1\dots v_j\,u\simeq_\beta(I)u\simeq_\beta u$, quindi $t$ è risolubile (con $k=0$ e i termini $v_1,\dots,v_j,u$).
 
@@ -775,7 +860,7 @@ come si vede contraendo successivamente gli $n$ redessi di testa e usando i Lemm
 \]
 e, come nel punto~1, per ogni $u$ si ottiene $(t\sbq{v_1/x_1,\dots,v_n/x_n})v_{n+1}\dots v_j\,u\simeq_\beta u$: $t$ è risolubile.
 
-($\Rightarrow$) Se $t$ è risolubile, scegliendo $u=I$ esistono $y_1,\dots,y_k$ e $u_1,\dots,u_k,v_1,\dots,v_j$ con $T:=\bigl(t\sbq{u_1/y_1,\dots,u_k/y_k}\bigr)v_1\dots v_j\simeq_\beta I$. Siano $z_1,\dots,z_r$ le variabili libere di $T$, e sostituiamo $I$ a ciascuna di esse: per il primo fatto $T\sbq{I/z_1,\dots,I/z_r}\simeq_\beta I$. Per i Lemmi~\ref{lem:S-composta} e~\ref{lem:S-doppia}, il termine $T\sbq{I/z_1,\dots,I/z_r}$ si scrive $(t\sbq{\tilde u_1/y_1,\dots,\tilde u_k/y_k,\,I/z'_1,\dots})\tilde v_1\dots\tilde v_j$, dove $\tilde u_i,\tilde v_i$ sono i termini $u_i,v_i$ con $I$ sostituito alle $z_l$, e $z'_1,\dots$ sono le $z_l$ che sono variabili libere di $t$ e diverse dalle $y_i$. In questo termine i sostituenti sono tutti chiusi e tutte le variabili libere di $t$ sono sostituite. Siano $w_1,\dots,w_n$ i sostituenti delle variabili libere $x_1,\dots,x_n$ di $t$ (chiusi). Allora, essendo i $w_i$ chiusi, $(t^c)w_1\dots w_n\tilde v_1\dots\tilde v_j\simeq_\beta I$, e $t^c$ è risolubile per il punto~1.
+($\Rightarrow$) Se $t$ è risolubile, scegliendo $u=I$ esistono $y_1,\dots,y_k$ e $u_1,\dots,u_k,v_1,\dots,v_j$ con $T:=\bigl(t\sbq{u_1/y_1,\dots,u_k/y_k}\bigr)v_1\dots v_j\simeq_\beta I$. Siano $z_1,\dots,z_r$ le variabili libere di $T$, e sostituiamo $I$ a ciascuna di esse: per il Lemma~\ref{lem:beta-equiv-sost} $T\sbq{I/z_1,\dots,I/z_r}\simeq_\beta I$. Per i Lemmi~\ref{lem:S-composta} e~\ref{lem:S-doppia}, il termine $T\sbq{I/z_1,\dots,I/z_r}$ si scrive $(t\sbq{\tilde u_1/y_1,\dots,\tilde u_k/y_k,\,I/z'_1,\dots})\tilde v_1\dots\tilde v_j$, dove $\tilde u_i,\tilde v_i$ sono i termini $u_i,v_i$ con $I$ sostituito alle $z_l$, e $z'_1,\dots$ sono le $z_l$ che sono variabili libere di $t$ e diverse dalle $y_i$. In questo termine i sostituenti sono tutti chiusi e tutte le variabili libere di $t$ sono sostituite. Siano $w_1,\dots,w_n$ i sostituenti delle variabili libere $x_1,\dots,x_n$ di $t$ (chiusi). Allora $(t^c)w_1\dots w_n\tilde v_1\dots\tilde v_j\simeq_\beta I$, e $t^c$ è risolubile per il punto~1.
 
 \emph{Punto 3.} Per ogni $w$ esistono $x_1,\dots,x_k$ e $u_1,\dots,u_k,v_1,\dots,v_j$ tali che
 \[
@@ -785,3 +870,201 @@ Posto $\mathbf S=u_1/x_1,\dots,u_k/x_k$, si ha $\bigl((t)v\bigr)\sbq{\mathbf S}=
 
 \emph{Punto 4.} Sia $t'$ in forma normale di testa con $t\,\beta\,t'$. Per il Corollario~\ref{coro:beta-CR} esiste $s$ con $t_0\,\beta\,s$ e $t'\,\beta\,s$. Un termine della forma $\lambda x_1\dots\lambda x_m\,(x)u_1\dots u_n$ ha solo redessi dentro gli $u_i$: infatti il suo redesso più esterno non può essere in testa, perché $x$ è una variabile. Per la Definizione~\ref{def:beta0}, ogni passo $\beta_0$ ne modifica quindi un solo $u_i$, e per induzione sul numero di passi si ha $s\equiv_\alpha\lambda x_1\dots\lambda x_m\,(x)s_1\dots s_n$ con $u_i\,\beta\,s_i$. Analogamente, se $t'=\lambda y_1\dots\lambda y_{m'}\,(y)u'_1\dots u'_{n'}$, si ha $s\equiv_\alpha\lambda y_1\dots\lambda y_{m'}\,(y)s'_1\dots s'_{n'}$ con $u'_i\,\beta\,s'_i$. Per l'unicità della scrittura (Proposizione~\ref{prop:forma-testa}) si ha $m=m'$, $n=n'$, la stessa variabile di testa (a meno di $\equiv_\alpha$) e $s_i\equiv_\alpha s'_i$. Quindi $u_i\simeq_\beta s_i\equiv_\alpha s'_i\simeq_\beta u'_i$.
 \end{proof}
+
+\begin{defi}\label{def:ha-hnf}
+Si dice che un termine $t$ \emph{ha una forma normale di testa} (in breve, \emph{ha una h.n.f.}) se $t$ è $\beta$-equivalente a un termine in forma normale di testa.
+\end{defi}
+
+\begin{rema}[Teorema di standardizzazione]
+Useremo, senza dimostrarlo, il seguente teorema: data una sequenza di $\beta$-riduzioni $t\,\beta\,s$, si può sempre ottenere una sequenza che arriva allo stesso termine $s$ e che non torna mai a contrarre redessi a sinistra di quelli già contratti (\emph{riduzione standard}).
+\end{rema}
+
+\begin{lemm}\label{lem:testa-termina}
+Se $t$ ha una h.n.f., allora la riduzione di testa di $t$ termina.
+\end{lemm}
+\begin{proof}
+Per ipotesi $t\simeq_\beta t_h$ con $t_h=\lambda x_1\dots\lambda x_m\,(h)t_1\dots t_n$ in forma normale di testa. Per la Proposizione~\ref{prop:beta-equiv-confluenza} esiste $s$ con $t\,\beta\,s$ e $t_h\,\beta\,s$. In $t_h$ tutti i redessi sono dentro i $t_i$ (la testa è la variabile $h$), quindi, come nella dimostrazione della Proposizione~\ref{prop:risolubili}, $s\equiv_\alpha\lambda x_1\dots\lambda x_m\,(h)s_1\dots s_n$: anche $s$ è in forma normale di testa. Dunque esiste una $\beta$-riduzione da $t$ a una forma normale di testa.
+
+Per il teorema di standardizzazione esiste una riduzione standard da $t$ a $s$. In essa i redessi di testa, essendo i più a sinistra, vengono contratti per primi, finché il termine non è in forma normale di testa; poiché $s$ è in forma normale di testa, si può troncare la riduzione standard al primo termine in forma normale di testa e si ottiene la riduzione di testa di $t$, che è dunque finita.
+\end{proof}
+
+\begin{rema}
+Il reciproco del lemma precedente è ovvio: se la riduzione di testa di $t$ termina, il suo ultimo termine è in forma normale di testa e $t$ si riduce ad esso, quindi $t$ ha una h.n.f.
+\end{rema}
+
+\begin{lemm}\label{lem:testa-applicazione}
+Dati due termini $t,u$, se $(t)u$ ha una h.n.f., allora anche $t$ ha una h.n.f.
+\end{lemm}
+\begin{proof}
+Per il Lemma~\ref{lem:testa-termina} la riduzione di testa di $(t)u$ è finita.
+
+Se $t$ non comincia per $\lambda$, la riduzione di testa di $(t)u$ comincia con la riduzione di testa di $t$, che pertanto è finita.
+
+Se invece $t=\lambda x\,t'$, il primo passo di riduzione di testa è
+\[
+(\lambda x\,t')\,u\ \succ_\tau\ t'\sbq{u/x}.
+\]
+Se per assurdo $t'$ non avesse una h.n.f., la sua riduzione di testa sarebbe infinita, e per il Lemma~\ref{lem:testa-sost} anche quella di $t'\sbq{u/x}$ lo sarebbe, contro il fatto che la riduzione di testa di $(t)u$ è finita. Quindi la riduzione di testa di $t'$ termina, e così quella di $t=\lambda x\,t'$.
+\end{proof}
+
+\begin{theo}[Caratterizzazione della risolubilità]\label{thm:risolubilita}
+Sia $t$ un termine del $\lambda$-calcolo. Allora le seguenti condizioni sono equivalenti:
+\begin{enumerate}
+    \item $t$ è risolubile;
+    \item $t$ è $\beta$-equivalente ad una forma normale di testa;
+    \item la riduzione di testa di $t$ termina su una forma normale di testa;
+    \item la sequenza di riduzione di testa di $t$ è finita.
+\end{enumerate}
+\end{theo}
+\begin{proof}
+\ \begin{enumerate}
+    \item[$1\Rightarrow2$] Per la Proposizione~\ref{prop:risolubili}(2) la chiusura $t^c=\lambda x_1\dots\lambda x_n\,t$ è risolubile, ed essendo chiusa, per il punto~1 della stessa proposizione esistono $v_1,\dots,v_k$ con $(t^c)v_1\dots v_k\simeq_\beta I$. Poiché $I$ è in forma normale di testa, $(t^c)v_1\dots v_k$ ha una h.n.f., e applicando $k$ volte il Lemma~\ref{lem:testa-applicazione} anche $t^c$ ha una h.n.f., diciamo $t^c\simeq_\beta s=\lambda y_1\dots\lambda y_m\,(h)s_1\dots s_p$. Ma $t\simeq_\beta(t^c)\,x_1\dots x_n$ (contrazione di $n$ redessi di testa) e $(s)\,x_1\dots x_n$ è $\beta$-equivalente a un termine in forma normale di testa: contraendo i primi redessi di testa si sostituiscono variabili alle $y_j$, e il termine ottenuto ha ancora in testa una variabile. Dunque $t$ è $\beta$-equivalente a una forma normale di testa.
+    \item[$2\Rightarrow3$] È il Lemma~\ref{lem:testa-termina}.
+    \item[$3\Rightarrow1$] Se $t\succ_\tau^{*}t_h$ con $t_h$ in forma normale di testa, allora $\lambda x_1\dots\lambda x_n\,t\succ_\tau^{*}\lambda x_1\dots\lambda x_n\,t_h$, ancora in forma normale di testa: per la Proposizione~\ref{prop:risolubili}(2) basta quindi trattare il caso in cui $t$ sia chiuso. Allora anche $t_h=\lambda x_1\dots\lambda x_m\,(x_i)u_1\dots u_n$ è chiuso (le variabili libere non aumentano per $\beta$-riduzione), quindi la variabile di testa è una delle $x_i$. Poniamo $v_i:=\lambda z_1\dots\lambda z_n\,I$ e $v_j:=I$ per $j\neq i$. Allora
+    \[
+    (t)\,v_1\dots v_m\ \simeq_\beta\ (t_h)\,v_1\dots v_m\ \simeq_\beta\ (\lambda z_1\dots\lambda z_n\,I)\,\tilde u_1\dots\tilde u_n\ \simeq_\beta\ I,
+    \]
+    dove $\tilde u_l=u_l\sbq{v_1/x_1,\dots,v_m/x_m}$, e $t$ è risolubile per la Proposizione~\ref{prop:risolubili}(1).
+    \item[$4\Leftrightarrow3$] Ovvia: la sequenza è finita se e solo se il suo ultimo termine non ha redessi di testa, cioè (Proposizione~\ref{prop:forma-testa}) è in forma normale di testa. \qedhere
+\end{enumerate}
+\end{proof}
+
+% ------------------------------------------------------------
+\subsection{Equivalenza di testa}
+
+\begin{defi}[Equivalenza di testa]
+Sia $\cong_\tau$ la relazione binaria su $\Lambda$ così definita: $t\cong_\tau u$ se e soltanto se esiste $v$ tale che $t\succ_\tau^{*}v$ e $u\succ_\tau^{*}v$.
+\end{defi}
+
+\begin{prop}\label{prop:equiv-testa}
+La relazione $\cong_\tau$ è una relazione di equivalenza.
+\end{prop}
+\begin{proof}
+\begin{itemize}
+    \item $\cong_\tau$ è riflessiva e simmetrica: ovvio.
+    \item $\cong_\tau$ è transitiva: siano $t\cong_\tau u$ e $u\cong_\tau w$, cioè $t\succ_\tau^{*}v$, $u\succ_\tau^{*}v$ e $u\succ_\tau^{*}v'$, $w\succ_\tau^{*}v'$. Poiché il redesso di testa di un termine, se c'è, è unico, $v$ e $v'$ sono elementi della sequenza di $u$, quindi $v\succ_\tau^{*}v'$ oppure $v'\succ_\tau^{*}v$. Nel primo caso $t\succ_\tau^{*}v'$ e $w\succ_\tau^{*}v'$, nel secondo $t\succ_\tau^{*}v$ e $w\succ_\tau^{*}v$. In entrambi i casi $t\cong_\tau w$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemm}\label{lem:testa-appl-1}
+Siano $t,t',u\in\Lambda$ tali che $t\succ_\tau^{*}t'$. Allora esiste $v\in\Lambda$ tale che $tu\succ_\tau^{*}v$, $t'u\succ_\tau^{*}v$ e
+\[
+|tu,v|=|t,t'|+|t'u,v|.
+\]
+\end{lemm}
+\vediprova{testa-appl-1}
+
+\begin{lemm}\label{lem:testa-appl-k}
+Siano $t,t',u_1,\dots,u_k\in\Lambda$ con $t\succ_\tau^{*}t'$. Allora esiste $v\in\Lambda$ tale che $(t)u_1\dots u_k\succ_\tau^{*}v$, $(t')u_1\dots u_k\succ_\tau^{*}v$ e
+\[
+|tu_1\dots u_k,v|=|t,t'|+|t'u_1\dots u_k,v|.
+\]
+\end{lemm}
+\vediprova{testa-appl-k}
+
+Questo lemma dimostra che per effettuare la riduzione di testa di $tu_1\dots u_k$ è equivalente (stesso risultato e stesso numero di passi) effettuare un certo numero di passi nella riduzione di testa di $t$, che produce un termine $t'$, e poi fare la riduzione di testa di $t'u_1\dots u_k$.
+
+\begin{coro}\label{coro:testa-appl}
+Se $t\cong_\tau t'$ allora $tu_1\dots u_k\cong_\tau t'u_1\dots u_k$.
+\end{coro}
+\begin{proof}
+Esiste $t''$ tale che $t\succ_\tau^{*}t''$ e $t'\succ_\tau^{*}t''$. Per il Lemma~\ref{lem:testa-appl-k} esistono $v,v'$ tali che $tu_1\dots u_k\succ_\tau^{*}v$, $t''u_1\dots u_k\succ_\tau^{*}v$ e $t'u_1\dots u_k\succ_\tau^{*}v'$, $t''u_1\dots u_k\succ_\tau^{*}v'$. Essendo $v,v'$ elementi della sequenza di $t''u_1\dots u_k$, si ha $v\succ_\tau^{*}v'$ oppure $v'\succ_\tau^{*}v$, e in entrambi i casi $tu_1\dots u_k$ e $t'u_1\dots u_k$ hanno un elemento comune nelle loro sequenze. \qedhere
+\end{proof}
+
+% ------------------------------------------------------------
+\subsection{Alberi di Böhm}
+
+\begin{defi}[Albero di Böhm]\label{def:BT}
+Sia $t$ un termine. L'\emph{albero di Böhm} $\mathrm{BT}(t)$ di $t$ è definito ricorsivamente (può essere infinito) come segue:
+\begin{itemize}
+    \item se $t$ non è risolubile, $\mathrm{BT}(t)=\bot$;
+    \item se $t$ è risolubile, sia $\lambda x_1\dots\lambda x_n\,(h)u_1\dots u_m$ l'ultimo termine della sequenza di riduzione di testa di $t$. Allora $\mathrm{BT}(t)$ è l'albero con radice etichettata $\lambda x_1\dots\lambda x_n\,h$ e sottoalberi $\mathrm{BT}(u_1),\dots,\mathrm{BT}(u_m)$ (Figura~\ref{fig:BT}).
+\end{itemize}
+\end{defi}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    >=stealth', shorten >=1pt, auto
+]
+% Radice
+\node (r) at (0,0) {$\lambda x_1\dots\lambda x_n\,h$};
+
+% Figli
+\node (b1) at (-3,-1.8) {$\mathrm{BT}(u_1)$};
+\node (bd) at (0,-1.8)  {$\cdots$};
+\node (bm) at (3,-1.8)  {$\mathrm{BT}(u_m)$};
+
+% Archi
+\draw[-] (r) -- (b1);
+\draw[-] (r) -- (bd);
+\draw[-] (r) -- (bm);
+\end{tikzpicture}
+\caption{L'albero di Böhm di $\lambda x_1\dots\lambda x_n\,(h)u_1\dots u_m$.}
+\label{fig:BT}
+\end{figure}
+
+\begin{rema}
+Se $t\succ_\tau t'$, le sequenze di riduzione di testa di $t$ e di $t'$ hanno lo stesso ultimo termine, quindi $\mathrm{BT}(t)=\mathrm{BT}(t')$.
+\end{rema}
+
+% ------------------------------------------------------------
+\subsection{Rappresentazione di altri tipi di dato}
+
+\subsubsection{Booleani}
+
+\begin{defi}[Booleani]
+Definiamo i due booleani $\mathsf{true}$ e $\mathsf{false}$ come
+\[
+\mathsf{true}:=\lambda x\,\lambda y\,x
+\qquad\text{e}\qquad
+\mathsf{false}:=\lambda x\,\lambda y\,y.
+\]
+\end{defi}
+
+Di conseguenza, per qualsiasi coppia di termini $t,u$, il termine $((\mathsf{true})t)u$ si riduce (tramite riduzione di testa) a $t$, e $((\mathsf{false})t)u$ a $u$. Con questa scelta le usuali funzioni booleane sono rappresentabili con $\lambda$-termini.
+
+\begin{defi}[Connettivi booleani e condizionale]
+\begin{align*}
+\mathsf{not}&:=\lambda b\,\bigl((b)\,\mathsf{false}\bigr)\,\mathsf{true},\\
+\mathsf{and}&:=\lambda b_1\,\lambda b_2\,\bigl((b_1)\,b_2\bigr)\,\mathsf{false},\\
+\mathsf{or}&:=\lambda b_1\,\lambda b_2\,\bigl((b_1)\,\mathsf{true}\bigr)\,b_2,\\
+\mathsf{xor}&:=\lambda b_1\,\lambda b_2\,\bigl((b_1)\,(\mathsf{not})\,b_2\bigr)\,b_2,\\
+\mathsf{ite}&:=\lambda b\,\lambda x\,\lambda y\,\bigl((b)\,x\bigr)\,y.
+\end{align*}
+\end{defi}
+
+\subsubsection{Interi di Church}
+
+Dati due termini $t$ ed $u$ e un intero $k$, poniamo per definizione
+\[
+(t)^ku:=\underbrace{(t)\dots(t)}_{k\text{ volte}}u,
+\qquad\text{in particolare}\qquad
+(t)^0u:=u.
+\]
+
+\begin{defi}[Interi di Church]
+Per ogni $k\in\mathbb N$ il termine $\underline k$ è definito come
+\[
+\underline k:=\lambda f\,\lambda x\,(f)^kx
+\]
+e viene detto ``l'intero $k$ del $\lambda$-calcolo'' (oppure \emph{intero di Church}).
+\end{defi}
+
+\begin{rema}
+Il booleano $\mathsf{false}$ e l'intero $\underline 0$ sono uguali, mentre il booleano $\mathsf{true}$ e l'intero $\underline 1$ sono distinti.
+\end{rema}
+
+\subsubsection{Funzioni rappresentabili}
+
+\begin{defi}[Rappresentabilità]\label{def:rappresenta}
+Sia $\phi$ una funzione parziale definita su $\mathbb N^k$, a valori in $\mathbb N$ oppure in $\mathbb B$. Dato un termine $\Phi\in\Lambda$ si dirà che $\Phi$ \emph{rappresenta} (risp.\ \emph{rappresenta fortemente}) la funzione $\phi$ se per qualunque $(n_1,\dots,n_k)\in\mathbb N^k$ si ha che
+\begin{itemize}
+    \item se $\phi(n_1,\dots,n_k)$ non è definita, allora il termine $(\Phi)\,\underline{n_1}\dots\underline{n_k}$ non è normalizzabile (risp.\ non è risolubile);
+    \item se $\phi(n_1,\dots,n_k)=n_0$, allora $(\Phi)\,\underline{n_1}\dots\underline{n_k}$ è $\beta$-equivalente a $\underline{n_0}$ (oppure a $\mathsf{true}$ se $n_0=1$ e a $\mathsf{false}$ se $n_0=0$, quando la funzione $\phi$ ha valori in $\mathbb B$).
+\end{itemize}
+\end{defi}
+
+\begin{rema}
+Per le funzioni totali i due concetti coincidono.
+\end{rema}
