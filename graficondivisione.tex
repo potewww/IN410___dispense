@@ -401,7 +401,259 @@ In particolare le $i$-esime premesse di tutte le $f_j$ sono collegate alle $j$-e
 Se $f$ ha $n$ premesse, la commutazione produce $n$ copie di $g$. Per esempio, se $f$ è un ventaglio con una sola premessa, di $g$ si ha una sola copia, e di $f$ se ne hanno tante quante le premesse di $g$. Se il ventaglio avesse tre premesse, si avrebbero tre copie di $g$. Si verifica subito che ciascuna regola trasforma un grafo in un grafo, nel senso della Definizione~\ref{def:sg-grafo}, e che non cambia le uscite libere.
 \end{rema}
 
-Vediamo le regole all'opera su due esempi. In ciascun passaggio disegniamo in grassetto ciò che è stato modificato rispetto al grafo precedente.
+Vediamo le regole all'opera su alcuni esempi. In ciascun passaggio disegniamo in grassetto ciò che è stato modificato rispetto al grafo precedente.
+
+\begin{exam}
+Riduciamo $G\Bigl(\bigl(\lambda f\,(f)(f)y\bigr)\,(\lambda z\,z)\Bigr)$, dove $y$ è una variabile libera e $I = \lambda z\,z$. Il ventaglio $\nabla_2$ raccoglie le due occorrenze di $f$ ed è collegato alla porta \texttt{par} di $\lambda_f$, mentre $\nabla_1$ raccoglie l'occorrenza di $z$ nell'identità ed è collegato a $\lambda_z$.
+\begin{enumerate}
+    \item Il grafo $G\Bigl(\bigl(\lambda f\,(f)(f)y\bigr)\,(\lambda z\,z)\Bigr)$:
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[sg, scale=0.72, transform shape]
+    % Radice e applicazione principale
+    \node[state] (T) at (0,10.5) {$T$};
+    \node[sgax] (r) at (0,9.5) {};
+    \node[sgapp] (A) at (0,8.5) {$@$};
+    \node[sgcut] (c) at (-2.0,7.7) {};
+    \node[sglam] (Lf) at (-2.0,6.7) {$\lambda_f$};
+    % Corpo di \lambda f. (f)(f)y
+    \node[sgax] (rf1) at (-1.2,5.6) {};
+    \node[sgapp] (Af1) at (-1.2,4.6) {$@$};
+    \node[sgcut] (cf1) at (-2.4,3.8) {};
+    \node[sgax] (f1) at (-2.4,2.9) {};
+    \node[sgax] (rf2) at (0.0,3.8) {};
+    \node[sgapp] (Af2) at (0.0,2.8) {$@$};
+    \node[sgcut] (cf2) at (-1.0,2.0) {};
+    \node[sgax] (f2) at (-1.0,1.1) {};
+    \node[sgax] (oy) at (1.2,2.0) {};
+    \sgfan{Fy}{1.2}{0.9}
+    \node[state] (Y) at (1.2,-0.2) {$y$};
+    % Ventaglio delle 2 occorrenze di f
+    \sgfan{Ff}{-1.7}{-0.4}
+    % Identità I = \lambda z.z a destra
+    \node[sglam] (Lz) at (3.2,6.7) {$\lambda_z$};
+    \node[sgax] (oz) at (4.0,5.5) {};
+    \sgfan{Fz}{4.0}{4.2}
+
+    % Archi
+    \draw[->] (r) -- (T);
+    \draw[->] (r) -- (A);
+    \draw[->] (A.south west) -- (c);
+    \draw[->] (Lf.north) -- (c);
+    \draw[->] (Lz.north) -- (A.south east);
+    \draw[->] (rf1) -- (Lf.south east);
+    \draw[->] (rf1) -- (Af1);
+    \draw[->] (Af1.south west) -- (cf1);
+    \draw[->] (f1) -- (cf1);
+    \draw[->] (Af1.south east) -- (rf2);
+    \draw[->] (rf2) -- (Af2);
+    \draw[->] (Af2.south west) -- (cf2);
+    \draw[->] (f2) -- (cf2);
+    \draw[->] (oy) -- (Af2.south east);
+    \draw[->] (oy) -- (Fy-t);
+    \draw[->] (Fy-b) -- (Y);
+    \draw[->] (f1) -- (Ff-tl);
+    \draw[->] (f2) -- (Ff-tr);
+    \draw[->, rounded corners=8pt] (Ff-b) -- (-1.7,-1.2) -- (-3.6,-1.2) -- (-3.6,6.5) -- (Lf.south west);
+    \draw[->] (oz) -- (Lz.south east);
+    \draw[->] (oz) -- (Fz-t);
+    \draw[->, rounded corners=8pt] (Fz-b) -- (4.0,3.3) -- (2.2,3.3) -- (2.2,6.5) -- (Lz.south west);
+    \end{tikzpicture}
+    \caption{Grafo iniziale di $\bigl(\lambda f\,(f)(f)y\bigr)\,(\lambda z\,z)$.}
+    \end{figure}
+
+    \item Annichilazione sul taglio in alto tra $@$ e $\lambda_f$: l'argomento $\lambda_z$ va in contatto con il parametro (uscita di $\nabla_2$), mentre la radice va in contatto con il corpo di $\lambda_f$.
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[sg, scale=0.72, transform shape]
+    % Radice
+    \node[state] (T) at (0,10.5) {$T$};
+    \node[sgax] (r) at (0,9.5) {};
+    % Nuovi tagli dell'annichilazione
+    \node[sgcut, very thick] (cb) at (-0.6,7.8) {};
+    \node[sgcut, very thick] (ca) at (1.8,7.0) {};
+    % Corpo di \lambda f
+    \node[sgax] (rf1) at (-1.2,5.6) {};
+    \node[sgapp] (Af1) at (-1.2,4.6) {$@$};
+    \node[sgcut] (cf1) at (-2.4,3.8) {};
+    \node[sgax] (f1) at (-2.4,2.9) {};
+    \node[sgax] (rf2) at (0.0,3.8) {};
+    \node[sgapp] (Af2) at (0.0,2.8) {$@$};
+    \node[sgcut] (cf2) at (-1.0,2.0) {};
+    \node[sgax] (f2) at (-1.0,1.1) {};
+    \node[sgax] (oy) at (1.2,2.0) {};
+    \sgfan{Fy}{1.2}{0.9}
+    \node[state] (Y) at (1.2,-0.2) {$y$};
+    \sgfan{Ff}{-1.7}{-0.4}
+    % Identità I = \lambda z.z
+    \node[sglam] (Lz) at (3.2,5.6) {$\lambda_z$};
+    \node[sgax] (oz) at (4.0,4.4) {};
+    \sgfan{Fz}{4.0}{3.1}
+
+    % Archi nuovi in grassetto
+    \draw[->, very thick] (r) -- (cb);
+    \draw[->, very thick] (rf1) -- (cb);
+    \draw[->, very thick] (Lz.north) -- (ca);
+    \draw[->, very thick, rounded corners=8pt] (Ff-b) -- (-1.7,-1.2) -- (-3.6,-1.2) -- (-3.6,7.0) -- (ca);
+
+    % Resto
+    \draw[->] (r) -- (T);
+    \draw[->] (rf1) -- (Af1);
+    \draw[->] (Af1.south west) -- (cf1);
+    \draw[->] (f1) -- (cf1);
+    \draw[->] (Af1.south east) -- (rf2);
+    \draw[->] (rf2) -- (Af2);
+    \draw[->] (Af2.south west) -- (cf2);
+    \draw[->] (f2) -- (cf2);
+    \draw[->] (oy) -- (Af2.south east);
+    \draw[->] (oy) -- (Fy-t);
+    \draw[->] (Fy-b) -- (Y);
+    \draw[->] (f1) -- (Ff-tl);
+    \draw[->] (f2) -- (Ff-tr);
+    \draw[->] (oz) -- (Lz.south east);
+    \draw[->] (oz) -- (Fz-t);
+    \draw[->, rounded corners=8pt] (Fz-b) -- (4.0,2.2) -- (2.2,2.2) -- (2.2,5.4) -- (Lz.south west);
+    \end{tikzpicture}
+    \caption{Passo 1: annichilazione tra $@$ e $\lambda_f$.}
+    \end{figure}
+
+    \item Assioma-taglio sul taglio in alto: scompaiono il taglio e l'assioma interno a $\lambda_f$, collegando direttamente l'assioma della radice $T$ alla premessa \texttt{root} del primo $@$.
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[sg, scale=0.72, transform shape]
+    % Radice
+    \node[state] (T) at (-1.2,9.5) {$T$};
+    \node[sgax] (r) at (-1.2,8.5) {};
+    \node[sgcut] (ca) at (1.8,7.0) {};
+    % Corpo
+    \node[sgapp] (Af1) at (-1.2,4.6) {$@$};
+    \node[sgcut] (cf1) at (-2.4,3.8) {};
+    \node[sgax] (f1) at (-2.4,2.9) {};
+    \node[sgax] (rf2) at (0.0,3.8) {};
+    \node[sgapp] (Af2) at (0.0,2.8) {$@$};
+    \node[sgcut] (cf2) at (-1.0,2.0) {};
+    \node[sgax] (f2) at (-1.0,1.1) {};
+    \node[sgax] (oy) at (1.2,2.0) {};
+    \sgfan{Fy}{1.2}{0.9}
+    \node[state] (Y) at (1.2,-0.2) {$y$};
+    \sgfan{Ff}{-1.7}{-0.4}
+    % Identità I = \lambda z.z
+    \node[sglam] (Lz) at (3.2,5.6) {$\lambda_z$};
+    \node[sgax] (oz) at (4.0,4.4) {};
+    \sgfan{Fz}{4.0}{3.1}
+
+    % Arco nuovo
+    \draw[->, very thick] (r) -- (Af1);
+
+    % Resto
+    \draw[->] (r) -- (T);
+    \draw[->] (Lz.north) -- (ca);
+    \draw[->, rounded corners=8pt] (Ff-b) -- (-1.7,-1.2) -- (-3.6,-1.2) -- (-3.6,7.0) -- (ca);
+    \draw[->] (Af1.south west) -- (cf1);
+    \draw[->] (f1) -- (cf1);
+    \draw[->] (Af1.south east) -- (rf2);
+    \draw[->] (rf2) -- (Af2);
+    \draw[->] (Af2.south west) -- (cf2);
+    \draw[->] (f2) -- (cf2);
+    \draw[->] (oy) -- (Af2.south east);
+    \draw[->] (oy) -- (Fy-t);
+    \draw[->] (Fy-b) -- (Y);
+    \draw[->] (f1) -- (Ff-tl);
+    \draw[->] (f2) -- (Ff-tr);
+    \draw[->] (oz) -- (Lz.south east);
+    \draw[->] (oz) -- (Fz-t);
+    \draw[->, rounded corners=8pt] (Fz-b) -- (4.0,2.2) -- (2.2,2.2) -- (2.2,5.4) -- (Lz.south west);
+    \end{tikzpicture}
+    \caption{Passo 2: riduzione tramite assioma-taglio.}
+    \end{figure}
+
+    \item Il taglio rimasto unisce il ventaglio $\nabla_2$ (con $n=2$ premesse) e l'astrazione $\lambda_z$ (con $m=2$ premesse), che non sono duali: applichiamo la \textbf{commutazione}. Si ottengono $2$ copie $\lambda_{z,1}$ e $\lambda_{z,2}$ dell'astrazione, $2$ copie $\nabla_2^{(\mathrm{par})}$ e $\nabla_2^{(\mathrm{body})}$ del ventaglio, $n\cdot m = 4$ assiomi e $4$ nuovi tagli ($c_1, c_2$ sopra e $d_1, d_2$ sotto).
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[sg, scale=0.7, transform shape]
+    % Radice e spina dorsale
+    \node[state] (T) at (-1.2,11.5) {$T$};
+    \node[sgax] (r) at (-1.2,10.5) {};
+    \node[sgapp] (Af1) at (-1.2,9.3) {$@$};
+    \node[sgcut] (cf1) at (-2.6,8.3) {};
+    \node[sgax] (f1) at (-2.6,7.3) {};
+    \node[sgax] (rf2) at (0.2,8.3) {};
+    \node[sgapp] (Af2) at (0.2,7.3) {$@$};
+    \node[sgcut] (cf2) at (-1.0,6.3) {};
+    \node[sgax] (f2) at (-1.0,5.3) {};
+    \node[sgax] (oy) at (1.5,6.3) {};
+    \sgfan{Fy}{1.5}{5.1}
+    \node[state] (Y) at (1.5,3.9) {$y$};
+
+    % Tagli superiori della commutazione
+    \node[sgcut, very thick] (c1) at (-2.6,3.4) {};
+    \node[sgcut, very thick] (c2) at (2.8,3.4) {};
+
+    % Due copie di \lambda_z
+    \node[sglam, very thick] (Lz1) at (-2.6,2.2) {$\lambda_{z,1}$};
+    \node[sglam, very thick] (Lz2) at (2.8,2.2) {$\lambda_{z,2}$};
+
+    % 4 assiomi di scambio
+    \node[sgax, very thick] (o11) at (-3.4,0.8) {};
+    \node[sgax, very thick] (o12) at (-1.4,0.8) {};
+    \node[sgax, very thick] (o21) at (1.6,0.8) {};
+    \node[sgax, very thick] (o22) at (3.6,0.8) {};
+
+    % Due copie di \nabla_2
+    \sgfan[very thick]{Fpar}{-1.4}{-0.8}
+    \sgfan[very thick]{Fbody}{1.6}{-0.8}
+
+    % Tagli inferiori della commutazione
+    \node[sgcut, very thick] (d1) at (-1.4,-2.0) {};
+    \node[sgcut, very thick] (d2) at (1.6,-2.0) {};
+
+    % Corpo originale di \lambda_z in basso
+    \node[sgax] (oz) at (1.6,-3.2) {};
+    \sgfan{Fz}{-1.4}{-3.2}
+
+    % Archi spina dorsale
+    \draw[->] (r) -- (T);
+    \draw[->] (r) -- (Af1);
+    \draw[->] (Af1.south west) -- (cf1);
+    \draw[->] (f1) -- (cf1);
+    \draw[->] (Af1.south east) -- (rf2);
+    \draw[->] (rf2) -- (Af2);
+    \draw[->] (Af2.south west) -- (cf2);
+    \draw[->] (f2) -- (cf2);
+    \draw[->] (oy) -- (Af2.south east);
+    \draw[->] (oy) -- (Fy-t);
+    \draw[->] (Fy-b) -- (Y);
+
+    % Collegamenti da f1, f2 ai tagli c1, c2
+    \draw[->, very thick] (f1) -- (c1);
+    \draw[->, very thick, rounded corners=8pt] (f2) -- (-1.0,4.4) -- (2.8,4.4) -- (c2);
+
+    % Nuovi elementi della commutazione in grassetto
+    \draw[->, very thick] (Lz1.north) -- (c1);
+    \draw[->, very thick] (Lz2.north) -- (c2);
+
+    \draw[->, very thick] (o11) -- (Lz1.south west);
+    \draw[->, very thick] (o12) -- (Lz1.south east);
+    \draw[->, very thick] (o21) -- (Lz2.south west);
+    \draw[->, very thick] (o22) -- (Lz2.south east);
+
+    \draw[->, very thick] (o11) -- (Fpar-tl);
+    \draw[->, very thick] (o21) -- (Fpar-tr);
+    \draw[->, very thick] (o12) -- (Fbody-tl);
+    \draw[->, very thick] (o22) -- (Fbody-tr);
+
+    \draw[->, very thick] (Fpar-b) -- (d1);
+    \draw[->, very thick] (Fbody-b) -- (d2);
+
+    % Collegamenti al corpo di \lambda_z
+    \draw[->] (oz) -- (d2);
+    \draw[->, rounded corners=6pt] (oz) -- (0.2,-3.2) -- (Fz-t);
+    \draw[->] (Fz-b) -- (d1);
+    \end{tikzpicture}
+    \caption{Passo 3: commutazione tra il ventaglio $\nabla_2$ e l'astrazione $\lambda_z$.}
+    \end{figure}
+\end{enumerate}
+\end{exam}
 
 \begin{exam}
 Riduciamo $G\bigl((\delta)y\bigr)$, con $\delta=\lambda x\,(x)x$. Il grafo ha un solo taglio, tra l'uscita \texttt{fun} dell'applicazione esterna e l'uscita \texttt{root} dell'astrazione, che sono duali. Ci sono due ventagli: $\nabla_2$, che raccoglie le due occorrenze di $x$ ed è collegato all'astrazione, e $\nabla_1$, che raccoglie l'occorrenza di $y$.
@@ -497,6 +749,7 @@ Riduciamo $G\bigl((\delta)y\bigr)$, con $\delta=\lambda x\,(x)x$. Il grafo ha un
 \end{enumerate}
 Il grafo ottenuto è $G\bigl((y)y\bigr)$, tranne per il ventaglio $\nabla_1$ interposto tra $\nabla_2$ e il nome $y$.\footnote{Come eliminare un ventaglio con una sola premessa lo dobbiamo ancora fare.}
 \end{exam}
+
 
 \begin{exam}
 Riduciamo $G\bigl((\lambda x\,x)\,\delta\bigr)$, con $\delta=\lambda x\,(x)x$.
