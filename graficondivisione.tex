@@ -32,7 +32,7 @@
 
 \subsection{L'idea}
 
-Nel $\lambda$-calcolo calcolare significa sostituire l'argomento alla variabile legata. Se la variabile occorre più volte, l'argomento viene copiato per intero, e ogni sua parte non ancora calcolata dovrà essere calcolata una volta per ciascuna copia.\footnote{La $\beta$-riduzione, e con essa le nozioni di redesso e di forma normale, non è ancora stata introdotta: la dobbiamo ancora fare.}
+Nel $\lambda$-calcolo calcolare significa sostituire l'argomento alla variabile legata. Se la variabile occorre più volte, l'argomento viene copiato per intero, e ogni sua parte non ancora calcolata dovrà essere calcolata una volta per ciascuna copia.\footnote{La $\beta$-riduzione e le nozioni di redesso e di forma normale sono introdotte nella sezione sul $\lambda$-calcolo (Definizione~\ref{def:beta0}).}
 
 I \emph{grafi di condivisione} rappresentano i $\lambda$-termini in modo da evitare queste copie: l'argomento resta unico, le occorrenze della variabile che lo richiedono vengono raccolte da un nodo apposito (il \emph{ventaglio}) e il calcolo procede per modifiche \emph{locali} del grafo, che copiano un pezzo alla volta e solo quando è necessario.\footnote{Lo scopo è eseguire il minor numero possibile di $\beta$-riduzioni. La nozione di numero minimo di $\beta$-riduzioni la dobbiamo ancora fare.}
 
@@ -289,6 +289,10 @@ Sia $c$ un taglio, una cui premessa riceve un arco da un'uscita $s$ e l'altra ri
 \label{fig:sg-assioma-taglio}
 \end{figure}
 
+\begin{rema}
+Un assioma è un ``filo'': le sue due uscite sono i due capi di un collegamento. Se uno dei due capi entra in un taglio, il taglio non calcola niente, e la regola dice solo che il filo si può togliere, unendo direttamente ciò che arriva da $s$ con ciò che si trovava dall'altro capo, cioè $p$. Questa regola non cambia il termine rappresentato dal grafo, cambia solo il modo in cui il grafo lo disegna.
+\end{rema}
+
 \begin{defi}[Nodi duali]\label{def:sg-duali}
 Un'applicazione $@$ e un'astrazione $\lambda$ si dicono \emph{duali}: hanno lo stesso numero di premesse, e le premesse si corrispondono così: \texttt{arg} con \texttt{par}, e \texttt{root} con \texttt{body}.\footnote{Come estendere la dualità ai ventagli, e quindi come trattare un taglio tra due ventagli con lo stesso numero di premesse, lo dobbiamo ancora fare.}
 \end{defi}
@@ -330,7 +334,7 @@ Sia $c$ un taglio le cui premesse ricevono l'uscita \texttt{fun} di un'applicazi
 \end{figure}
 
 \begin{rema}
-Nell'annichilazione i nodi $f$ e $g$ scompaiono e ciò che arrivava in $f$ viene messo in contatto con ciò che arrivava in $g$: l'argomento (\texttt{arg}) con il parametro (\texttt{par}), e la radice (\texttt{root}) con il corpo (\texttt{body}). Questo è il passo corrispondente alla $\beta$-riduzione, che non abbiamo ancora introdotto.
+Nell'annichilazione i nodi $f$ e $g$ scompaiono e ciò che arrivava in $f$ viene messo in contatto con ciò che arrivava in $g$: l'argomento (\texttt{arg}) con il parametro (\texttt{par}), e la radice (\texttt{root}) con il corpo (\texttt{body}). Questo è il passo corrispondente alla $\beta$-riduzione (Definizione~\ref{def:beta0}): il redesso $(\lambda x\,v)u$ si calcola in $v\sbq{u/x}$.
 \end{rema}
 
 Quando i due nodi collegati da un taglio non sono duali, non possono semplicemente annullarsi, e si procede con una commutazione: i nodi non si eliminano, ma si scambiano di posto.

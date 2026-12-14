@@ -97,5 +97,12 @@
 \newcommand{\Sb}{b_1/y_1,\dots,b_l/y_l}
 \newcommand{\Sbp}{b'_1/y_1,\dots,b'_l/y_l}
 
+% evita che le formule inline escano dal margine
+\setlength{\emergencystretch}{3em}
+
+% enunciato ripetuto in appendice, prima della dimostrazione:
+% \begin{enunciato}{Lemma}{lem:etichetta}{titolo (può essere vuoto)} ... \end{enunciato}
+\newenvironment{enunciato}[3]{\par\medskip\noindent\textbf{#1~\ref{#2}\ifx\relax#3\relax\else\ (#3)\fi.}\ }{\par\smallskip}
+
 % rimando alla dimostrazione in appendice
 \newcommand{\vediprova}[1]{\par\smallskip\noindent\textit{Dimostrazione a pagina~\pageref{pf:#1}.}\par\smallskip}

@@ -57,57 +57,56 @@
 \contentsline {subsection}{\numberline {12.4}Sostituzione semplice}{131}{subsection.12.4}%
 \contentsline {subsection}{\numberline {12.5}$\alpha $-equivalenza}{134}{subsection.12.5}%
 \contentsline {subsection}{\numberline {12.6}Sostituzione}{136}{subsection.12.6}%
-\contentsline {subsection}{\numberline {12.7}$\beta $-riduzione}{137}{subsection.12.7}%
-\contentsline {subsection}{\numberline {12.8}Confluenza}{140}{subsection.12.8}%
-\contentsline {subsection}{\numberline {12.9}Riduzione di testa}{142}{subsection.12.9}%
-\contentsline {subsection}{\numberline {12.10}Termini risolubili}{144}{subsection.12.10}%
-\contentsline {subsection}{\numberline {12.11}Equivalenza di testa}{148}{subsection.12.11}%
-\contentsline {subsection}{\numberline {12.12}Alberi di Böhm}{148}{subsection.12.12}%
-\contentsline {subsection}{\numberline {12.13}Rappresentazione di altri tipi di dato}{149}{subsection.12.13}%
-\contentsline {subsubsection}{\numberline {12.13.1}Booleani}{149}{subsubsection.12.13.1}%
-\contentsline {subsubsection}{\numberline {12.13.2}Interi di Church}{149}{subsubsection.12.13.2}%
-\contentsline {subsubsection}{\numberline {12.13.3}Funzioni rappresentabili}{150}{subsubsection.12.13.3}%
-\contentsline {section}{\numberline {13}Grafi di condivisione}{150}{section.13}%
-\contentsline {subsection}{\numberline {13.1}L'idea}{150}{subsection.13.1}%
-\contentsline {subsection}{\numberline {13.2}Nodi e grafi}{151}{subsection.13.2}%
-\contentsline {subsection}{\numberline {13.3}Il grafo di un $\lambda $-termine}{152}{subsection.13.3}%
-\contentsline {subsection}{\numberline {13.4}Regole di riscrittura}{155}{subsection.13.4}%
-\contentsline {section}{\numberline {14}Lemmi}{164}{section.14}%
-\contentsline {section}{\numberline {A}Dimostrazioni dei lemmi e delle proposizioni sul $\lambda $-calcolo}{164}{section.A}%
-\contentsline {section}{\numberline {B}Prerequisiti}{176}{section.B}%
-\contentsline {subsection}{\numberline {B.1}Definizioni Preliminari}{176}{subsection.B.1}%
-\contentsline {subsection}{\numberline {B.2}Grafi e Matrici di Adiacenza}{176}{subsection.B.2}%
-\contentsline {subsection}{\numberline {B.3}Grafi Etichettati}{177}{subsection.B.3}%
-\contentsline {subsection}{\numberline {B.4}Semianelli e Serie Formali}{177}{subsection.B.4}%
-\contentsline {subsection}{\numberline {B.5}Matrici su Semianelli}{179}{subsection.B.5}%
-\contentsline {subsection}{\numberline {B.6}Monoidi, Serie Formali e Algebre di Kleene}{180}{subsection.B.6}%
-\contentsline {subsubsection}{\numberline {B.6.1}Monoidi}{180}{subsubsection.B.6.1}%
-\contentsline {subsubsection}{\numberline {B.6.2}Serie formali}{180}{subsubsection.B.6.2}%
-\contentsline {subsubsection}{\numberline {B.6.3}Algebra di Kleene}{182}{subsubsection.B.6.3}%
-\contentsline {section}{\numberline {C}Wolfram}{183}{section.C}%
-\contentsline {subsection}{\numberline {C.1}Introduzione}{183}{subsection.C.1}%
-\contentsline {subsection}{\numberline {C.2}Entropia}{186}{subsection.C.2}%
-\contentsline {subsection}{\numberline {C.3}Libreria TM-lib}{188}{subsection.C.3}%
-\contentsline {subsection}{\numberline {C.4}Automi}{189}{subsection.C.4}%
-\contentsline {section}{\numberline {D}Esercizi}{191}{section.D}%
-\contentsline {subsection}{\numberline {D.1}Automi ed espressioni}{191}{subsection.D.1}%
-\contentsline {subsection}{\numberline {D.2}Macchine di Turing}{216}{subsection.D.2}%
-\contentsline {subsection}{\numberline {D.3}Pumping lemma}{231}{subsection.D.3}%
-\contentsline {subsection}{\numberline {D.4}Funzioni ricorsive}{235}{subsection.D.4}%
-\contentsline {subsection}{\numberline {D.5}Lambda calcolo}{245}{subsection.D.5}%
-\contentsline {section}{\numberline {E}Esoneri ed esami}{257}{section.E}%
-\contentsline {subsection}{\numberline {E.1}Esonero 1 - 13/11/2024}{257}{subsection.E.1}%
-\contentsline {subsection}{\numberline {E.2}Esonero 1 - 10/11/2023}{263}{subsection.E.2}%
-\contentsline {subsection}{\numberline {E.3}Esonero 1 - 08/11/2022}{267}{subsection.E.3}%
-\contentsline {subsection}{\numberline {E.4}Esonero 1 - 10/11/2021}{277}{subsection.E.4}%
-\contentsline {subsection}{\numberline {E.5}Esonero 1 - 11/11/2019}{284}{subsection.E.5}%
-\contentsline {subsection}{\numberline {E.6}Esonero 1 - 08/11/2018}{289}{subsection.E.6}%
-\contentsline {subsection}{\numberline {E.7}Esonero 1 - 13/04/2017}{294}{subsection.E.7}%
-\contentsline {subsection}{\numberline {E.8}Esonero 1 - 10/11/2017}{300}{subsection.E.8}%
-\contentsline {subsection}{\numberline {E.9}Esonero 1 - 30/10/2012}{305}{subsection.E.9}%
-\contentsline {subsection}{\numberline {E.10}Esonero 1 - 10/11/2008}{310}{subsection.E.10}%
-\contentsline {subsection}{\numberline {E.11}Esonero 1 - 08/11/2006}{314}{subsection.E.11}%
-\contentsline {subsection}{\numberline {E.12}Esonero 1 - 04/11/2005}{321}{subsection.E.12}%
-\contentsline {subsection}{\numberline {E.13}Esonero 2 - 10/01/2023}{326}{subsection.E.13}%
-\contentsline {subsection}{\numberline {E.14}Lavoro individuale 1 - Consegna 30/10/2012}{329}{subsection.E.14}%
-\contentsline {subsection}{\numberline {E.15}Lavoro individuale 1 - Consegna 05/11/2009}{337}{subsection.E.15}%
+\contentsline {subsection}{\numberline {12.7}$\beta $-riduzione}{138}{subsection.12.7}%
+\contentsline {subsection}{\numberline {12.8}Confluenza}{141}{subsection.12.8}%
+\contentsline {subsection}{\numberline {12.9}Riduzione di testa}{144}{subsection.12.9}%
+\contentsline {subsection}{\numberline {12.10}Termini risolubili}{145}{subsection.12.10}%
+\contentsline {subsection}{\numberline {12.11}Equivalenza di testa}{149}{subsection.12.11}%
+\contentsline {subsection}{\numberline {12.12}Alberi di Böhm}{150}{subsection.12.12}%
+\contentsline {subsection}{\numberline {12.13}Rappresentazione di altri tipi di dato}{150}{subsection.12.13}%
+\contentsline {subsubsection}{\numberline {12.13.1}Booleani}{150}{subsubsection.12.13.1}%
+\contentsline {subsubsection}{\numberline {12.13.2}Interi di Church}{151}{subsubsection.12.13.2}%
+\contentsline {subsubsection}{\numberline {12.13.3}Funzioni rappresentabili}{151}{subsubsection.12.13.3}%
+\contentsline {section}{\numberline {13}Grafi di condivisione}{152}{section.13}%
+\contentsline {subsection}{\numberline {13.1}L'idea}{152}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}Nodi e grafi}{152}{subsection.13.2}%
+\contentsline {subsection}{\numberline {13.3}Il grafo di un $\lambda $-termine}{153}{subsection.13.3}%
+\contentsline {subsection}{\numberline {13.4}Regole di riscrittura}{156}{subsection.13.4}%
+\contentsline {section}{\numberline {A}Dimostrazioni dei lemmi e delle proposizioni sul $\lambda $-calcolo}{166}{section.A}%
+\contentsline {section}{\numberline {B}Prerequisiti}{180}{section.B}%
+\contentsline {subsection}{\numberline {B.1}Definizioni Preliminari}{180}{subsection.B.1}%
+\contentsline {subsection}{\numberline {B.2}Grafi e Matrici di Adiacenza}{180}{subsection.B.2}%
+\contentsline {subsection}{\numberline {B.3}Grafi Etichettati}{181}{subsection.B.3}%
+\contentsline {subsection}{\numberline {B.4}Semianelli e Serie Formali}{181}{subsection.B.4}%
+\contentsline {subsection}{\numberline {B.5}Matrici su Semianelli}{183}{subsection.B.5}%
+\contentsline {subsection}{\numberline {B.6}Monoidi, Serie Formali e Algebre di Kleene}{184}{subsection.B.6}%
+\contentsline {subsubsection}{\numberline {B.6.1}Monoidi}{184}{subsubsection.B.6.1}%
+\contentsline {subsubsection}{\numberline {B.6.2}Serie formali}{184}{subsubsection.B.6.2}%
+\contentsline {subsubsection}{\numberline {B.6.3}Algebra di Kleene}{186}{subsubsection.B.6.3}%
+\contentsline {section}{\numberline {C}Wolfram}{187}{section.C}%
+\contentsline {subsection}{\numberline {C.1}Introduzione}{187}{subsection.C.1}%
+\contentsline {subsection}{\numberline {C.2}Entropia}{190}{subsection.C.2}%
+\contentsline {subsection}{\numberline {C.3}Libreria TM-lib}{192}{subsection.C.3}%
+\contentsline {subsection}{\numberline {C.4}Automi}{193}{subsection.C.4}%
+\contentsline {section}{\numberline {D}Esercizi}{195}{section.D}%
+\contentsline {subsection}{\numberline {D.1}Automi ed espressioni}{195}{subsection.D.1}%
+\contentsline {subsection}{\numberline {D.2}Macchine di Turing}{220}{subsection.D.2}%
+\contentsline {subsection}{\numberline {D.3}Pumping lemma}{235}{subsection.D.3}%
+\contentsline {subsection}{\numberline {D.4}Funzioni ricorsive}{239}{subsection.D.4}%
+\contentsline {subsection}{\numberline {D.5}Lambda calcolo}{249}{subsection.D.5}%
+\contentsline {section}{\numberline {E}Esoneri ed esami}{261}{section.E}%
+\contentsline {subsection}{\numberline {E.1}Esonero 1 - 13/11/2024}{261}{subsection.E.1}%
+\contentsline {subsection}{\numberline {E.2}Esonero 1 - 10/11/2023}{267}{subsection.E.2}%
+\contentsline {subsection}{\numberline {E.3}Esonero 1 - 08/11/2022}{271}{subsection.E.3}%
+\contentsline {subsection}{\numberline {E.4}Esonero 1 - 10/11/2021}{281}{subsection.E.4}%
+\contentsline {subsection}{\numberline {E.5}Esonero 1 - 11/11/2019}{288}{subsection.E.5}%
+\contentsline {subsection}{\numberline {E.6}Esonero 1 - 08/11/2018}{293}{subsection.E.6}%
+\contentsline {subsection}{\numberline {E.7}Esonero 1 - 13/04/2017}{298}{subsection.E.7}%
+\contentsline {subsection}{\numberline {E.8}Esonero 1 - 10/11/2017}{304}{subsection.E.8}%
+\contentsline {subsection}{\numberline {E.9}Esonero 1 - 30/10/2012}{309}{subsection.E.9}%
+\contentsline {subsection}{\numberline {E.10}Esonero 1 - 10/11/2008}{314}{subsection.E.10}%
+\contentsline {subsection}{\numberline {E.11}Esonero 1 - 08/11/2006}{318}{subsection.E.11}%
+\contentsline {subsection}{\numberline {E.12}Esonero 1 - 04/11/2005}{325}{subsection.E.12}%
+\contentsline {subsection}{\numberline {E.13}Esonero 2 - 10/01/2023}{330}{subsection.E.13}%
+\contentsline {subsection}{\numberline {E.14}Lavoro individuale 1 - Consegna 30/10/2012}{333}{subsection.E.14}%
+\contentsline {subsection}{\numberline {E.15}Lavoro individuale 1 - Consegna 05/11/2009}{341}{subsection.E.15}%

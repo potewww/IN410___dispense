@@ -166,51 +166,33 @@ Siano $u,t_1,\dots,t_k\in\Lambda$ e $x_1,\dots,x_k\in V$, tali che $x_i\neq x_j$
 \end{defi}
 
 \begin{exam}
-    Supponiamo di voler sostituire $y$ al posto di $x$ (ovvero applicare $\langle y/x \rangle$) nel termine:
-\[
-u = \lambda x. (x + z)
-\]
-Qui la variabile $x$ è legata da $\lambda x$. Se ignorassimo la condizione $x = x_i$ e sostituissimo ciecamente ogni $x$, otterremmo $\lambda x. (y + z)$, alterando completamente la semantica della funzione (che passerebbe dall'essere \emph{``aggiungi $z$ all'argomento''} a \emph{``restituisci costantemente $y + z$''}).
+Calcoliamo $u\sbl{y/x}$ con $u=\lambda x\,(x)z$. La variabile $x$ è legata da $\lambda x$, quindi in $u$ non ci sono occorrenze libere di $x$. Se sostituissimo ciecamente ogni $x$ otterremmo $\lambda x\,(y)z$, che cambia completamente la funzione: da ``applica l'argomento a $z$'' a ``restituisci sempre $(y)z$''.
 
-Applicando invece il sottocaso \textbf{i)}, la coppia $y/x$ viene scartata prima di entrare nel corpo:
+Applicando invece il sottocaso~i), la coppia $y/x$ viene scartata prima di entrare nel corpo:
 \[
-(\lambda x. (x + z))\langle y/x \rangle = \lambda x. (x + z)\langle \rangle = \lambda x. (x + z)
+(\lambda x\,(x)z)\sbl{y/x}=\lambda x\,\bigl((x)z\bigr)\sbl{\,}=\lambda x\,(x)z.
 \]
 Il termine rimane invariato, coerentemente con il fatto che in $u$ non esistono occorrenze \emph{libere} di $x$.
 \end{exam}
 \begin{rema}
-    Nel sottocaso \textbf{ii)} ($x \neq x_i$ per ogni $1 \le i \le k$), la definizione propaga la sostituzione direttamente nel corpo $v$ senza verificare se i termini $t_i$ contengano occorrenze libere della variabile $x$:
+    Nel sottocaso~ii) ($x\neq x_i$ per ogni $1\le i\le k$) la definizione propaga la sostituzione direttamente nel corpo $v$, senza verificare se i termini $t_i$ contengano occorrenze libere della variabile $x$:
 \[
-(\lambda x \, v)\langle t_1/x_1, \dots, t_k/x_k \rangle = \lambda x \, v\langle t_1/x_1, \dots, t_k/x_k \rangle.
+(\lambda x\,v)\sbl{\Sx}=\lambda x\,v\sbl{\Sx}.
 \]
-È esattamente in questa situazione che può verificarsi la \textbf{cattura di variabile}.
+È esattamente in questa situazione che può verificarsi la \emph{cattura di variabile}.
 \end{rema}
 Quello che faremo è quindi risolvere questo problema di cattura della variabile.
 \begin{exam}
-
-Consideriamo la funzione costante che prende un argomento $x$ e restituisce sempre la variabile libera $y$:
-\[
-u = \lambda x. y
-\]
-Vogliamo sostituire il termine $t = x$ al posto della variabile libera $y$, calcolando quindi:
-\[
-(\lambda x. y)\langle x/y \rangle
-\]
-
+Consideriamo la funzione costante che prende un argomento $x$ e restituisce sempre la variabile libera $y$, cioè $u=\lambda x\,y$. Vogliamo sostituire il termine $x$ al posto di $y$, cioè calcolare $u\sbl{x/y}$.
 \begin{enumerate}
-    \item Il termine ha la forma $u = \lambda x \, v$ con $v = y$.
-    \item Confrontiamo la variabile legata ($x$) con la variabile oggetto della sostituzione ($y$): poiché $x \neq y$, ricadiamo nel \textbf{sottocaso ii)}.
-    \item La regola mantiene invariato il legante $\lambda x$ e applica la sostituzione al corpo $y$:
+    \item Il termine ha la forma $u=\lambda x\,v$ con $v=y$.
+    \item Confrontiamo la variabile legata ($x$) con la variabile oggetto della sostituzione ($y$): poiché $x\neq y$, ricadiamo nel sottocaso~ii).
+    \item La regola mantiene il legante $\lambda x$ e applica la sostituzione al corpo:
     \[
-    (\lambda x. y)\langle x/y \rangle = \lambda x. (y\langle x/y \rangle) = \lambda x. x
+    (\lambda x\,y)\sbl{x/y}=\lambda x\,\bigl(y\sbl{x/y}\bigr)=\lambda x\,x.
     \]
 \end{enumerate}
-
-\begin{itemize}
-    \item Prima della sostituzione, $\lambda x. y$ rappresentava la \textbf{funzione costante} (qualunque argomento venisse passato, il risultato era $y$).
-    \item La variabile $x$ nel termine sostituito ($t = x$) era una variabile \textbf{libera}.
-    \item Entrando nello scope di $\lambda x$, tale occorrenza libera viene \textbf{catturata} dal legante $\lambda x$, trasformando il termine risultante nella \textbf{funzione identità} ($\lambda x. x$, che restituisce il proprio argomento).
-\end{itemize}
+Prima della sostituzione, $\lambda x\,y$ rappresentava la funzione costante (qualunque argomento venisse passato, il risultato era $y$). La variabile $x$ del termine sostituito era libera, ma entrando nel campo d'azione di $\lambda x$ viene catturata dal legante, e il termine risultante $\lambda x\,x$ è la funzione identità, che restituisce il proprio argomento.
 \end{exam}
 
 \begin{lemm}[Indipendenza dall'ordine]\label{lem:sost-perm}
@@ -281,6 +263,12 @@ Dati $u,u'\in\Lambda$
 \end{enumerate}
 \end{defi}
 
+\begin{rema}[L'idea dell'$\alpha$-equivalenza]
+I casi a) e b) dicono solo che due termini $\alpha$-equivalenti hanno la stessa struttura. Il caso c) è quello che conta: per confrontare $\lambda x\,v$ e $\lambda x'\,v'$ si rinominano entrambe le variabili legate con una stessa variabile $y$ \emph{nuova} e si confrontano i corpi. Il nome scelto non importa, purché $y$ non interferisca con le altre variabili dei due termini: i valori di $y$ che lo fanno sono in numero finito, e per questo la condizione si richiede per ogni $y$ salvo un numero finito.
+
+Per esempio $\lambda x\,x\equiv_\alpha\lambda y\,y$ e $\lambda x\,\lambda y\,x\equiv_\alpha\lambda y\,\lambda x\,y$, mentre $\lambda x\,y\not\equiv_\alpha\lambda y\,y$: rinominando con una $z$ nuova si ottengono $y$ e $z$, che sono diversi. Il secondo termine lega la variabile che nel primo è libera, e infatti due termini $\alpha$-equivalenti hanno le stesse variabili libere (Lemma~\ref{lem:alpha-fv}).
+\end{rema}
+
 \begin{rema}
 $v\sbl{y/x}$ ha la stessa lunghezza di $v$ (lo si dimostra facilmente per induzione) e, quindi, è più corto di $u$. Ne deriva che anche il terzo caso della definizione per induzione è corretto.
 \end{rema}
@@ -318,10 +306,10 @@ t\,\rho\,t',\, u\,\rho\,u' & \Rightarrow (u)t\,\rho\,(u')t'.
 \end{array}
 \]
 \end{defi}
-Questa definizzione dice sostanzialmente
-che, una relazione con questa proprietà ammette delle sosttuzioni locali:
-se due sottotermini di due termini sono equivalenti ... allora se tutto il resto
-dei termini sono equivalenti allora tutto il termine anche dopo le sostituizini sono equicalenti.
+\begin{rema}[L'idea del passaggio al contesto]
+Una relazione che passa al contesto è compatibile con la sintassi dei termini: se due termini sono costruiti allo stesso modo a partire da sottotermini che sono in relazione, allora anche i due termini sono in relazione. In particolare si può sostituire un sottotermine con uno in relazione con esso, lasciando invariato il resto del termine, e ottenere ancora due termini in relazione. È ciò che permette di applicare una relazione ``localmente'', dentro un termine più grande.
+\end{rema}
+
 \begin{prop}\label{prop:alpha-contesto}
 La relazione $\equiv_\alpha$ passa al contesto.
 \end{prop}
@@ -535,9 +523,25 @@ Sia $\beta_0$ la seguente relazione binaria definita su $\Lambda$:
 In altre parole $t\,\beta_0\,t'$ se e soltanto se $t'$ è ottenuto da $t$ contraendo un solo redesso.
 \end{defi}
 
+\begin{rema}[L'idea di $\beta_0$]
+$\beta_0$ è il singolo passo di calcolo: si sceglie \emph{un} redesso, in un punto qualsiasi del termine (anche dentro un'astrazione o dentro un argomento), e lo si sostituisce con il suo contratto. I tre casi della definizione per un'applicazione dicono dove si trova il redesso: nell'argomento, nella funzione, oppure è l'applicazione stessa.
+
+Un termine può avere più redessi, e quindi più successori. Per esempio
+\[
+(\lambda x\,x)\bigl((\lambda y\,y)z\bigr)\ \beta_0\ (\lambda y\,y)z
+\qquad\text{e}\qquad
+(\lambda x\,x)\bigl((\lambda y\,y)z\bigr)\ \beta_0\ (\lambda x\,x)z,
+\]
+e in entrambi i casi un altro passo porta a $z$. È ciò che la confluenza garantirà in generale.
+\end{rema}
+
 \begin{defi}[$\beta$-riduzione]
 Sia $\beta$ la più piccola relazione binaria definita su $\Lambda$ che sia riflessiva, transitiva e che contenga la relazione $\beta_0$.
 \end{defi}
+
+\begin{rema}[L'idea di $\beta$]
+$\beta$ è il calcolo completo: un numero qualsiasi di passi $\beta_0$, anche nessuno (per questo è riflessiva). La relazione è orientata: $t\,\beta\,t'$ si legge ``$t$ si calcola in $t'$'', e in generale non vale il viceversa. Per esempio $(\lambda x\,x)y\ \beta\ y$, ma $y$ non contiene redessi e quindi si riduce solo a se stessa.
+\end{rema}
 
 \begin{rema}
 Si ha $t\,\beta\,t'$ se e soltanto se esiste una successione di termini $t_0=t,t_1,\dots,t_n=t'$ con $t_i\,\beta_0\,t_{i+1}$ per $0\le i<n$ (con $n\ge0$). Inoltre, se $t\,\beta\,t'$ allora ogni variabile libera di $t'$ è libera in $t$.
@@ -575,10 +579,12 @@ u\equiv_\alpha v\sbl{t_1/x_1,\dots,t_k/x_k}
 u'\equiv_\alpha v\sbl{t'_1/x_1,\dots,t'_k/x_k}.
 \]
 \end{prop}
+\vediprova{beta-chiusura-rho0}
 
 \begin{prop}\label{prop:beta-sost}
 Se $t\,\beta\,t'$ e $u\,\beta\,u'$, allora $u\sbq{t/x}\,\beta\,u'\sbq{t'/x}$.
 \end{prop}
+\vediprova{beta-sost}
 
 \begin{defi}[Forma normale]
 Un termine si dice \emph{normale} (o \emph{in forma normale}) se non contiene nessun redesso. L'insieme dei termini in forma normale è l'insieme dei termini che si ottengono applicando un numero finito di volte le seguenti regole:
@@ -610,6 +616,10 @@ Poniamo $\rho$ uguale alla più piccola relazione binaria su $\Lambda$ che passa
     \item se $t\,\rho\,t'$ e $u\,\rho\,u'$ allora $(\lambda x\,u)t\,\rho\,u'\sbq{t'/x}$.
 \end{enumerate}
 Intuitivamente $t\,\rho\,t'$ significa che $t'$ è ottenuto da $t$ contraendo simultaneamente alcuni redessi di $t$ (anche annidati). Per esempio $(\lambda x\,(x)x)\lambda x\,x\ \rho\ (\lambda x\,x)\lambda x\,x$: si crea un nuovo redesso, che però non viene contratto nello stesso passo.
+
+\begin{rema}[L'idea di $\rho$]
+La relazione $\beta_0$ non va bene perché contrarre un redesso può copiare un altro redesso (come $r$ in $(\lambda x\,(x)x)r$), e in un solo passo $\beta_0$ non si possono poi calcolare le copie insieme. $\rho$ rimedia a questo: nella regola~4 l'argomento $t$ può essere calcolato in $t'$ \emph{prima} di essere copiato, e quindi tutte le copie vengono calcolate in un solo passo. Valgono le inclusioni $\beta_0\subseteq\rho\subseteq\beta$. La prima si ottiene contraendo un redesso con la regola~4 (con $t\,\rho\,t$ e $u\,\rho\,u$, per riflessività) e procedendo nel contesto con le regole~2 e~3. La seconda è mostrata nella dimostrazione del Corollario~\ref{coro:beta-CR}, dove si vede anche che $\beta$ è la chiusura transitiva di $\rho$.
+\end{rema}
 
 \begin{lemm}\label{lem:rho-struttura}
 La relazione $\rho$ verifica le seguenti proprietà:
@@ -672,11 +682,20 @@ Viceversa $\rho'$ è transitiva e passa al contesto: infatti se $t\,\rho'\,t'$ t
 collega $(u)t$ a $(u')t'$ in $\rho$ per le regole~1 e~3. Inoltre $(\lambda x\,u)t\,\rho\,u\sbq{t/x}$ per la regola~4 (con $t\,\rho\,t$ e $u\,\rho\,u$). Per la Proposizione~\ref{prop:beta-contesto}, $\beta\subseteq\rho'$. Dunque $\beta=\rho'$.
 \end{proof}
 
-Si definisce sull'insieme $\Lambda$ la \emph{$\beta$-equivalenza}, come la più piccola relazione binaria di equivalenza che contiene $\beta_0$ (oppure $\beta$, che è lo stesso). Equivalentemente, $t\simeq_\beta t'$ se e soltanto se esiste una successione
+Si definisce sull'insieme $\Lambda$ la \emph{$\beta$-equivalenza}, come la più piccola relazione binaria di equivalenza che contiene $\beta_0$. Chiedere che contenga $\beta$ è la stessa cosa, perché un'equivalenza è riflessiva e transitiva e quindi contiene $\beta_0$ se e soltanto se contiene $\beta$. Equivalentemente, $t\simeq_\beta t'$ se e soltanto se esiste una successione
 \[
 t=t_1,t_2,\dots,t_n=t'
 \]
 con $t_i\,\beta_0\,t_{i+1}$ oppure $t_{i+1}\,\beta_0\,t_i$ per $1\le i<n$. In tal caso si dice che $t$ è \emph{$\beta$-equivalente} a $t'$, e si scrive $t\simeq_\beta t'$.
+
+\begin{rema}[$\simeq_\beta$ e $\beta$ non sono la stessa relazione]
+Le due relazioni sono legate ma \emph{non} coincidono. $\beta$ è orientata: si va solo ``avanti'', da un termine ai suoi calcoli. $\simeq_\beta$ è simmetrica: permette passi in avanti e all'indietro, e dice che due termini hanno lo stesso valore. Si ha $\beta\subseteq\simeq_\beta$, ma non il viceversa:
+\begin{itemize}
+    \item $(\lambda x\,x)y\ \beta\ y$, quindi $(\lambda x\,x)y\simeq_\beta y$ e, per simmetria, $y\simeq_\beta(\lambda x\,x)y$. Ma non vale $y\,\beta\,(\lambda x\,x)y$: $y$ è un termine normale, e da un termine normale la $\beta$-riduzione non porta in nessun altro termine (a meno di $\equiv_\alpha$);
+    \item $t=(y)\bigl((\lambda x\,x)z\bigr)$ e $t'=\bigl((\lambda x\,x)y\bigr)z$ si riducono entrambi a $(y)z$, quindi $t\simeq_\beta t'$, ma né $t\,\beta\,t'$ né $t'\,\beta\,t$.
+\end{itemize}
+In altre parole $\simeq_\beta$ è la chiusura riflessiva, simmetrica e transitiva di $\beta_0$ (equivalentemente, di $\beta$). La Proposizione~\ref{prop:beta-equiv-confluenza}, che usa la confluenza, ne dà la descrizione concreta: $t\simeq_\beta t'$ se e soltanto se $t$ e $t'$ si riducono a un termine comune.
+\end{rema}
 
 \begin{prop}\label{prop:beta-equiv-confluenza}
 $t\simeq_\beta t'$ se e soltanto se esiste un termine $u$ tale che $t\,\beta\,u$ e $t'\,\beta\,u$.
@@ -747,6 +766,10 @@ chiameremo $(\lambda x\,u)v$ il \emph{redesso di testa} di $t$.
 \begin{defi}[$\beta$-riduzione di testa]
 Sia $\succ_\tau$ la relazione binaria così definita su $\Lambda$: $t\succ_\tau t'$ se e soltanto se $t,t'\in\Lambda$ e $t'$ è ottenuto da $t$ riducendo il suo redesso di testa (se esiste).
 \end{defi}
+
+\begin{rema}[L'idea di $\succ$ e di $\succ_\tau$]
+La riduzione sinistra $\succ$ calcola sempre il redesso più a sinistra, ovunque si trovi. La riduzione di testa $\succ_\tau$ è più prudente: calcola solo il redesso di testa, cioè quello che sta in testa alla scrittura $\lambda x_1\dots\lambda x_m\,(\lambda x\,u)v\,t_1\dots t_n$, e non tocca mai i $t_i$ né l'interno di $u$. Quando il termine ha un redesso di testa, questo è anche il più a sinistra, quindi i due passi coincidono. Le due riduzioni differiscono quando il termine è in forma normale di testa ma contiene ancora redessi: in $(x)\bigl((\lambda y\,y)z\bigr)$ la riduzione sinistra contrae $(\lambda y\,y)z$, mentre la riduzione di testa si ferma. L'idea è che la parte iniziale $\lambda x_1\dots\lambda x_m\,(x)$ di una forma normale di testa non cambia più, qualunque cosa si calcoli dentro i $t_i$.
+\end{rema}
 
 \begin{defi}[Sequenza di $\beta$-riduzione di testa]\label{def:seq-testa}
 Dato un termine $t$ del $\lambda$-calcolo, si chiama \emph{sequenza di $\beta$-riduzione di testa} di $t$ la successione di termini $t_0,t_1,\dots,t_n,\dots$ tale che
@@ -935,6 +958,10 @@ Sia $t$ un termine del $\lambda$-calcolo. Allora le seguenti condizioni sono equ
 \begin{defi}[Equivalenza di testa]
 Sia $\cong_\tau$ la relazione binaria su $\Lambda$ così definita: $t\cong_\tau u$ se e soltanto se esiste $v$ tale che $t\succ_\tau^{*}v$ e $u\succ_\tau^{*}v$.
 \end{defi}
+
+\begin{rema}[L'idea di $\cong_\tau$]
+Due termini sono equivalenti di testa se le loro sequenze di riduzione di testa, che sono uniche, arrivano a un termine comune. La differenza con $\simeq_\beta$ è che qui si usano solo passi di testa: $(x)\bigl((\lambda y\,y)z\bigr)$ e $(x)z$ sono $\beta$-equivalenti, ma sono due forme normali di testa distinte, quindi le loro sequenze non hanno elementi in comune e i due termini non sono equivalenti di testa.
+\end{rema}
 
 \begin{prop}\label{prop:equiv-testa}
 La relazione $\cong_\tau$ è una relazione di equivalenza.

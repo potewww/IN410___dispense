@@ -518,9 +518,6 @@ INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmss12.tfm
 INPUT ./graficondivisione.tex
 INPUT ./graficondivisione.tex
 INPUT graficondivisione.tex
-INPUT ./lambdacalcolo_lemmi1.tex
-INPUT ./lambdacalcolo_lemmi1.tex
-INPUT lambdacalcolo_lemmi1.tex
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmi12.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmex10.tfm
@@ -529,6 +526,9 @@ INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/bbold/bbold17.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/stmaryrd/stmary10.tfm
+INPUT ./lambdacalcolo_lemmi1.tex
+INPUT ./lambdacalcolo_lemmi1.tex
+INPUT lambdacalcolo_lemmi1.tex
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmss10.tfm
 INPUT ./prerequisiti.tex
 INPUT ./prerequisiti.tex
