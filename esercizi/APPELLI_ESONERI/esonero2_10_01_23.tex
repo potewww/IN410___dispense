@@ -1,4 +1,139 @@
 \begin{ex}
+\begin{enumerate}
+    \item Nessuna funzione non costante $f\colon\mathbb N\to\mathbb N$ tale che $f(n)<n$ per ogni $n\ge 1$ (in particolare, nessuna funzione strettamente sublineare non costante) \`e costruibile in tempo.
+    
+    \item 
+\end{enumerate}
+\end{ex}
+
+\begin{sol}\
+
+\begin{enumerate}
+\item Supponiamo per assurdo che esista una funzione non costante $f\colon\mathbb N\to\mathbb N$ costruibile in tempo e tale che $f(n)\le n-1$ per ogni $n\ge 1$. Sia $\mu$ un $f$-timer di alfabeto $A\supseteq\{0,1\}$: per ogni parola $w\in\{0,1\}^*$, la computazione di $\mu$ su $w$ termina in esattamente $f(|w|)+1$ passi.
+
+Poich\'e $f$ non \`e costante
+esistono $a,b \in \mathbb N$ con $a <b$ tali che $f(a)\neq f(b)$.
+Consideriamo ora la computazione di $\mu$ sull'input $1^a\in\{0,1\}^*$, le cui celle sono indicizzate da $1$ ad $a$, seguite dal simbolo \textit{blank} $\square$ a partire dalla cella $a+1$. Per ipotesi, su $1^a$ la macchina $\mu$ esegue esattamente $f(a)+1\le a$ passi. Poich\'e la testina parte sulla cella $1$ e si sposta al pi\`u di una cella per passo:
+\begin{itemize}
+    \item nei primi $f(a)$ passi (ossia prima di entrare nello stato finale $q_F$), l'indice destro massimo raggiunto dalla testina \`e al pi\`u $1 + f(a) \le a$;
+    \item nell'ultimo passo (il passo $f(a)+1$), leggendo una cella di indice $\le a$, la macchina entra nello stato finale $q_F$ e si arresta, potendo al pi\`u spostare la testina fino alla cella $a+1$ senza per\`o leggerla.
+\end{itemize}
+Pertanto, l'indice massimo raggiunto dalla testina nell'intera computazione \`e al pi\`u $a+1$ (raggiunto al pi\`u nello stato finale $q_F$), mentre la cella pi\`u a destra raggiungibile in uno stato non finale \`e al pi\`u la cella $a$.
+
+Confrontiamo infine il calcolo di $\mu$ su $1^a$ con quello sull'input $1^b$: poich\'e $b > a$, nelle prime $a$ celle del nastro $1^b$ coincide esattamente con $1^a$ (entrambe contengono il simbolo $1$ in ogni cella da $1$ ad $a$). Poich\'e $\mu$ non legge mai alcuna cella di indice $\ge a+1$ prima di arrestarsi, 
+nei primi $f(a)$ passi compie su $1^b$ le stesse identiche transizioni compiute su $1^a$, 
+e quindi si trova esattemente nello stesso stato della computazione su $1^a$, ed entrando quinid nello stato finale nella transizione seguente
+(arrestandosi anch'essa dopo $f(a)+1$ passi). Ne segue che $f(b)+1 = f(a)+1$, ossia $f(b) = f(a)$, in contraddizione con la scelta di $b$.
+
+\item Costruiamo una macchina di Turing $\mu$ a due nastri che calcola in unario la funzione
+\[
+f(n) = \left\lfloor \frac{3}{2} n \right\rfloor = n + \left\lfloor \frac{1}{2} n \right\rfloor.
+\]
+Sul primo nastro è scritto l'input $1^n$ (seguito da $\square$), mentre il secondo nastro è inizialmente vuoto e conterrà al termine della computazione la parola $1^{f(n)}$, con la testina posizionata sul $\square$ immediatamente a sinistra del primo carattere dell'output (ovvero nella posizione iniziale se $n=0$).
+
+La macchina distingue preliminarmente l'input vuoto ($n=0$) dagli input non vuoti: per $n \ge 1$ legge l'input a coppie di simboli $1$, scrivendo tre simboli $1$ sul secondo nastro per ogni coppia letta sul primo nastro (corrispondenti ai $2$ simboli letti più $1$ simbolo aggiuntivo per la parte intera della metà); se al termine rimane un ultimo simbolo $1$ spaiato (caso $n$ dispari), scrive un solo $1$ aggiuntivo sul secondo nastro. Infine, riavvolge la testina del secondo nastro fino al $\square$ iniziale.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    scale=0.78, transform shape,
+    >=stealth', shorten >=1pt, auto,
+    every state/.style={circle, draw, fill=white, minimum size=0.85cm, inner sep=1pt}
+]
+% Stati
+\node[state]            (qi) at (-3.4,0)  {$q_{\mathrm{init}}$};
+\node[state]            (q0) at (0,0)     {$q_0$};
+\node[state]            (q1) at (3.6,0)   {$q_1$};
+\node[state]            (q2) at (7.2,0)   {$q_2$};
+\node[state]            (q3) at (10.8,0)  {$q_3$};
+\node[state, accepting] (qF) at (14.4,0)  {$q_F$};
+
+% Freccia d'ingresso
+\draw[->] ([shift={(-0.7,0.7)}]qi.center) -- (qi);
+
+% Gestione input vuoto / avvio
+\draw[->] (qi) -- node {$\begin{array}{c} (1,\square)/(1,\square) \\ (0,0) \end{array}$} (q0);
+\draw[->, rounded corners=8pt]
+    (qi.270) -- (qi.270 |- 0,-2.6) -- node[swap] {$\begin{array}{c} (\square,\square)/(\square,\square) \\ (0,0) \end{array}$} (qF.270 |- 0,-2.6) -- (qF.270);
+
+% Transizioni principali
+\draw[->] (q0) -- node {$\begin{array}{c} (1,\square)/(1,1) \\ (+1,+1) \end{array}$} (q1);
+\draw[->] (q1) -- node {$\begin{array}{c} (1,\square)/(1,1) \\ (+1,+1) \end{array}$} (q2);
+\draw[->, rounded corners=8pt]
+    (q2.270) -- (q2.270 |- 0,-1.8) -- node[swap] {$\begin{array}{c} (1,\square)/(1,1) \\ (0,+1) \end{array}$} (q0.270 |- 0,-1.8) -- (q0.270);
+
+% Transizioni verso q_3 (fine input per n >= 1)
+\draw[->, rounded corners=8pt]
+    (q0.90) -- (q0.90 |- 0,2.2) -- node {$\begin{array}{c} (\square,\square)/(\square,\square) \\ (0,-1) \end{array}$} (q3.110 |- 0,2.2) -- (q3.110);
+\draw[->, rounded corners=8pt]
+    (q1.90) -- (q1.90 |- 0,1.3) -- node {$\begin{array}{c} (\square,\square)/(\square,\square) \\ (0,-1) \end{array}$} (q3.140 |- 0,1.3) -- (q3.140);
+
+% Riavvolgimento in q_3 (loop sotto) e arresto in q_F
+\path[->] (q3) edge[loop below, looseness=7] node {$\begin{array}{c} (\square,1)/(\square,1) \\ (0,-1) \end{array}$} (q3);
+\draw[->] (q3) -- node {$\begin{array}{c} (\square,\square)/(\square,\square) \\ (0,0) \end{array}$} (qF);
+\end{tikzpicture}
+\caption{Macchina di Turing a due nastri che calcola $f(n) = \lfloor \frac{3}{2} n \rfloor$ in unario.}
+\label{fig:mt-tre-mezzi-n}
+\end{figure}
+
+Il funzionamento si articola nelle seguenti fasi:
+\begin{itemize}
+    \item \textbf{Gestione dell'input vuoto ($q_{\mathrm{init}} \to q_F$ oppure $q_{\mathrm{init}} \to q_0$):} nello stato iniziale $q_{\mathrm{init}}$, se la macchina legge $\square$ sul primo nastro ($n=0$), transita direttamente nello stato finale $q_F$ senza spostare le testine né scrivere nulla sul secondo nastro. Se invece legge $1$ ($n \ge 1$), passa nello stato $q_0$ lasciando invariati nastri e testine.
+    \item \textbf{Lettura del primo $1$ della coppia ($q_0 \to q_1$):} se in $q_0$ la macchina legge $1$ sul primo nastro, lo ricopia sul secondo nastro, sposta entrambe le testine a destra con $(+1,+1)$ e passa in $q_1$. Se invece legge $\square$ (input di lunghezza $n \ge 2$ pari interamente consumato), sposta la testina del secondo nastro di una cella a sinistra con $(0,-1)$ per rientrare sull'ultimo $1$ scritto e transita in $q_3$.
+    \item \textbf{Lettura del secondo $1$ della coppia ($q_1 \to q_2$):} se in $q_1$ legge un secondo $1$, lo copia sul secondo nastro avanzando su entrambi i nastri con $(+1,+1)$ e passa in $q_2$. Se legge $\square$ (input di lunghezza $n \ge 1$ dispari, in cui l'ultimo $1$ è già stato copiato nella transizione precedente), arretra la testina del secondo nastro con $(0,-1)$ e passa in $q_3$.
+    \item \textbf{Scrittura del terzo $1$ del blocco ($q_2 \to q_0$):} nello stato $q_2$ la testina del primo nastro si trova già sul simbolo successivo dell'input (che non viene consumato, grazie allo spostamento $0$ sul primo nastro), mentre sul secondo nastro viene scritto il terzo simbolo $1$ del blocco avanzando di una posizione a destra con $(0,+1)$ e tornando in $q_0$ per elaborare la coppia successiva.
+    \item \textbf{Riavvolgimento e arresto ($q_3 \to q_F$):} nello stato $q_3$, finché la testina del secondo nastro legge $1$, la macchina retrocede verso sinistra tramite il cappio inferiore $(0,-1)$; raggiunto il simbolo $\square$ immediatamente precedente l'inizio dell'output, transita nello stato finale $q_F$.
+\end{itemize}
+
+\item  
+Costruiamo una macchina di Turing $\mu$ a tre nastri che calcola in unario la funzione
+\[
+f(n) = \left\lfloor \frac{3}{2} n^k \right\rfloor = n^k + \left\lfloor \frac{1}{2} n^k \right\rfloor
+\]
+per un intero fissato $k \ge 1$. Sul primo nastro è scritto l'input $1^n$ (seguito da $\square$), mentre il secondo e il terzo nastro sono inizialmente vuoti; al termine della computazione il terzo nastro conterrà la parola $1^{f(n)}$, con la testina posizionata sul $\square$ immediatamente a sinistra del primo carattere dell'output (ovvero nella posizione iniziale se $n=0$).
+
+La macchina è composta da due moduli collegati in cascata:
+\begin{enumerate}
+    \item \textbf{Calcolo di $n^k$ (Modulo 1):} a partire da $1^n$ sul primo nastro, il secondo nastro viene inizializzato a $1$ (corrispondente a $n^0$) e, tramite $k$ cicli successivi (codificati negli stati della macchina, poiché $k$ è fissato), il contenuto del secondo nastro viene moltiplicato per $n$, ottenendo $1^{n^k}$ sul secondo nastro.
+    \item \textbf{Calcolo di $\lfloor \frac{3}{2} m \rfloor$ con $m = n^k$ (Modulo 2):} si applica la stessa macchina a coppie vista nell'esempio precedente usando il secondo nastro (contenente $1^{n^k}$) come ingresso e il terzo nastro come uscita, scrivendo $3$ simboli $1$ per ogni coppia di $1$ letta e $1$ solo simbolo $1$ per l'eventuale $1$ spaiato finale, per poi riavvolgere la testina del terzo nastro.
+\end{enumerate}
+
+
+
+Il funzionamento si articola nelle seguenti fasi:
+\begin{itemize}
+    \item \textbf{Gestione dell'input vuoto ($q_{\mathrm{init}} \to q_F$ oppure $q_{\mathrm{init}} \to p_0$):}
+se in $q_{\mathrm{init}}$ la macchina legge $\square$ sul primo nastro ($n=0$, quindi $f(0)=0$),
+transita direttamente in $q_F$ lasciando vuoto il terzo nastro. Se invece legge $1$ ($n\ge 1$),
+scrive un $1$ (che rappresenta $n^0=1$) sul secondo nastro se $k$ è pari, sul terzo se $k$ è dispari,
+e passa in $p_0$.
+
+\item \textbf{Calcolo di $n^k$ senza travasi ($p_0 \to \dots$):} la macchina replica $k$ volte un blocco
+di moltiplicazione per $n$, in cui i nastri $2$ e $3$ si scambiano i ruoli di sorgente $S$ e destinazione $T$
+(nella prima iterazione $S$ è il nastro che contiene $1^{n^0}$, e a ogni iterazione si scambiano). Se $S$ contiene $1^a$,
+un blocco produce $1^{an}$ su $T$ come segue:
+\begin{itemize}
+    \item per ciascun $1$ del primo nastro la testina del primo nastro avanza di una cella e, guardando il simbolo
+    successivo, la macchina capisce se quel $1$ è l'ultimo oppure no;
+    \item se \emph{non} è l'ultimo, si copia $S$ in coda a $T$ (le due testine avanzano insieme) e poi la testina di $S$
+    rientra sul primo $1$ di $S$, mentre quella di $T$ resta sulla prima cella libera;
+    \item se è l'ultimo, si copia $S$ in coda a $T$ e, durante il rientro della testina di $S$,
+    si scrive $\square$ al posto di ogni $1$ incontrato, fermandosi sul primo $\square$ a sinistra: così $S$ viene
+    svuotato \emph{senza passi aggiuntivi};
+    \item infine si riavvolgono le testine del primo nastro e di $T$ all'inizio dei rispettivi $1$.
+\end{itemize}
+Dopo $k$ blocchi il risultato $1^{n^k}$ è sul secondo nastro, e il terzo nastro è vuoto.
+
+\item \textbf{Complessità:} il blocco $j$-esimo costa $O(n\cdot n^{j-1}+n^{j})=O(n^{j})$ passi, quindi la fase di
+calcolo di $n^k$ costa $\sum_{j=1}^{k}O(n^j)=O(n^k)$. Il Modulo 2 costa $O(n^k)$, per un totale di $O(n^k)$.
+\end{itemize}
+\end{enumerate}
+
+\end{sol}
+
+\newpage
+
+\begin{ex}
 Mostrare che l'insieme $X=\{p\in\mathbb N\mid p\text{ è primo}\}$ è ricorsivo.
 \end{ex}
 
@@ -153,4 +288,3 @@ Dunque $\mathbb 1_X$ è ricorsiva e $X$ è un insieme ricorsivo.
 \end{enumerate}
 \end{sol}
 
-\newpage

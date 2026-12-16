@@ -107,6 +107,19 @@ Le due uscite di un assioma, le due premesse di un taglio e le $n$ premesse di u
 \label{fig:sg-nodi}
 \end{figure}
 
+\begin{rema}[Origine logica di assiomi e tagli]
+I nomi \emph{assioma} e \emph{taglio} provengono dal calcolo dei sequenti e dalle \emph{reti di prova} (\emph{proof nets}) della logica lineare, da cui i grafi di condivisione traggono origine. Nel calcolo dei sequenti unilatero, le due regole logiche fondamentali sono l'assioma e il taglio:
+\[
+\frac{}{\vdash A, A^\perp}\;(\mathrm{ax})
+\qquad\qquad
+\frac{\vdash \Gamma, A \qquad \vdash \Delta, A^\perp}{\vdash \Gamma, \Delta}\;(\mathrm{cut})
+\]
+\begin{itemize}
+    \item La regola $(\mathrm{ax})$ non ha premesse sopra la linea di inferenza e produce due formule duali $A$ e $A^\perp$: nel grafo diventa un nodo con zero premesse e due uscite ($\circ$).
+    \item La regola $(\mathrm{cut})$ è duale all'assioma: prende due derivazioni che concludono rispettivamente $A$ e $A^\perp$ e le mette a confronto per eliminare la formula intermedia $A$. Nel grafo diventa un nodo con due premesse e nessuna uscita ($\bullet$).
+\end{itemize}
+\end{rema}
+
 \begin{defi}[Grafo]\label{def:sg-grafo}
 Un \emph{grafo} è un insieme finito di nodi, ciascuno di un tipo della Definizione~\ref{def:sg-nodi}, insieme a un insieme di \emph{archi}. Ogni arco va da un'uscita di un nodo a una premessa di un nodo, in modo che ogni premessa sia il bersaglio di esattamente un arco e ogni uscita sia la sorgente di al più un arco. Le uscite che non sono sorgente di alcun arco si dicono \emph{libere}. Un grafo senza uscite libere si dice \emph{grafo di condivisione}.
 \end{defi}
@@ -291,6 +304,20 @@ Sia $c$ un taglio, una cui premessa riceve un arco da un'uscita $s$ e l'altra ri
 
 \begin{rema}
 Un assioma è un ``filo'': le sue due uscite sono i due capi di un collegamento. Se uno dei due capi entra in un taglio, il taglio non calcola niente, e la regola dice solo che il filo si può togliere, unendo direttamente ciò che arriva da $s$ con ciò che si trovava dall'altro capo, cioè $p$. Questa regola non cambia il termine rappresentato dal grafo, cambia solo il modo in cui il grafo lo disegna.
+\end{rema}
+
+\begin{rema}[Analogia con il calcolo dei sequenti nella logica lineare]
+L'eliminazione di un assioma tramite un taglio riproduce direttamente la riduzione fondamentale dell'eliminazione dei tagli (\emph{cut-elimination}) nel calcolo dei sequenti unilatero della logica lineare. In tale formalismo, un assioma $\vdash A, A^\perp$ ha zero premesse e due conclusioni duali (corrispondenti alle due uscite di $o$), mentre la regola di taglio
+\[
+\frac{\vdash \Gamma, A \qquad \vdash \Delta, A^\perp}{\vdash \Gamma, \Delta}\;(\mathrm{cut})
+\]
+ha due premesse e nessuna conclusione attiva per la formula tagliata (corrispondente al nodo $c$). Quando una delle due premesse del taglio è un assioma, la derivazione si semplifica senza alterare la conclusione:
+\[
+\frac{\dfrac{}{\vdash A, A^\perp}\;(\mathrm{ax}) \qquad \vdash \Delta, A^\perp}{\vdash \Delta, A^\perp}\;(\mathrm{cut})
+\qquad\Longrightarrow\qquad
+\vdash \Delta, A^\perp
+\]
+(o, equivalentemente, con $A$ al posto di $A^\perp$ sulla derivazione di destra). Nel grafo (Figura~\ref{fig:sg-assioma-taglio}), l'uscita $s$ corrisponde alla conclusione della sotto-derivazione $\vdash \Delta, A$, mentre la premessa $p$ corrisponde al contesto che riceve tale conclusione: eliminare $o$ e $c$ equivale esattamente a collegare direttamente la derivazione al suo destinatario, senza passare per l'identità logica dell'assioma.
 \end{rema}
 
 \begin{defi}[Nodi duali]\label{def:sg-duali}

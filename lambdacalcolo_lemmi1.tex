@@ -731,3 +731,89 @@ Se invece $v_1\succ_\tau^{*}v_0$ poniamo $v=v_0$ e il calcolo è simmetrico:
 &=|t,t'|+|t'\vec u\,u_k,v_0|. \qedhere
 \end{align*}
 \end{proof}
+
+% ============================================================
+% APPENDICE: DIMOSTRAZIONI (lezioni 26-28)
+% Da aggiungere in fondo a lambdacalcolo_lemmi1.tex (stesse macro, stesso formato).
+% ============================================================
+
+% ------------------------------------------------------------
+\begin{enunciato}{Lemma}{lem:le}{}
+Posto $A:=\lambda f\,\lambda g\,(g)f$, per ogni $m,n\in\mathbb N$ si ha
+\[
+\bigl(((\underline m)A)\,\lambda d\,\underline 1\bigr)((\underline n)A)\,\lambda d\,\underline 0\ \simeq_\beta\
+\begin{cases}
+\underline 1 & \text{se } m\le n,\\
+\underline 0 & \text{se } m>n.
+\end{cases}
+\]
+Di conseguenza $((\mathtt{le})\,\underline m)\,\underline n\simeq_\beta\underline{\texttt{le}(m,n)}$.
+\end{enunciato}
+
+\begin{proof}[Dimostrazione del Lemma~\ref{lem:le}]\label{pf:le}
+Poniamo $U:=\lambda d\,\underline 1$, $V:=\lambda d\,\underline 0$ e, per ogni termine $W$, $A^0W:=W$ e $A^{k+1}W:=(A)\,A^kW$. Poiché $(\underline k)A\ \beta\ \lambda x\,(A)^kx$, si ha $((\underline k)A)W\ \beta\ A^kW$. Per ogni termine $X$ vale inoltre
+\[
+(A)X\ \beta\ \lambda g\,(g)X,
+\]
+quindi, per ogni $k\ge1$ e ogni termine $Y$,
+\[
+(A^kW)\,Y\ \simeq_\beta\ (Y)\,A^{k-1}W.\tag{1}
+\]
+Il termine dell'enunciato è $(A^mU)(A^nV)$ (a meno di $\beta$). Mostriamo per induzione su $\min(m,n)$ che $(A^mU)(A^nV)$ è $\simeq_\beta\underline 1$ se $m\le n$ e $\simeq_\beta\underline 0$ se $m>n$.
+\begin{itemize}
+    \item Se $m=0$: $(U)(A^nV)=(\lambda d\,\underline 1)(A^nV)\ \beta\ \underline 1$ (la variabile $d$ non compare nel corpo), ed è il caso $m\le n$.
+    \item Se $n=0$ e $m\ge1$: per la (1) con $Y=V$,
+    \[
+    (A^mU)\,V\ \simeq_\beta\ (V)\,A^{m-1}U=(\lambda d\,\underline 0)\,A^{m-1}U\ \beta\ \underline 0,
+    \]
+    ed è il caso $m>n$.
+    \item Se $m,n\ge1$: per la (1), prima con $W=U$ e $Y=A^nV$ e poi con $W=V$ e $Y=A^{m-1}U$,
+    \[
+    (A^mU)(A^nV)\ \simeq_\beta\ (A^nV)\,A^{m-1}U\ \simeq_\beta\ (A^{m-1}U)(A^{n-1}V).
+    \]
+    Per ipotesi induttiva (il minimo è diminuito di $1$), l'ultimo termine vale $\underline 1$ se $m-1\le n-1$ e $\underline 0$ se $m-1>n-1$, cioè se $m\le n$ e se $m>n$ rispettivamente.
+\end{itemize}
+Infine $((\mathtt{le})\,\underline m)\,\underline n\ \beta\ (((\underline m)A)U)((\underline n)A)V$, da cui l'ultima affermazione. \qedhere
+\end{proof}
+
+% ------------------------------------------------------------
+\begin{enunciato}{Lemma}{lem:testa-booleani}{}
+Siano $b,t_0,t_1$ termini. Se $b\simeq_\beta\mathsf{true}$ allora $((b)t_0)t_1\succ_\tau^{*}t_0$, e se $b\simeq_\beta\mathsf{false}$ allora $((b)t_0)t_1\succ_\tau^{*}t_1$.
+\end{enunciato}
+
+\begin{proof}[Dimostrazione del Lemma~\ref{lem:testa-booleani}]\label{pf:testa-booleani}
+Trattiamo il caso $b\simeq_\beta\mathsf{true}=\lambda x\,\lambda y\,x$; il caso di $\mathsf{false}=\lambda x\,\lambda y\,y$ è identico, con $t_1$ al posto di $t_0$, e più semplice (si veda la fine).
+
+\emph{Preparazione.} Per la Proposizione~\ref{prop:beta-equiv-confluenza} esiste $s$ con $b\ \beta\ s$ e $\mathsf{true}\ \beta\ s$; poiché $\mathsf{true}$ è normale, $s\equiv_\alpha\mathsf{true}$, e quindi $b\ \beta\ \mathsf{true}$. In particolare $b$ ha una forma normale di testa, e per il Teorema~\ref{thm:risolubilita} la sua sequenza di riduzione di testa è finita:
+\[
+b=b_0\succ_\tau b_1\succ_\tau\dots\succ_\tau b_n=c,
+\]
+con $c$ in forma normale di testa. Poiché $b\ \beta\ c$ e $b\ \beta\ \mathsf{true}$, la Proposizione~\ref{prop:risolubili}(4) dà $c\equiv_\alpha\lambda x\,\lambda y\,x$, cioè $c$ ha esattamente due $\lambda$ in testa e, essendo $\mathsf{true}$ senza argomenti, $c=\lambda x\,\lambda y\,x$ a meno di $\equiv_\alpha$.
+
+La riduzione di testa non tocca le $\lambda$ iniziali, che restano quelle di $b$: i termini $b_i$ hanno quindi, davanti, le stesse $\lambda$ (con le stesse variabili) di $b$, a cui se ne possono aggiungere altre. Se $b$ ha $m$ $\lambda$ iniziali, si ha $m\le2$. Se $m\ge1$, scriviamo $b_i=\lambda x\,e_i$ (con $m=1$) oppure $b_i=\lambda x\,\lambda y\,e_i$ (con $m=2$), dove $x,y$ sono le variabili delle prime due $\lambda$. Poiché $c\equiv_\alpha\mathsf{true}$, la prima $\lambda$ di $c$ lega un'occorrenza nel suo corpo, cioè $x$ è libera nel corpo di $c$, e quindi (le variabili libere non aumentano per riduzione) in ogni $e_i$.
+
+\emph{Induzione su $n$}, per ogni scelta di $t_0,t_1$.
+
+\emph{Caso $n=0$.} Allora $b\equiv_\alpha\mathsf{true}$ e, rinominando le variabili legate in modo che $x,y$ non siano libere in $t_0,t_1$,
+\[
+((\lambda x\,\lambda y\,x)t_0)t_1\ \succ_\tau\ (\lambda y\,t_0)\,t_1\ \succ_\tau\ t_0.
+\]
+
+\emph{Caso $n>0$.} Poniamo $b':=b_1$, per cui $b'\succ_\tau^{*}c$ in $n-1$ passi, e la tesi vale per $b'$ e per ogni $t_0,t_1$. Poiché $b$ non è in forma normale di testa, $b=\lambda x_1\dots\lambda x_m\,(v)s_1\dots s_p$ con $v$ redesso (Proposizione~\ref{prop:forma-testa}), e $m\in\{0,1,2\}$. Indichiamo con $Q_0,Q_1,Q_2,\dots$ la sequenza di riduzione di testa di $((b')t_0)t_1$, nella quale per ipotesi compare $t_0$.
+\begin{itemize}
+    \item $m=0$. Il redesso di testa di $b$ è anche quello di $((b)t_0)t_1=(v)s_1\dots s_p\,t_0\,t_1$, quindi $((b)t_0)t_1\succ_\tau((b')t_0)t_1$ e la tesi segue dall'ipotesi induttiva.
+    \item $m=1$. Sia $b=\lambda x\,e$ e $b'=\lambda x\,e'$ con $e\succ_\tau e'$. Il termine $e=(v)s_1\dots s_p$ è un'applicazione, quindi $e[t_0/x]$ lo è, e il suo redesso di testa è quello di $e[t_0/x]\,t_1$. Per il Lemma~\ref{lem:testa-sost},
+    \[
+    ((b)t_0)t_1\ \succ_\tau\ (e[t_0/x])\,t_1\ \succ_\tau\ (e'[t_0/x])\,t_1=Q_1.
+    \]
+    Il termine $t_0$ non è né $Q_0$ né $Q_1$: entrambi lo contengono come sottotermine proprio (per $Q_1$ perché $x$ è libera in $e'$), e quindi sono più lunghi di $t_0$. Dunque $t_0$ compare nella sequenza $Q_2,Q_3,\dots$, che coincide con la sequenza di $((b)t_0)t_1$ a partire dal terzo termine.
+    \item $m=2$. Sia $b=\lambda x\,\lambda y\,e$ e $b'=\lambda x\,\lambda y\,e'$ con $e\succ_\tau e'$ ($e$ è un'applicazione). Rinominando $y$ in modo che non sia libera in $t_0$,
+    \[
+    ((b)t_0)t_1\ \succ_\tau\ (\lambda y\,e[t_0/x])\,t_1\ \succ_\tau\ e[t_0/x,t_1/y]\ \succ_\tau\ e'[t_0/x,t_1/y],
+    \]
+    dove l'ultimo passo è il Lemma~\ref{lem:testa-sost}, e analogamente $Q_1=(\lambda y\,e'[t_0/x])\,t_1$ e $Q_2=e'[t_0/x,t_1/y]$. Come sopra $t_0\ne Q_0,Q_1$ (perché $x$ è libera in $e'$), quindi $t_0$ compare in $Q_2,Q_3,\dots$, che è la sequenza di $((b)t_0)t_1$ a partire dal quarto termine.
+\end{itemize}
+In tutti i casi $t_0$ compare nella sequenza di riduzione di testa di $((b)t_0)t_1$.
+
+\emph{Caso $b\simeq_\beta\mathsf{false}$.} Si procede allo stesso modo, con $c\equiv_\alpha\lambda x\,\lambda y\,y$ e con la tesi $t_1$. Nel caso $n=0$, $((\lambda x\,\lambda y\,y)t_0)t_1\succ_\tau(\lambda y\,y)\,t_1\succ_\tau t_1$. Nel passo induttivo non serve più l'osservazione su $x$ libera in $e'$: $t_1$ non può coincidere con $Q_0$ né con $Q_1$, che hanno la forma $(X)t_1$ e sono quindi più lunghi di $t_1$. \qedhere
+\end{proof}

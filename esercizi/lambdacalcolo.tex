@@ -1,3 +1,5 @@
+%lmabdacalcolo ex
+
 \begin{ex}
 Sia $t$ il $\lambda$-termine
 \[
@@ -932,5 +934,267 @@ Siano $\mathsf{true}:=\lambda x\,\lambda y\,x$ e $\mathsf{false}:=\lambda x\,\la
     \lambda n\,\big((n)\,\mathrm{Step}\big)\mathrm{Base},
     \]
     e, ad esempio, $\big(\lambda n\,((n)\,\mathrm{Step})\mathrm{Base}\big)\underline{10}\to_\beta^*(t_{10})_2$.
+\end{enumerate}
+\end{sol}
+
+\newpage 
+
+\begin{ex}
+Una coppia $\langle a,b\rangle$ è codificata dal termine
+$\langle a,b\rangle:=\lambda p.((p)a)b$, mentre il numerale di Church $\underline{n}$ è
+$\underline{n}:=\lambda f\lambda z.(f)^n z$, dove
+$(f)^n z$ è definito per ricorsione su $n$ ponendo
+$(f)^0z:=z$ e $(f)^{n+1}z:=(f)((f)^nz)$.
+Trovare dei $\lambda$-termini che rappresentino:
+\begin{enumerate}
+\item il successore $\underline{\mathrm{succ}}$, cioè tale che $(\underline{\mathrm{succ}})\,\underline{n}\twoheadrightarrow_\beta\underline{n+1}$;
+\item le proiezioni sulla prima e sulla seconda componente di una coppia, $\underline{\mathrm{True}}$ e $\underline{\mathrm{False}}$;
+\item il predecessore $\underline{\mathrm{pred}}$, cioè tale che $(\underline{\mathrm{pred}})\,\underline{n}\twoheadrightarrow_\beta\underline{n-1}$ per $n\geq1$ e $(\underline{\mathrm{pred}})\,\underline{0}\twoheadrightarrow_\beta\underline{0}$;
+\item la funzione potenza, cioè tale che $(\underline{n})\,\underline{m}\twoheadrightarrow_\beta\underline{m^n}$;
+\item la funzione esponenziale $\underline{\exp}$, cioè tale che $(\underline{\exp})\,\underline{n}\twoheadrightarrow_\beta\underline{2^n}$;
+\item come si comportano $\underline{\mathrm{False}}$ e $\underline{\mathrm{True}}$ applicati a un termine $M$ qualsiasi, cioè mostrare che $(\underline{\mathrm{False}})\,M\twoheadrightarrow_\beta\mathrm{Id}$ e $(\underline{\mathrm{True}})\,M\twoheadrightarrow_\beta C_M$, dove $\mathrm{Id}:=\lambda y.y$ e $C_M:=\lambda y.M$;
+\item il test di uguaglianza a zero $\underline{\mathrm{iszero}}$, cioè tale che $(\underline{\mathrm{iszero}})\,\underline{0}\twoheadrightarrow_\beta\underline{\mathrm{True}}$ e $(\underline{\mathrm{iszero}})\,\underline{n}\twoheadrightarrow_\beta\underline{\mathrm{False}}$ per $n\neq0$;
+\item il prodotto per $2$, cioè un termine $\underline{M_2}$ tale che $(\underline{M_2})\,\underline{k}\twoheadrightarrow_\beta\underline{2k}$;
+\item il prodotto di due interi presi in input come coppia, cioè un termine $\underline{\mathrm{mult}}$ tale che $(\underline{\mathrm{mult}})\,\langle\underline{a},\underline{b}\rangle\twoheadrightarrow_\beta\underline{ab}$.
+\end{enumerate}
+\end{ex}
+
+\begin{ex}
+Una coppia $\langle a,b\rangle$ è codificata dal termine
+$\langle a,b\rangle:=\lambda p((p)a)b$, mentre il numerale di Church $\underline{n}$ è
+$\underline{n}:=\lambda f\lambda z(f)^n z$, dove, per ogni coppia di termini $u,T$,
+$(u)^nT$ è definito per ricorsione su $n$ ponendo
+$(u)^0T:=T$ e $(u)^{n+1}T:=(u)(u)^nT$.
+Trovare dei $\lambda$-termini che rappresentino:
+\begin{enumerate}
+\item il successore $\mathtt{succ}$, cioè tale che $(\mathtt{succ})\,\underline{n}\twoheadrightarrow_\beta\underline{n+1}$;
+\item le proiezioni sulla prima e sulla seconda componente di una coppia, $\mathtt{True}$ e $\mathtt{False}$;
+\item il predecessore $\mathtt{pred}$, cioè tale che $(\mathtt{pred})\,\underline{n}\twoheadrightarrow_\beta\underline{n-1}$ per $n\geq1$ e $(\mathtt{pred})\,\underline{0}\twoheadrightarrow_\beta\underline{0}$;
+\item la funzione potenza, cioè tale che $(\underline{n})\,\underline{m}\twoheadrightarrow_\beta\underline{m^n}$;
+\item la funzione esponenziale $\mathtt{exp}$, cioè tale che $(\mathtt{exp})\,\underline{n}\twoheadrightarrow_\beta\underline{2^n}$;
+\item come si comportano $\mathtt{False}$ e $\mathtt{True}$ applicati a un termine $M$ qualsiasi, cioè mostrare che $(\mathtt{False})\,M\twoheadrightarrow_\beta\mathtt{Id}$ e $(\mathtt{True})\,M\twoheadrightarrow_\beta C_M$, dove $\mathtt{Id}:=\lambda y\,y$ e $C_M:=\lambda y\,M$;
+\item il test di uguaglianza a zero $\mathtt{iszero}$, cioè tale che $(\mathtt{iszero})\,\underline{0}\twoheadrightarrow_\beta\mathtt{True}$ e $(\mathtt{iszero})\,\underline{n}\twoheadrightarrow_\beta\mathtt{False}$ per $n\neq0$;
+\item il prodotto per $2$, cioè un termine $\mathtt{M}_2$ tale che $(\mathtt{M}_2)\,\underline{k}\twoheadrightarrow_\beta\underline{2k}$;
+\item il prodotto di due interi presi in input come coppia, cioè un termine $\mathtt{mult}$ tale che $(\mathtt{mult})\,\langle\underline{a},\underline{b}\rangle\twoheadrightarrow_\beta\underline{ab}$.
+\end{enumerate}
+\end{ex}
+
+\begin{sol}
+Useremo che $(u)^i(u)^jT=(u)^{i+j}T$ per ogni $u,T$ e $i,j$ (per induzione su $i$); in particolare $(u)^{k+1}T=(u)^k(u)T$.
+\begin{enumerate}
+\item Poniamo
+\[
+\mathtt{succ}:=\lambda s\lambda g\lambda w((s)g)(g)w
+\]
+Infatti, per ogni $n\geq0$,
+\begin{align*}
+(\mathtt{succ})\,\underline{n}
+&=(\lambda s\lambda g\lambda w((s)g)(g)w)\,\underline{n}\\
+&\to_\beta\lambda g\lambda w((\underline{n})g)(g)w
+=\lambda g\lambda w((\lambda f\lambda z(f)^nz)g)(g)w\\
+&\to_\beta\lambda g\lambda w(\lambda z(g)^nz)(g)w\\
+&\to_\beta\lambda g\lambda w(g)^n(g)w\\
+&=\lambda g\lambda w(g)^{n+1}w=\underline{n+1}
+\end{align*}
+
+\item Poniamo
+\[
+\mathtt{True}:=\lambda x\lambda y\,x,\qquad
+\mathtt{False}:=\lambda x\lambda y\,y
+\]
+Rappresentano le proiezioni sulla prima e sulla seconda componente. Infatti, per ogni $a,b$,
+\begin{align*}
+(\langle a,b\rangle)\,\mathtt{True}
+&=(\lambda p((p)a)b)\,\lambda x\lambda y\,x\\
+&\to_\beta((\lambda x\lambda y\,x)a)b\\
+&\to_\beta(\lambda y\,a)b\\
+&\to_\beta a
+\end{align*}
+e in modo analogo $(\langle a,b\rangle)\,\mathtt{False}\twoheadrightarrow_\beta b$.
+
+\item Partiamo dalla coppia $\langle0,0\rangle$ e vogliamo costruire le coppie
+$\langle1,0\rangle$, poi $\langle2,1\rangle$, poi $\langle3,2\rangle$ e così via,
+con la strategia
+\[
+\langle i,j\rangle\mapsto\langle i+1,i\rangle
+\]
+Cerchiamo $\phi\in\Lambda$ tale che
+\[
+(\phi)\,\langle a,b\rangle=\langle a+1,a\rangle=\lambda p((p)\underline{a+1})\underline{a}
+\]
+Poniamo
+\[
+\phi:=\lambda s\lambda q((q)(\mathtt{succ})(s)\mathtt{True})(s)\mathtt{True}
+\]
+Allora vale
+\begin{align*}
+(\phi)\,\langle a,b\rangle
+&=(\lambda s\lambda q((q)(\mathtt{succ})(s)\mathtt{True})(s)\mathtt{True})\,\langle a,b\rangle\\
+&\to_\beta\lambda q((q)(\mathtt{succ})(\langle a,b\rangle)\mathtt{True})(\langle a,b\rangle)\mathtt{True}\\
+&\to_\beta\lambda q((q)(\mathtt{succ})\underline{a})\underline{a}\\
+&\to_\beta\lambda q((q)\underline{a+1})\underline{a}=\langle a+1,a\rangle
+\end{align*}
+Osserviamo anche che
+\[
+(\underline{n})\,\phi=(\lambda f\lambda z(f)^nz)\,\phi\to_\beta\lambda z(\phi)^nz
+\]
+e che quindi
+\begin{align*}
+((\underline{n})\,\phi)\,\langle a,b\rangle
+&=((\lambda f\lambda z(f)^nz)\,\phi)\,\langle a,b\rangle\\
+&\to_\beta(\lambda z(\phi)^nz)\,\langle a,b\rangle\\
+&\to_\beta(\phi)^n\langle a,b\rangle\\
+&\to_\beta(\phi)^{n-1}\langle a+1,a\rangle\\
+&\to_\beta\langle a+n,a+n-1\rangle\qquad(n\geq1)
+\end{align*}
+Quindi
+\[
+((\underline{n})\,\phi)\,\langle0,0\rangle\twoheadrightarrow_\beta\langle n,n-1\rangle
+\]
+Di conseguenza
+\[
+(((\underline{n})\,\phi)\,\langle0,0\rangle)\,\mathtt{False}\twoheadrightarrow_\beta\underline{n-1}
+\]
+e quindi poniamo
+\[
+\mathtt{pred}:=\lambda n(((n)\phi)\langle0,0\rangle)\mathtt{False}
+\]
+È tale che $(\mathtt{pred})\,\underline{n}\twoheadrightarrow_\beta\underline{n-1}$ se $n\geq1$. Altrimenti
+\begin{align*}
+(\mathtt{pred})\,\underline{0}
+&=(((\underline{0})\,\phi)\,\langle0,0\rangle)\,\mathtt{False}\\
+&\to_\beta((\lambda z\,z)\,\langle0,0\rangle)\,\mathtt{False}\\
+&\to_\beta(\langle0,0\rangle)\,\mathtt{False}\\
+&\to_\beta\underline{0}
+\end{align*}
+
+\item Vale che $(\underline{n})\,\underline{m}=\underline{m^n}$ (a meno di $\twoheadrightarrow_\beta$, per $n\geq1$). Infatti, posto $\underline{m}=\lambda g\lambda y(g)^my$, si ha
+\begin{align*}
+(\lambda f\lambda x(f)^nx)\,\underline{m}
+&\to_\beta\lambda x(\underline{m})^nx\\
+&\to_\beta\lambda x(\underline{m})^{n-1}\lambda y(x)^my\\
+&=\lambda x(\underline{m})^{n-2}(\underline{m})\lambda y(x)^my\\
+&\to_\beta\lambda x(\underline{m})^{n-2}\lambda y(\lambda y(x)^my)^my\\
+&\to_\beta\lambda x(\underline{m})^{n-2}\lambda y(x)^{m^2}y
+\end{align*}
+Ogni applicazione di $\underline{m}$ eleva a $m$ l'esponente di $x$. Precisamente, per ogni $k\geq1$,
+\[
+(\underline{m})^kx\twoheadrightarrow_\beta\lambda y(x)^{m^k}y
+\]
+Per $k=1$ è il primo passaggio sopra, $(\underline{m})\,x\to_\beta\lambda y(x)^my$. Se è vero per $k$, posto $u:=\lambda y'(x)^{m^k}y'$ si ha
+\begin{align*}
+(\underline{m})^{k+1}x
+&=(\underline{m})(\underline{m})^kx\\
+&\twoheadrightarrow_\beta(\underline{m})\,u\\
+&=(\lambda g\lambda y(g)^my)\,u\\
+&\to_\beta\lambda y(u)^my\\
+&\twoheadrightarrow_\beta\lambda y(x)^{m^k\cdot m}y=\lambda y(x)^{m^{k+1}}y
+\end{align*}
+perché $(u)\,t\to_\beta(x)^{m^k}t$ per ogni $t$, e quindi, per induzione su $m$, $(u)^my\twoheadrightarrow_\beta(x)^{m^k\cdot m}y$. Per $k=n$ otteniamo
+\[
+(\underline{n})\,\underline{m}\twoheadrightarrow_\beta\lambda x\lambda y(x)^{m^n}y=\underline{m^n}
+\]
+(Per $n=0$ si ottiene $\lambda x\,x$, che è $\eta$-equivalente a $\underline{1}$ ma non $\beta$-equivalente.)
+
+\item Cerchiamo $\mathtt{exp}$ tale che $(\mathtt{exp})\,\underline{n}\twoheadrightarrow_\beta\underline{2^n}$. Quindi
+\[
+\mathtt{exp}=\lambda s(s)\underline{2}
+\]
+Abbiamo
+\begin{align*}
+(\mathtt{exp})\,\underline{n}
+&=(\lambda s(s)\underline{2})\,\underline{n}\\
+&\to_\beta(\underline{n})\,\underline{2}\\
+&\to_\beta\underline{2^n}
+\end{align*}
+
+\item Per ogni termine $M$,
+\[
+(\mathtt{False})\,M=(\lambda x\lambda y\,y)\,M\to_\beta\lambda y\,y=\mathtt{Id}
+\]
+\[
+(\mathtt{True})\,M=(\lambda x\lambda y\,x)\,M\to_\beta\lambda y\,M=C_M
+\]
+
+\item Poniamo
+\[
+\mathtt{iszero}:=\lambda n((n)\lambda x\,\mathtt{False})\mathtt{True}
+\]
+Allora, ricordando che $\underline{n}=\lambda f\lambda z(f)^nz$,
+\begin{align*}
+(\mathtt{iszero})\,\underline{n}
+&\to_\beta((\underline{n})\lambda x\,\mathtt{False})\mathtt{True}\\
+&\to_\beta(\lambda z(\lambda x\,\mathtt{False})^nz)\,\mathtt{True}\\
+&\to_\beta(\lambda x\,\mathtt{False})^n\mathtt{True}
+\end{align*}
+Se $n=0$ si ottiene $\mathtt{True}$. Se $n\neq0$,
+\begin{align*}
+(\lambda x\,\mathtt{False})^n\mathtt{True}
+&\to_\beta(\lambda x\,\mathtt{False})^{n-1}\mathtt{False}\\
+&\twoheadrightarrow_\beta\mathtt{False}
+\end{align*}
+perché $(\lambda x\,\mathtt{False})\,t\to_\beta\mathtt{False}$ per ogni $t$.
+
+\item Sia $\underline{k}=\lambda f\lambda z(f)^kz$; allora $\underline{2k}=\lambda f\lambda z(f)^k(f)^kz$.
+Cerchiamo $\mathtt{M}_2$ tale che $(\mathtt{M}_2)\,\underline{k}\twoheadrightarrow_\beta\underline{2k}$.
+Se
+\[
+\mathtt{M}_2:=\lambda s\lambda g(s)\lambda a(g)(g)a
+\]
+allora
+\begin{align*}
+(\mathtt{M}_2)\,\underline{1}
+&=(\lambda s\lambda g(s)\lambda a(g)(g)a)\,\underline{1}\\
+&\to_\beta\lambda g(\underline{1})\lambda a(g)(g)a\\
+&=\lambda g(\lambda f\lambda z(f)z)\lambda a(g)(g)a\\
+&\to_\beta\lambda g\lambda z(\lambda a(g)(g)a)z\\
+&\to_\beta\lambda g\lambda z(g)(g)z
+\end{align*}
+Nel caso generale, posto $h:=\lambda a(g)(g)a$, si ha $(h)^kz\twoheadrightarrow_\beta(g)^{2k}z=(g)^k(g)^kz$ (per induzione su $k$, perché $(h)\,t\to_\beta(g)(g)t$), e quindi
+\begin{align*}
+(\mathtt{M}_2)\,\underline{k}
+&\to_\beta\lambda g(\underline{k})\,h\\
+&\to_\beta\lambda g\lambda z(h)^kz\\
+&\twoheadrightarrow_\beta\lambda g\lambda z(g)^k(g)^kz=\underline{2k}
+\end{align*}
+
+\item Usiamo le proiezioni del punto 2 per estrarre i due fattori dalla coppia e componiamo i numerali: poniamo
+\[
+\mathtt{mult}:=\lambda p\lambda f((p)\mathtt{True})((p)\mathtt{False})f
+\]
+Allora
+\begin{align*}
+(\mathtt{mult})\,\langle\underline{a},\underline{b}\rangle
+&\to_\beta\lambda f((\langle\underline{a},\underline{b}\rangle)\mathtt{True})((\langle\underline{a},\underline{b}\rangle)\mathtt{False})f\\
+&\twoheadrightarrow_\beta\lambda f(\underline{a})(\underline{b})f
+\end{align*}
+Ora
+\[
+(\underline{b})\,f=(\lambda g\lambda z'(g)^bz')\,f\to_\beta\lambda z'(f)^bz'=:t
+\]
+e quindi
+\[
+\lambda f(\underline{a})(\underline{b})f
+\twoheadrightarrow_\beta\lambda f(\underline{a})\,t
+=\lambda f(\lambda g\lambda z(g)^az)\,t
+\to_\beta\lambda f\lambda z(t)^az
+\]
+Mostriamo per induzione su $k$ che
+\[
+(t)^kz\twoheadrightarrow_\beta(f)^{bk}z
+\]
+Per $k=0$ è un'uguaglianza. Se è vero per $k$, allora
+\begin{align*}
+(t)^{k+1}z
+&=(t)(t)^kz\\
+&\twoheadrightarrow_\beta(t)(f)^{bk}z\\
+&=(\lambda z'(f)^bz')(f)^{bk}z\\
+&\to_\beta(f)^b(f)^{bk}z=(f)^{b+bk}z=(f)^{b(k+1)}z
+\end{align*}
+Per $k=a$ otteniamo
+\[
+(\mathtt{mult})\,\langle\underline{a},\underline{b}\rangle
+\twoheadrightarrow_\beta\lambda f\lambda z(f)^{ba}z=\underline{ab}
+\]
 \end{enumerate}
 \end{sol}
