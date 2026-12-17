@@ -1,8 +1,15 @@
-\begin{ex}
+\begin{ex}\
 \begin{enumerate}
     \item Nessuna funzione non costante $f\colon\mathbb N\to\mathbb N$ tale che $f(n)<n$ per ogni $n\ge 1$ (in particolare, nessuna funzione strettamente sublineare non costante) \`e costruibile in tempo.
     
-    \item 
+    \item Costruire un $f$-timer per la funzione \[
+f(n) = \left\lfloor \frac{3}{2} n \right\rfloor = n + \left\lfloor \frac{1}{2} n \right\rfloor.
+\]
+
+ \item Dedurre che la funzione \[
+g_k(n) = \left\lfloor \frac{3}{2} n^k \right\rfloor 
+\]
+è costruibile in tempo.
 \end{enumerate}
 \end{ex}
 
@@ -25,108 +32,106 @@ nei primi $f(a)$ passi compie su $1^b$ le stesse identiche transizioni compiute 
 e quindi si trova esattemente nello stesso stato della computazione su $1^a$, ed entrando quinid nello stato finale nella transizione seguente
 (arrestandosi anch'essa dopo $f(a)+1$ passi). Ne segue che $f(b)+1 = f(a)+1$, ossia $f(b) = f(a)$, in contraddizione con la scelta di $b$.
 
-\item Costruiamo una macchina di Turing $\mu$ a due nastri che calcola in unario la funzione
+
+\item 
+Consideriamo la seguente macchina
 \[
-f(n) = \left\lfloor \frac{3}{2} n \right\rfloor = n + \left\lfloor \frac{1}{2} n \right\rfloor.
-\]
-Sul primo nastro è scritto l'input $1^n$ (seguito da $\square$), mentre il secondo nastro è inizialmente vuoto e conterrà al termine della computazione la parola $1^{f(n)}$, con la testina posizionata sul $\square$ immediatamente a sinistra del primo carattere dell'output (ovvero nella posizione iniziale se $n=0$).
-
-La macchina distingue preliminarmente l'input vuoto ($n=0$) dagli input non vuoti: per $n \ge 1$ legge l'input a coppie di simboli $1$, scrivendo tre simboli $1$ sul secondo nastro per ogni coppia letta sul primo nastro (corrispondenti ai $2$ simboli letti più $1$ simbolo aggiuntivo per la parte intera della metà); se al termine rimane un ultimo simbolo $1$ spaiato (caso $n$ dispari), scrive un solo $1$ aggiuntivo sul secondo nastro. Infine, riavvolge la testina del secondo nastro fino al $\square$ iniziale.
-
-\begin{figure}[H]
-\centering
 \begin{tikzpicture}[
-    scale=0.78, transform shape,
+    scale=0.8, transform shape,
     >=stealth', shorten >=1pt, auto,
-    every state/.style={circle, draw, fill=white, minimum size=0.85cm, inner sep=1pt}
+    every state/.style={circle, draw, fill=white, minimum size=0.8cm, inner sep=1pt}
 ]
-% Stati
-\node[state]            (qi) at (-3.4,0)  {$q_{\mathrm{init}}$};
-\node[state]            (q0) at (0,0)     {$q_0$};
-\node[state]            (q1) at (3.6,0)   {$q_1$};
-\node[state]            (q2) at (7.2,0)   {$q_2$};
-\node[state]            (q3) at (10.8,0)  {$q_3$};
-\node[state, accepting] (qF) at (14.4,0)  {$q_F$};
+\node[state]            (q0) at (0,0)  {$q_0$};
+\node[state]            (q1) at (4,0)  {$q_1$};
+\node[state]            (q2) at (8,0)  {$q_2$};
+\node[state, accepting] (qF) at (4,-3) {$q_F$};
 
-% Freccia d'ingresso
-\draw[->] ([shift={(-0.7,0.7)}]qi.center) -- (qi);
+\draw[->] ([shift={(-0.7,0.7)}]q0.center) -- (q0);
 
-% Gestione input vuoto / avvio
-\draw[->] (qi) -- node {$\begin{array}{c} (1,\square)/(1,\square) \\ (0,0) \end{array}$} (q0);
+\draw[->] (q0) -- node {$a/a,+1$} (q1);
+\draw[->] (q1) -- node {$a/a,+1$} (q2);
 \draw[->, rounded corners=8pt]
-    (qi.270) -- (qi.270 |- 0,-2.6) -- node[swap] {$\begin{array}{c} (\square,\square)/(\square,\square) \\ (0,0) \end{array}$} (qF.270 |- 0,-2.6) -- (qF.270);
+    (q2.90) -- (q2.90 |- 0,1.8) -- node {$\ast/\ast,0$} (q0.90 |- 0,1.8) -- (q0.90);
 
-% Transizioni principali
-\draw[->] (q0) -- node {$\begin{array}{c} (1,\square)/(1,1) \\ (+1,+1) \end{array}$} (q1);
-\draw[->] (q1) -- node {$\begin{array}{c} (1,\square)/(1,1) \\ (+1,+1) \end{array}$} (q2);
-\draw[->, rounded corners=8pt]
-    (q2.270) -- (q2.270 |- 0,-1.8) -- node[swap] {$\begin{array}{c} (1,\square)/(1,1) \\ (0,+1) \end{array}$} (q0.270 |- 0,-1.8) -- (q0.270);
-
-% Transizioni verso q_3 (fine input per n >= 1)
-\draw[->, rounded corners=8pt]
-    (q0.90) -- (q0.90 |- 0,2.2) -- node {$\begin{array}{c} (\square,\square)/(\square,\square) \\ (0,-1) \end{array}$} (q3.110 |- 0,2.2) -- (q3.110);
-\draw[->, rounded corners=8pt]
-    (q1.90) -- (q1.90 |- 0,1.3) -- node {$\begin{array}{c} (\square,\square)/(\square,\square) \\ (0,-1) \end{array}$} (q3.140 |- 0,1.3) -- (q3.140);
-
-% Riavvolgimento in q_3 (loop sotto) e arresto in q_F
-\path[->] (q3) edge[loop below, looseness=7] node {$\begin{array}{c} (\square,1)/(\square,1) \\ (0,-1) \end{array}$} (q3);
-\draw[->] (q3) -- node {$\begin{array}{c} (\square,\square)/(\square,\square) \\ (0,0) \end{array}$} (qF);
+\draw[->] (q0) to[bend right=25] node[swap] {$\square/\square,0$} (qF);
+\draw[->] (q1) -- node {$\square/\square,0$} (qF);
 \end{tikzpicture}
-\caption{Macchina di Turing a due nastri che calcola $f(n) = \lfloor \frac{3}{2} n \rfloor$ in unario.}
-\label{fig:mt-tre-mezzi-n}
-\end{figure}
+\]
+Visto che consideriamo una macchina
+a più nastri,
+possiamo permetterci di non spostarci e quindi aspetttare un tempo.
+Quindi, si compiono quindi $n+1$ passi per leggere tutto l'input,
+e poi altri $\lfloor n/2\rfloor$ (questi si compiono poichè ogni $2$ passi la macchina fa un passo fantasma).
+  \item Supponiamo di aver costruito una macchina $\nu$ a $m \in \mathbb{N}$ nastri che, per ogni input $w$ di lunghezza $n \ge 1$, è un $(n^k-1)$-timer ($n^k-1$ è una funzione quasi costruibile ma non costruibile in tempo, quindi la macchina sarà un timer solo per input $n\geq1$) per un arbitrario $k \in \mathbb{N}_{\ge 1}$, ossia termina in esattamente
+\[
+T_\nu(|w|) = (n^k - 1) + 1 = n^k \quad \text{passi.}
+\]
 
-Il funzionamento si articola nelle seguenti fasi:
+Generalizziamo la costruzione del punto precedente definendo una macchina $\nu'$ a $m+1$ nastri che gestisce preliminarmente anche il caso degenere $n=0$:
 \begin{itemize}
-    \item \textbf{Gestione dell'input vuoto ($q_{\mathrm{init}} \to q_F$ oppure $q_{\mathrm{init}} \to q_0$):} nello stato iniziale $q_{\mathrm{init}}$, se la macchina legge $\square$ sul primo nastro ($n=0$), transita direttamente nello stato finale $q_F$ senza spostare le testine né scrivere nulla sul secondo nastro. Se invece legge $1$ ($n \ge 1$), passa nello stato $q_0$ lasciando invariati nastri e testine.
-    \item \textbf{Lettura del primo $1$ della coppia ($q_0 \to q_1$):} se in $q_0$ la macchina legge $1$ sul primo nastro, lo ricopia sul secondo nastro, sposta entrambe le testine a destra con $(+1,+1)$ e passa in $q_1$. Se invece legge $\square$ (input di lunghezza $n \ge 2$ pari interamente consumato), sposta la testina del secondo nastro di una cella a sinistra con $(0,-1)$ per rientrare sull'ultimo $1$ scritto e transita in $q_3$.
-    \item \textbf{Lettura del secondo $1$ della coppia ($q_1 \to q_2$):} se in $q_1$ legge un secondo $1$, lo copia sul secondo nastro avanzando su entrambi i nastri con $(+1,+1)$ e passa in $q_2$. Se legge $\square$ (input di lunghezza $n \ge 1$ dispari, in cui l'ultimo $1$ è già stato copiato nella transizione precedente), arretra la testina del secondo nastro con $(0,-1)$ e passa in $q_3$.
-    \item \textbf{Scrittura del terzo $1$ del blocco ($q_2 \to q_0$):} nello stato $q_2$ la testina del primo nastro si trova già sul simbolo successivo dell'input (che non viene consumato, grazie allo spostamento $0$ sul primo nastro), mentre sul secondo nastro viene scritto il terzo simbolo $1$ del blocco avanzando di una posizione a destra con $(0,+1)$ e tornando in $q_0$ per elaborare la coppia successiva.
-    \item \textbf{Riavvolgimento e arresto ($q_3 \to q_F$):} nello stato $q_3$, finché la testina del secondo nastro legge $1$, la macchina retrocede verso sinistra tramite il cappio inferiore $(0,-1)$; raggiunto il simbolo $\square$ immediatamente precedente l'inizio dell'output, transita nello stato finale $q_F$.
+    \item \textbf{Controllo iniziale (caso $n=0$):} aggiungiamo un nuovo stato iniziale $q_{\text{init}}$ che legge il primo simbolo sul nastro di input senza spostare le testine. Se legge $\square$ (cioè $|w|=0$), $\nu'$ transita direttamente nello stato finale $q_F$ in esattamente $1$ passo, ottenendo
+    \[
+    T_{\nu'}(\varepsilon) = 1 = \left\lfloor \frac{3}{2}\cdot 0^k \right\rfloor + 1 = g_k(0) + 1.
+    \]
+    \item \textbf{Simulazione per $n \ge 1$:} se il primo simbolo letto non è $\square$, $\nu'$ si comporta sui primi $m$ nastri esattamente come $\nu$ (ripetendo la prima lettura o integrando la prima mossa nella transizione da $q_{\text{init}}$ per non sprecare passi aggiuntivi). L'unica modifica è che ogni $2$ passi effettuati sui primi $m$ nastri si effettua un passo fantasma sul nastro $m+1$ (spostamento $0$, stato di attesa come nel punto precedente); al termine della computazione di $\nu$ si esegue un ulteriore passo finale per entrare in $q_F$.
 \end{itemize}
 
-\item  
-Costruiamo una macchina di Turing $\mu$ a tre nastri che calcola in unario la funzione
+Quindi, per ogni input $w$ di lunghezza $n \ge 1$, $\nu'$ effettua esattamente
 \[
-f(n) = \left\lfloor \frac{3}{2} n^k \right\rfloor = n^k + \left\lfloor \frac{1}{2} n^k \right\rfloor
+T_{\nu'}(|w|)
+= T_\nu(|w|) + \left\lfloor \frac{T_\nu(|w|)}{2} \right\rfloor + 1
+= n^k + \left\lfloor \frac{n^k}{2} \right\rfloor + 1
+= \left\lfloor \frac{3}{2} n^k \right\rfloor + 1
+= g_k(n) + 1
 \]
-per un intero fissato $k \ge 1$. Sul primo nastro è scritto l'input $1^n$ (seguito da $\square$), mentre il secondo e il terzo nastro sono inizialmente vuoti; al termine della computazione il terzo nastro conterrà la parola $1^{f(n)}$, con la testina posizionata sul $\square$ immediatamente a sinistra del primo carattere dell'output (ovvero nella posizione iniziale se $n=0$).
+passi. Insieme al caso $n=0$ verificato sopra, $\nu'$ è un $g_k$-timer per ogni input $w \in \Sigma^*$.
 
-La macchina è composta da due moduli collegati in cascata:
+Rimane quindi da costruire un $(n^k-1)$-timer per $n \ge 1$, ossia una macchina $\mu_k$ che su ogni input di lunghezza $n \ge 1$ termini in esattamente $n^k$ passi.
+
+%--------------
+
+Vogliamo costruire una macchina di Turing deterministica $\mu_k$ a $k$ nastri che, data in input una parola $w \in \Sigma^*$ di lunghezza $n = |w| \ge 2$ scritta sul nastro $1$ (con i nastri di lavoro $2, \dots, k$ inizialmente vuoti), termini in esattamente $n^k$ passi.
+
+L'idea è cancellare il primo simbolo del nastro $1$ durante la copia iniziale (così da pagare il costo lineare della copia accorciando il nastro $1$ a lunghezza $n-1$) e, quando la testina del nastro $1$ incontra la cella $\square$ al ritorno, eseguire un ultimo giro completo sui soli nastri $2, \dots, k-1$.
+
 \begin{enumerate}
-    \item \textbf{Calcolo di $n^k$ (Modulo 1):} a partire da $1^n$ sul primo nastro, il secondo nastro viene inizializzato a $1$ (corrispondente a $n^0$) e, tramite $k$ cicli successivi (codificati negli stati della macchina, poiché $k$ è fissato), il contenuto del secondo nastro viene moltiplicato per $n$, ottenendo $1^{n^k}$ sul secondo nastro.
-    \item \textbf{Calcolo di $\lfloor \frac{3}{2} m \rfloor$ con $m = n^k$ (Modulo 2):} si applica la stessa macchina a coppie vista nell'esempio precedente usando il secondo nastro (contenente $1^{n^k}$) come ingresso e il terzo nastro come uscita, scrivendo $3$ simboli $1$ per ogni coppia di $1$ letta e $1$ solo simbolo $1$ per l'eventuale $1$ spaiato finale, per poi riavvolgere la testina del terzo nastro.
+    \item \textbf{Fase 1 (Copia iniziale con cancellazione del primo simbolo):}
+    \begin{itemize}
+        \item Al \emph{primo passo}, dalla posizione $(1, \dots, 1)$, la macchina legge il primo simbolo di $w$ sul nastro $1$, lo \textbf{cancella} (scrivendo $\square$), marca con un simbolo distinto $\hat{\#}$ la prima cella del nastro $2$ (e scrive $\#$ sui nastri $3, \dots, k$), e sposta tutte le $k$ testine di $+1$, portandosi in $(2, \dots, 2)$.
+        \item Nei passi successivi, finché legge un simbolo di $\Sigma$ sul nastro $1$, lo lascia invariato, scrive $\#$ sui nastri $2, \dots, k$ e sposta tutte le testine di $+1$.
+    \end{itemize}
+    Al termine di questa fase tutte le testine si trovano in posizione $(n+1, \dots, n+1)$ e sono stati eseguiti esattamente \textbf{$n$ passi}. Sul nastro $1$ restano esattamente \textbf{$n-1$} simboli (celle $2, \dots, n$), mentre ciascuno dei nastri $2, \dots, k$ contiene esattamente \textbf{$n$} marcatori (celle $1, \dots, n$, con il primo elemento del nastro $2$ distinto dal simbolo $\hat{\#}$).
+
+    \item \textbf{Fase 2 (Rientro e serpentina sulla griglia $(n-1) \times n^{k-1}$):}
+    \begin{itemize}
+        \item \emph{Rientro:} in $1$ passo, la macchina sposta tutte le $k$ testine di $-1$, entrando in posizione $(n, \dots, n)$.
+        \item \emph{Serpentina:} a partire da $(n, \dots, n)$, ad ogni passo effettuato su un nastro $i$ la macchina percorre completamente la riga sul nastro $i+1$ (invertendo ogni volta il verso di percorrenza). In particolare, il nastro $1$ (che non contiene più la prima lettera) impiega $n-1$ passi per essere percorso fino al $\square$ a uno dei due lati e $1$ ulteriore passo per riposizionarsi sulla prima casella non vuota accanto (pronta per un nuovo giro), per un totale di $n$ passi per ogni ciclo completo. Poiché questo avviene in corrispondenza delle $n^{k-1}$ configurazioni sui nastri $2, \dots, k$ (o equivalentemente per ciascuno degli $n-1$ simboli residui del nastro $1$), in questa fase si compiono complessivamente
+        \[
+        (n-1) n^{k-1} = n^k - n^{k-1} \quad \text{passi.}
+        \]
+    \end{itemize}
+
+    \item \textbf{Fase 3 (Ultimo giro sui nastri $2, \dots, k-1$):}
+    Al termine della Fase~2 si aggiunge un ultimo giro con le seguenti modifiche:
+    \begin{itemize}
+        \item Sul nastro $2$ si scorre tutta la parola come prima fino a raggiungere l'ultimo elemento (poiché sia il primo elemento $\hat{\#}$ sia il bordo destro sono riconosciuti dalla macchina, è possibile individuare l'ultimo elemento indipendentemente dalla direzione di percorrenza).
+        \item Non appena si raggiunge l'ultimo elemento sul nastro $2$, vengono effettuati tutti i giri rimanenti tranne quello sull'ultimo nastro (il nastro $k$), che non viene più considerato.
+    \end{itemize}
+    In questo modo si recuperano esattamente i passi mancanti:
+    \[
+    n^{k-1} - n \quad \text{passi.}
+    \]
 \end{enumerate}
 
-
-
-Il funzionamento si articola nelle seguenti fasi:
-\begin{itemize}
-    \item \textbf{Gestione dell'input vuoto ($q_{\mathrm{init}} \to q_F$ oppure $q_{\mathrm{init}} \to p_0$):}
-se in $q_{\mathrm{init}}$ la macchina legge $\square$ sul primo nastro ($n=0$, quindi $f(0)=0$),
-transita direttamente in $q_F$ lasciando vuoto il terzo nastro. Se invece legge $1$ ($n\ge 1$),
-scrive un $1$ (che rappresenta $n^0=1$) sul secondo nastro se $k$ è pari, sul terzo se $k$ è dispari,
-e passa in $p_0$.
-
-\item \textbf{Calcolo di $n^k$ senza travasi ($p_0 \to \dots$):} la macchina replica $k$ volte un blocco
-di moltiplicazione per $n$, in cui i nastri $2$ e $3$ si scambiano i ruoli di sorgente $S$ e destinazione $T$
-(nella prima iterazione $S$ è il nastro che contiene $1^{n^0}$, e a ogni iterazione si scambiano). Se $S$ contiene $1^a$,
-un blocco produce $1^{an}$ su $T$ come segue:
-\begin{itemize}
-    \item per ciascun $1$ del primo nastro la testina del primo nastro avanza di una cella e, guardando il simbolo
-    successivo, la macchina capisce se quel $1$ è l'ultimo oppure no;
-    \item se \emph{non} è l'ultimo, si copia $S$ in coda a $T$ (le due testine avanzano insieme) e poi la testina di $S$
-    rientra sul primo $1$ di $S$, mentre quella di $T$ resta sulla prima cella libera;
-    \item se è l'ultimo, si copia $S$ in coda a $T$ e, durante il rientro della testina di $S$,
-    si scrive $\square$ al posto di ogni $1$ incontrato, fermandosi sul primo $\square$ a sinistra: così $S$ viene
-    svuotato \emph{senza passi aggiuntivi};
-    \item infine si riavvolgono le testine del primo nastro e di $T$ all'inizio dei rispettivi $1$.
-\end{itemize}
-Dopo $k$ blocchi il risultato $1^{n^k}$ è sul secondo nastro, e il terzo nastro è vuoto.
-
-\item \textbf{Complessità:} il blocco $j$-esimo costa $O(n\cdot n^{j-1}+n^{j})=O(n^{j})$ passi, quindi la fase di
-calcolo di $n^k$ costa $\sum_{j=1}^{k}O(n^j)=O(n^k)$. Il Modulo 2 costa $O(n^k)$, per un totale di $O(n^k)$.
-\end{itemize}
+\noindent\textbf{Tempo totale di esecuzione.} Sommando le tre fasi, per ogni $k \ge 3$ e ogni input $w$ di lunghezza $n \ge 2$, si ottiene
+\[
+T_{\mu_k}(|w|)
+= \underbrace{n}_{\text{Fase 1}}
++ \underbrace{(n^k - n^{k-1})}_{\text{Fase 2}}
++ \underbrace{(n^{k-1} - n)}_{\text{Fase 3}}
+= n^k \quad \text{passi.}
+\]
+(Per $n=1$ lo stato iniziale gestisce direttamente l'arresto in $1^k = 1$ passo.) Pertanto $\mu_k$ è un $(n^k-1)$-timer.
 \end{enumerate}
 
 \end{sol}

@@ -1154,6 +1154,16 @@ Questa presentazione non coincide con quella introdotta nella sezione sulle funz
 \]
 Per il Teorema~\ref{thm:lambda-def} basta quindi mostrare tre cose: le funzioni di base sono rappresentabili, la rappresentabilità si conserva per composizione seriale-parallela e si conserva per minimalizzazione.
 
+
+\begin{rema}[Gli interi di Church iterano: analogia con la ricorsione primitiva]\label{rem:iterazione}
+Per ogni coppia di termini $\mathrm{Step}$ e $\mathrm{Base}$ e ogni $n\in\mathbb N$ si ha
+\[
+\bigl((\underline n)\,\mathrm{Step}\bigr)\,\mathrm{Base}\ \ \beta\ \ (\mathrm{Step})^n\,\mathrm{Base}.
+\]
+Infatti $(\underline n)\,\mathrm{Step}\ \beta\ \lambda z\,(\mathrm{Step})^nz$, e applicando questo termine a $\mathrm{Base}$ si ottiene $(\mathrm{Step})^n\,\mathrm{Base}$. In altre parole il numerale $\underline n$ applica $n$ volte il termine $\mathrm{Step}$ a partire da $\mathrm{Base}$.
+
+È l'analogo dello schema di ricorsione primitiva: se $f(0)=b$ e $f(n+1)=s\bigl(f(n)\bigr)$, allora $f(n)=s^n(b)$. Il termine $\mathrm{Base}$ gioca il ruolo del valore iniziale $b$ e il termine $\mathrm{Step}$ quello del passo $s$, e $\lambda n\,((n)\,\mathrm{Step})\,\mathrm{Base}$ rappresenta la funzione $n\mapsto s^n(b)$. Questa idea sta dietro alle costruzioni fatte nella sezione degli esercizi: quando il passo ha bisogno di ricordare anche il valore precedente, come nel predecessore, si itera su una coppia.
+\end{rema}
 % ------------------------------------------------------------
 \subsection{Coppie e funzioni aritmetiche di base}
 

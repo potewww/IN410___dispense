@@ -1,763 +1,3 @@
-%lmabdacalcolo ex
-
-\begin{ex}
-Sia $t$ il $\lambda$-termine
-\[
-t=\lambda x\big((\underline{2})(x)(y)x\big)x
-\]
-dove gli interi sottolineati indicano i termini numerali di Church:
-\[
-\underline{n}=\lambda f\lambda x\underbrace{(f)\dots(f)}_{n\text{-volte}}x .
-\]
-Rispondere ai seguenti quesiti (motivando le risposte):
-\ 
-\begin{enumerate}
-    \item dire se il termine $t$ sia in forma normale;
-    \item calcolare la forma normale (se esiste) di $(t)\delta$, dove $\delta:=\lambda x(x)x$;
-    \item rappresentare $(t)\delta$ come grafo di condivisione;
-    \item ridurre il grafo alla forma normale;
-    \item mostrare la procedura di rilettura del $\lambda$-termine a partire dal grafo ottenuto.
-\end{enumerate}
-\end{ex}
-
-\begin{sol}
-Poniamo $A:=(x)(y)x$, così che
-\[
-t=\lambda x\big((\underline{2})A\big)x,
-\qquad
-\underline{2}=\lambda f\lambda x(f)(f)x .
-\]
-\ 
-\begin{enumerate}
-    \item Il termine $t$ \emph{non} è in forma normale, perché contiene il redesso
-    \[
-    (\underline{2})A=(\lambda f\,\lambda x(f)(f)x)A,
-    \]
-    cioè un'applicazione il cui primo termine è un'astrazione.
-
-    \item Cerchiamo la forma normale di $(t)\delta$. Riduciamo prima $t$ al suo interno.
-    Il redesso $(\underline{2})A$ si riduce sostituendo $A$ a $f$ nel corpo $\lambda x(f)(f)x$.
-    Poiché $x$ compare libera in $A$, prima di sostituire dobbiamo rinominare la variabile legata $x$ in $w$
-    ($\equiv_\alpha$), altrimenti $x$ verrebbe catturata dall'astrazione:
-    \begin{align*}
-    t &= \lambda x\big((\lambda f\,\lambda x(f)(f)x)\,A\big)x\\
-      &\equiv_\alpha \lambda x\big((\lambda f\,\lambda w(f)(f)w)\,A\big)x\\
-      &\to_\beta \lambda x\big(\lambda w(f)(f)w\big)[A/f]\,x
-       = \lambda x\big(\lambda w(A)(A)w\big)x .
-    \end{align*}
-    Il termine ottenuto contiene ancora il redesso $(\lambda w(A)(A)w)x$, che si riduce con $x$ come argomento
-    e $(A)(A)w$ come corpo:
-    \[
-    \lambda x\big(\lambda w(A)(A)w\big)x
-    \to_\beta
-    \lambda x\,\big((A)(A)w\big)[x/w]
-    =\lambda x(A)(A)x
-    =\lambda x\big((x)(y)x\big)\big((x)(y)x\big)x ,
-    \]
-    che non contiene redessi, ed è dunque la forma normale di $t$.
-
-    Applichiamo ora $\delta=\lambda x(x)x$ a questo termine. Sostituendo $\delta$ a $x$ nel corpo otteniamo
-    \[
-    (t)\delta\to_\beta^{*}
-    \big((\delta)(y)\delta\big)\big((\delta)(y)\delta\big)\delta .
-    \]
-    Il sottotermine $(\delta)(y)\delta$ è un redesso: sostituendo $B':=(y)\delta$ alla variabile $x$ nel corpo $(x)x$
-    di $\delta$ si ha
-    \[
-    (\delta)(y)\delta\to_\beta \big((y)\delta\big)(y)\delta .
-    \]
-    Il redesso compare due volte, e riducendole entrambe si ottiene
-    \[
-    \big[\big((y)\delta\big)(y)\delta\big]\big[\big((y)\delta\big)(y)\delta\big]\delta .
-    \]
-    Questo termine è in forma normale: le sole applicazioni che compaiono hanno come testa la variabile $y$
-    oppure un'applicazione di testa $y$, mentre $\delta$ compare solo come argomento (ed è a sua volta in forma normale).
-    Per la confluenza (Church--Rosser) la forma normale è unica, quindi questa è \emph{la} forma normale di $(t)\delta$.
-
-    \item Costruiamo il grafo a partire dai $G^\circ$ dei sottotermini. Il termine $\underline{2}$ è chiuso, quindi $G^\circ(\underline{2})$ ha come unica uscita libera la radice $\rho$:
-    \[
-    \begin{tikzpicture}[sg, scale=0.75, transform shape]
-    \node[sglam] (Lf) at (0.4,4.8) {$\lambda$};
-    \node[sglam] (Lx) at (0.9,3.6) {$\lambda$};
-    \node[sgax] (r1) at (1.7,2.6) {};
-    \node[sgapp] (A1) at (1.7,1.6) {$@$};
-    \node[sgcut] (c1) at (0.5,0.9) {};
-    \node[sgax] (f1) at (0.5,0.1) {};
-    \node[sgax] (r2) at (3.0,0.9) {};
-    \node[sgapp] (A2) at (3.0,-0.1) {$@$};
-    \node[sgcut] (c2) at (2.1,-0.9) {};
-    \node[sgax] (f2) at (2.1,-1.7) {};
-    \node[sgax] (xx) at (3.8,-0.9) {};
-    \sgfan{Ff}{1.3}{-4.0}
-    \sgfan{Fx}{3.8}{-2.4}
-    \draw[->] (Lf.north) -- node[sglbl] {$\rho$} (0.4,6.0);
-    \draw[->] (Lx.north) -- (Lf.south east);
-    \draw[->] (r1) -- (Lx.south east);
-    \draw[->] (r1) -- (A1);
-    \draw[->] (A1.south west) -- (c1);
-    \draw[->] (f1) -- (c1);
-    \draw[->] (A1.south east) -- (r2);
-    \draw[->] (r2) -- (A2);
-    \draw[->] (A2.south west) -- (c2);
-    \draw[->] (f2) -- (c2);
-    \draw[->] (xx) -- (A2.south east);
-    \draw[->] (f1) -- (Ff-tl);
-    \draw[->] (f2) -- (Ff-tr);
-    \draw[->] (xx) -- (Fx-t);
-    \draw[->, rounded corners=8pt] (Fx-b) -- (3.8,-3.0) -- (-1.2,-3.0) -- (-1.2,3.45) -- (Lx.south west);
-    \draw[->, rounded corners=8pt] (Ff-b) -- (1.3,-4.7) -- (-2.2,-4.7) -- (-2.2,4.65) -- (Lf.south west);
-    \end{tikzpicture}
-    \]
-    Il termine $A=(x)(y)x$ ha tre occorrenze libere, quindi $G^\circ(A)$ ha, oltre a $\rho$, le uscite di occorrenza $x$, $y$, $x$:
-    \[
-    \begin{tikzpicture}[sg, scale=0.75, transform shape]
-    \node[sgax] (ra) at (0,3.0) {};
-    \node[sgapp] (AA) at (0,2.0) {$@$};
-    \node[sgcut] (ca) at (-1.2,1.2) {};
-    \node[sgax] (xa) at (-1.2,0.3) {};
-    \node[sgax] (rb) at (1.6,1.2) {};
-    \node[sgapp] (AB) at (1.6,0.2) {$@$};
-    \node[sgcut] (cb) at (0.6,-0.6) {};
-    \node[sgax] (ya) at (0.6,-1.5) {};
-    \node[sgax] (xb) at (2.8,-0.6) {};
-    \draw[->] (ra) -- node[sglbl] {$\rho$} (0,4.2);
-    \draw[->] (ra) -- (AA);
-    \draw[->] (AA.south west) -- (ca);
-    \draw[->] (xa) -- (ca);
-    \draw[->] (AA.south east) -- (rb);
-    \draw[->] (rb) -- (AB);
-    \draw[->] (AB.south west) -- (cb);
-    \draw[->] (ya) -- (cb);
-    \draw[->] (xb) -- (AB.south east);
-    \draw[->] (xa) -- node[sglbl] {$x$} (-1.2,-0.9);
-    \draw[->] (ya) -- node[sglbl] {$y$} (0.6,-2.7);
-    \draw[->] (xb) -- node[sglbl] {$x$} (2.8,-1.8);
-    \end{tikzpicture}
-    \]
-    Il grafo $G((t)\delta)$ ha cinque ventagli: $\nabla_2$ per le due $f$ di $\underline{2}$, $\nabla_1$ per la $x$ di $\underline{2}$, $\nabla_3$ per le tre occorrenze di $x$ in $t$ (le due di $A$ e l'ultima), collegato al $\lambda$ più esterno, $\nabla_1$ con il nome $y$ e $\nabla_2$ per $\delta$. L'unico taglio che unisce $t$ e $\delta$ è quello in alto:
-    \[
-    \begin{tikzpicture}[sg, scale=0.6, transform shape]
-    % Radice e applicazione esterna (t)delta
-    \node[state] (T) at (5,15) {$T$};
-    \node[sgax] (r0) at (5,14) {};
-    \node[sgapp] (A0) at (5,13) {$@$};
-    \node[sgcut] (c0) at (3.4,12.2) {};
-    % Astrazione esterna di t
-    \node[sglam] (L1) at (3.4,11.2) {$\lambda$};
-    \node[sgax] (r1) at (4.2,10.2) {};
-    \node[sgapp] (A1) at (4.2,9.2) {$@$};
-    \node[sgcut] (c1) at (2.6,8.4) {};
-    \node[sgax] (x3) at (10.2,8.2) {};
-    % (2) A
-    \node[sgax] (r2) at (2.6,7.4) {};
-    \node[sgapp] (A2) at (2.6,6.4) {$@$};
-    \node[sgcut] (c2) at (0.4,5.8) {};
-    % numerale 2
-    \node[sglam] (Lf) at (0.4,4.8) {$\lambda$};
-    \node[sglam] (Lx) at (0.9,3.6) {$\lambda$};
-    \node[sgax] (rf1) at (1.7,2.6) {};
-    \node[sgapp] (Af1) at (1.7,1.6) {$@$};
-    \node[sgcut] (cf1) at (0.5,0.9) {};
-    \node[sgax] (f1) at (0.5,0.1) {};
-    \node[sgax] (rf2) at (3.0,0.9) {};
-    \node[sgapp] (Af2) at (3.0,-0.1) {$@$};
-    \node[sgcut] (cf2) at (2.1,-0.9) {};
-    \node[sgax] (f2) at (2.1,-1.7) {};
-    \node[sgax] (xx) at (3.8,-0.9) {};
-    \sgfan{Ff}{1.3}{-4.0}
-    \sgfan{Fx}{3.8}{-2.4}
-    % A = (x)(y)x
-    \node[sgax] (ra) at (6.0,6.6) {};
-    \node[sgapp] (AA) at (6.0,5.6) {$@$};
-    \node[sgcut] (ca) at (4.8,4.8) {};
-    \node[sgax] (xa) at (4.8,3.9) {};
-    \node[sgax] (rb) at (7.6,4.8) {};
-    \node[sgapp] (AB) at (7.6,3.8) {$@$};
-    \node[sgcut] (cb) at (6.6,3.0) {};
-    \node[sgax] (ya) at (6.6,2.1) {};
-    \node[sgax] (xb) at (8.8,3.0) {};
-    \sgfan{Fy}{6.6}{1.0}
-    \node[state] (Y) at (6.6,-0.1) {$y$};
-    \sgfan{F3}{8.4}{-1.8}
-    % delta
-    \node[sglam] (Ld) at (14.0,11.0) {$\lambda$};
-    \node[sgax] (pd) at (14.8,10.0) {};
-    \node[sgapp] (Ad) at (14.8,9.0) {$@$};
-    \node[sgcut] (cd) at (13.6,8.2) {};
-    \node[sgax] (d1) at (13.6,7.3) {};
-    \node[sgax] (d2) at (16.2,8.0) {};
-    \sgfan{Fd}{14.7}{5.8}
-    % Archi: parte alta
-    \draw[->] (r0) -- (T);
-    \draw[->] (r0) -- (A0);
-    \draw[->] (A0.south west) -- (c0);
-    \draw[->] (L1.north) -- (c0);
-    \draw[->] (Ld.north) -- (A0.south east);
-    \draw[->] (r1) -- (L1.south east);
-    \draw[->] (r1) -- (A1);
-    \draw[->] (A1.south west) -- (c1);
-    \draw[->] (r2) -- (c1);
-    \draw[->] (x3) -- (A1.south east);
-    \draw[->] (r2) -- (A2);
-    \draw[->] (A2.south west) -- (c2);
-    \draw[->] (Lf.north) -- (c2);
-    \draw[->] (ra) -- (A2.south east);
-    % Numerale 2
-    \draw[->] (Lx.north) -- (Lf.south east);
-    \draw[->] (rf1) -- (Lx.south east);
-    \draw[->] (rf1) -- (Af1);
-    \draw[->] (Af1.south west) -- (cf1);
-    \draw[->] (f1) -- (cf1);
-    \draw[->] (Af1.south east) -- (rf2);
-    \draw[->] (rf2) -- (Af2);
-    \draw[->] (Af2.south west) -- (cf2);
-    \draw[->] (f2) -- (cf2);
-    \draw[->] (xx) -- (Af2.south east);
-    \draw[->] (f1) -- (Ff-tl);
-    \draw[->] (f2) -- (Ff-tr);
-    \draw[->] (xx) -- (Fx-t);
-    \draw[->, rounded corners=8pt] (Fx-b) -- (3.8,-3.0) -- (-1.2,-3.0) -- (-1.2,3.45) -- (Lx.south west);
-    \draw[->, rounded corners=8pt] (Ff-b) -- (1.3,-4.7) -- (-2.2,-4.7) -- (-2.2,4.65) -- (Lf.south west);
-    % A
-    \draw[->] (ra) -- (AA);
-    \draw[->] (AA.south west) -- (ca);
-    \draw[->] (xa) -- (ca);
-    \draw[->] (AA.south east) -- (rb);
-    \draw[->] (rb) -- (AB);
-    \draw[->] (AB.south west) -- (cb);
-    \draw[->] (ya) -- (cb);
-    \draw[->] (xb) -- (AB.south east);
-    \draw[->] (ya) -- (Fy-t);
-    \draw[->] (Fy-b) -- (Y);
-    % Ventaglio a tre premesse delle x di t
-    \draw[->] (xa) -- (4.8,-1.0) -- (F3-tl);
-    \draw[->] (xb) -- (F3-t);
-    \draw[->] (x3) -- (10.2,-0.8) -- (F3-tr);
-    \draw[->, rounded corners=8pt] (F3-b) -- (8.4,-6.0) -- (-3.6,-6.0) -- (-3.6,11.05) -- (L1.south west);
-    % delta
-    \draw[->] (pd) -- (Ld.south east);
-    \draw[->] (pd) -- (Ad);
-    \draw[->] (Ad.south west) -- (cd);
-    \draw[->] (d1) -- (cd);
-    \draw[->] (d2) -- (Ad.south east);
-    \draw[->] (d1) -- (Fd-tl);
-    \draw[->] (d2) -- (Fd-tr);
-    \draw[->, rounded corners=8pt] (Fd-b) -- (14.7,4.6) -- (12.2,4.6) -- (12.2,10.85) -- (Ld.south west);
-    \end{tikzpicture}
-    \]
-
-    \item Riduciamo il grafo $G((t)\delta)$ applicando le regole di riscrittura. In ogni passaggio gli elementi nuovi o modificati sono in grassetto.
-
-\medskip
-\textbf{Passo 1.} Nel grafo iniziale ci sono due tagli che coinvolgono nodi duali ($@$ e $\lambda$): il taglio in alto, corrispondente al redesso $(t)\delta$, e il taglio interno al corpo di $t$, corrispondente al redesso $(\underline{2})A$. Applichiamo la regola di annichilazione su entrambi:
-\begin{itemize}
-    \item in alto, l'assioma della radice $T$ va in contatto con il corpo di $t$, mentre la $\lambda$ di $\delta$ va in contatto con il ventaglio $\nabla_3$ delle occorrenze di $x$ in $t$;
-    \item in basso, l'assioma di uscita di $(\underline{2})A$ va in contatto con il corpo $\lambda x(f)(f)x$ di $\underline{2}$, mentre la radice di $A$ va in contatto con il ventaglio $\nabla_2$ delle occorrenze di $f$ in $\underline{2}$.
-\end{itemize}
-\[
-\begin{tikzpicture}[sg, scale=0.6, transform shape]
-% Radice e assioma
-\node[state] (T) at (5,15) {$T$};
-\node[sgax] (r0) at (5,14) {};
-% Nuovi tagli dell'annichilazione in alto
-\node[sgcut, very thick] (cb0) at (4.2,12.2) {};
-\node[sgcut, very thick] (ca0) at (12.0,12.2) {};
-% Corpo di t
-\node[sgax] (r1) at (4.2,10.2) {};
-\node[sgapp] (A1) at (4.2,9.2) {$@$};
-\node[sgcut] (c1) at (2.6,8.4) {};
-\node[sgax] (x3) at (10.2,8.2) {};
-\node[sgax] (r2) at (2.6,7.4) {};
-% Nuovi tagli dell'annichilazione in basso
-\node[sgcut, very thick] (cb2) at (0.9,5.6) {};
-\node[sgcut, very thick] (ca2) at (4.5,6.4) {};
-% Interno di 2
-\node[sglam] (Lx) at (0.9,3.6) {$\lambda$};
-\node[sgax] (rf1) at (1.7,2.6) {};
-\node[sgapp] (Af1) at (1.7,1.6) {$@$};
-\node[sgcut] (cf1) at (0.5,0.9) {};
-\node[sgax] (f1) at (0.5,0.1) {};
-\node[sgax] (rf2) at (3.0,0.9) {};
-\node[sgapp] (Af2) at (3.0,-0.1) {$@$};
-\node[sgcut] (cf2) at (2.1,-0.9) {};
-\node[sgax] (f2) at (2.1,-1.7) {};
-\node[sgax] (xx) at (3.8,-0.9) {};
-\sgfan{Ff}{1.3}{-4.0}
-\sgfan{Fx}{3.8}{-2.4}
-% A = (x)(y)x
-\node[sgax] (ra) at (6.0,6.6) {};
-\node[sgapp] (AA) at (6.0,5.6) {$@$};
-\node[sgcut] (ca) at (4.8,4.8) {};
-\node[sgax] (xa) at (4.8,3.9) {};
-\node[sgax] (rb) at (7.6,4.8) {};
-\node[sgapp] (AB) at (7.6,3.8) {$@$};
-\node[sgcut] (cb) at (6.6,3.0) {};
-\node[sgax] (ya) at (6.6,2.1) {};
-\node[sgax] (xb) at (8.8,3.0) {};
-\sgfan{Fy}{6.6}{1.0}
-\node[state] (Y) at (6.6,-0.1) {$y$};
-\sgfan{F3}{8.4}{-1.8}
-% delta
-\node[sglam] (Ld) at (14.0,11.0) {$\lambda$};
-\node[sgax] (pd) at (14.8,10.0) {};
-\node[sgapp] (Ad) at (14.8,9.0) {$@$};
-\node[sgcut] (cd) at (13.6,8.2) {};
-\node[sgax] (d1) at (13.6,7.3) {};
-\node[sgax] (d2) at (16.2,8.0) {};
-\sgfan{Fd}{14.7}{5.8}
-% Archi
-\draw[->] (r0) -- (T);
-\draw[->, very thick] (r0) -- (cb0);
-\draw[->, very thick] (r1) -- (cb0);
-\draw[->, very thick] (Ld.north) -- (ca0);
-\draw[->, very thick, rounded corners=8pt] (F3-b) -- (8.4,-6.0) -- (-3.6,-6.0) -- (-3.6,12.2) -- (ca0);
-\draw[->] (r1) -- (A1);
-\draw[->] (A1.south west) -- (c1);
-\draw[->] (r2) -- (c1);
-\draw[->] (x3) -- (A1.south east);
-\draw[->, very thick] (r2) -- (cb2);
-\draw[->, very thick] (Lx.north) -- (cb2);
-\draw[->, very thick] (ra) -- (ca2);
-\draw[->, very thick, rounded corners=8pt] (Ff-b) -- (1.3,-4.7) -- (-2.2,-4.7) -- (-2.2,6.4) -- (ca2);
-% Resto del grafo
-\draw[->] (rf1) -- (Lx.south east);
-\draw[->] (rf1) -- (Af1);
-\draw[->] (Af1.south west) -- (cf1);
-\draw[->] (f1) -- (cf1);
-\draw[->] (Af1.south east) -- (rf2);
-\draw[->] (rf2) -- (Af2);
-\draw[->] (Af2.south west) -- (cf2);
-\draw[->] (f2) -- (cf2);
-\draw[->] (xx) -- (Af2.south east);
-\draw[->] (f1) -- (Ff-tl);
-\draw[->] (f2) -- (Ff-tr);
-\draw[->] (xx) -- (Fx-t);
-\draw[->, rounded corners=8pt] (Fx-b) -- (3.8,-3.0) -- (-1.2,-3.0) -- (-1.2,3.45) -- (Lx.south west);
-\draw[->] (ra) -- (AA);
-\draw[->] (AA.south west) -- (ca);
-\draw[->] (xa) -- (ca);
-\draw[->] (AA.south east) -- (rb);
-\draw[->] (rb) -- (AB);
-\draw[->] (AB.south west) -- (cb);
-\draw[->] (ya) -- (cb);
-\draw[->] (xb) -- (AB.south east);
-\draw[->] (ya) -- (Fy-t);
-\draw[->] (Fy-b) -- (Y);
-\draw[->] (xa) -- (4.8,-1.0) -- (F3-tl);
-\draw[->] (xb) -- (F3-t);
-\draw[->] (x3) -- (10.2,-0.8) -- (F3-tr);
-\draw[->] (pd) -- (Ld.south east);
-\draw[->] (pd) -- (Ad);
-\draw[->] (Ad.south west) -- (cd);
-\draw[->] (d1) -- (cd);
-\draw[->] (d2) -- (Ad.south east);
-\draw[->] (d1) -- (Fd-tl);
-\draw[->] (d2) -- (Fd-tr);
-\draw[->, rounded corners=8pt] (Fd-b) -- (14.7,4.6) -- (12.2,4.6) -- (12.2,10.85) -- (Ld.south west);
-\end{tikzpicture}
-\]
-
-\medskip
-\textbf{Passo 2.} Applichiamo la regola assioma-taglio sui tre tagli che coinvolgono un assioma:
-\begin{itemize}
-    \item il taglio in alto elimina l'assioma superiore del corpo di $t$ e collega direttamente l'assioma della radice $T$ alla premessa \texttt{root} di $@$;
-    \item il taglio intermedio elimina l'assioma sotto $@$ e mette in contatto l'uscita \texttt{fun} di $@$ con la $\lambda$ interna di $\underline{2}$;
-    \item il taglio tra la radice di $A$ e $\nabla_2$ elimina l'assioma superiore di $A$ e collega l'uscita di $\nabla_2$ direttamente alla premessa \texttt{root} della prima applicazione di $A$.
-\end{itemize}
-\[
-\begin{tikzpicture}[sg, scale=0.6, transform shape]
-% Radice
-\node[state] (T) at (4.2,14) {$T$};
-\node[sgax] (r0) at (4.2,13) {};
-\node[sgapp] (A1) at (4.2,9.2) {$@$};
-\node[sgcut, very thick] (c1) at (2.2,7.2) {};
-\node[sgax] (x3) at (10.2,8.2) {};
-\node[sgcut, very thick] (ca2) at (4.5,6.4) {};
-% Interno di 2
-\node[sglam] (Lx) at (0.9,3.6) {$\lambda$};
-\node[sgax] (rf1) at (1.7,2.6) {};
-\node[sgapp] (Af1) at (1.7,1.6) {$@$};
-\node[sgcut] (cf1) at (0.5,0.9) {};
-\node[sgax] (f1) at (0.5,0.1) {};
-\node[sgax] (rf2) at (3.0,0.9) {};
-\node[sgapp] (Af2) at (3.0,-0.1) {$@$};
-\node[sgcut] (cf2) at (2.1,-0.9) {};
-\node[sgax] (f2) at (2.1,-1.7) {};
-\node[sgax] (xx) at (3.8,-0.9) {};
-\sgfan{Ff}{1.3}{-4.0}
-\sgfan{Fx}{3.8}{-2.4}
-% A = (x)(y)x senza assioma superiore
-\node[sgapp] (AA) at (6.0,5.6) {$@$};
-\node[sgcut] (ca) at (4.8,4.8) {};
-\node[sgax] (xa) at (4.8,3.9) {};
-\node[sgax] (rb) at (7.6,4.8) {};
-\node[sgapp] (AB) at (7.6,3.8) {$@$};
-\node[sgcut] (cb) at (6.6,3.0) {};
-\node[sgax] (ya) at (6.6,2.1) {};
-\node[sgax] (xb) at (8.8,3.0) {};
-\sgfan{Fy}{6.6}{1.0}
-\node[state] (Y) at (6.6,-0.1) {$y$};
-\sgfan{F3}{8.4}{-1.8}
-% delta
-\node[sgcut] (ca0) at (12.0,12.2) {};
-\node[sglam] (Ld) at (14.0,11.0) {$\lambda$};
-\node[sgax] (pd) at (14.8,10.0) {};
-\node[sgapp] (Ad) at (14.8,9.0) {$@$};
-\node[sgcut] (cd) at (13.6,8.2) {};
-\node[sgax] (d1) at (13.6,7.3) {};
-\node[sgax] (d2) at (16.2,8.0) {};
-\sgfan{Fd}{14.7}{5.8}
-% Archi modificati in grassetto
-\draw[->] (r0) -- (T);
-\draw[->, very thick] (r0) -- (A1);
-\draw[->, very thick] (A1.south west) -- (c1);
-\draw[->, very thick] (Lx.north) -- (c1);
-\draw[->, very thick, rounded corners=8pt] (Ff-b) -- (1.3,-4.7) -- (-2.2,-4.7) -- (-2.2,6.4) -- (ca2);
-\draw[->, very thick] (ca2) -- (AA);
-% Resto degli archi
-\draw[->] (x3) -- (A1.south east);
-\draw[->] (Ld.north) -- (ca0);
-\draw[->, rounded corners=8pt] (F3-b) -- (8.4,-6.0) -- (-3.6,-6.0) -- (-3.6,12.2) -- (ca0);
-\draw[->] (rf1) -- (Lx.south east);
-\draw[->] (rf1) -- (Af1);
-\draw[->] (Af1.south west) -- (cf1);
-\draw[->] (f1) -- (cf1);
-\draw[->] (Af1.south east) -- (rf2);
-\draw[->] (rf2) -- (Af2);
-\draw[->] (Af2.south west) -- (cf2);
-\draw[->] (f2) -- (cf2);
-\draw[->] (xx) -- (Af2.south east);
-\draw[->] (f1) -- (Ff-tl);
-\draw[->] (f2) -- (Ff-tr);
-\draw[->] (xx) -- (Fx-t);
-\draw[->, rounded corners=8pt] (Fx-b) -- (3.8,-3.0) -- (-1.2,-3.0) -- (-1.2,3.45) -- (Lx.south west);
-\draw[->] (AA.south west) -- (ca);
-\draw[->] (xa) -- (ca);
-\draw[->] (AA.south east) -- (rb);
-\draw[->] (rb) -- (AB);
-\draw[->] (AB.south west) -- (cb);
-\draw[->] (ya) -- (cb);
-\draw[->] (xb) -- (AB.south east);
-\draw[->] (ya) -- (Fy-t);
-\draw[->] (Fy-b) -- (Y);
-\draw[->] (xa) -- (4.8,-1.0) -- (F3-tl);
-\draw[->] (xb) -- (F3-t);
-\draw[->] (x3) -- (10.2,-0.8) -- (F3-tr);
-\draw[->] (pd) -- (Ld.south east);
-\draw[->] (pd) -- (Ad);
-\draw[->] (Ad.south west) -- (cd);
-\draw[->] (d1) -- (cd);
-\draw[->] (d2) -- (Ad.south east);
-\draw[->] (d1) -- (Fd-tl);
-\draw[->] (d2) -- (Fd-tr);
-\draw[->, rounded corners=8pt] (Fd-b) -- (14.7,4.6) -- (12.2,4.6) -- (12.2,10.85) -- (Ld.south west);
-\end{tikzpicture}
-\]
-
-\medskip
-\textbf{Passo 3.} Eseguiamo l'annichilazione sul redesso interno (corrispondente a $(\lambda w(A)(A)w)x$), seguita dalla regola assioma-taglio sui due assiomi coinvolti (l'assioma di $x_3$ e l'assioma interno a $\underline{2}$). L'assioma della radice $T$ raggiunge direttamente il primo $@$ di $\underline{2}$, mentre $x_3$ si collega al ventaglio $\nabla_1$ di $\underline{2}$.
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[sg, scale=0.65, transform shape]
-% Radice e spina dorsale di 2
-\node[state] (T) at (2.0,11.5) {$T$};
-\node[sgax] (r0) at (2.0,10.5) {};
-\node[sgapp] (Af1) at (2.0,9.3) {$@$};
-\node[sgcut] (cf1) at (0.6,8.3) {};
-\node[sgax] (f1) at (0.6,7.3) {};
-\node[sgax] (rf2) at (3.6,8.3) {};
-\node[sgapp] (Af2) at (3.6,7.3) {$@$};
-\node[sgcut] (cf2) at (2.4,6.3) {};
-\node[sgax] (f2) at (2.4,5.3) {};
-\node[sgax] (xx) at (5.0,6.3) {};
-
-\sgfan{Ff}{1.5}{3.6}
-\sgfan{Fx}{5.0}{4.8}
-\node[sgax] (x3) at (8.5,4.8) {};
-
-% Blocco A = (x)(y)x
-\node[sgcut] (ca2) at (3.5,1.8) {};
-\node[sgapp] (AA) at (3.5,0.6) {$@$};
-\node[sgcut] (ca) at (2.0,-0.4) {};
-\node[sgax] (xa) at (2.0,-1.4) {};
-\node[sgax] (rb) at (5.2,-0.4) {};
-\node[sgapp] (AB) at (5.2,-1.4) {$@$};
-\node[sgcut] (cb) at (4.0,-2.4) {};
-\node[sgax] (ya) at (4.0,-3.4) {};
-\node[sgax] (xb) at (6.5,-2.4) {};
-\sgfan{Fy}{4.0}{-4.6}
-\node[state] (Y) at (4.0,-5.8) {$y$};
-
-% Ventaglio delle 3 occorrenze di x
-\sgfan{F3}{6.5}{-6.8}
-
-% Blocco delta (a destra, ordinato)
-\node[sgcut] (ca0) at (11.5,10.5) {};
-\node[sglam] (Ld) at (13.0,9.3) {$\lambda$};
-\node[sgax] (pd) at (14.0,8.2) {};
-\node[sgapp] (Ad) at (14.0,7.2) {$@$};
-\node[sgcut] (cd) at (12.8,6.2) {};
-\node[sgax] (d1) at (12.8,5.2) {};
-\node[sgax] (d2) at (15.4,6.0) {};
-\sgfan{Fd}{14.0}{3.6}
-
-% Archi nuovi/modificati in grassetto
-\draw[->, very thick] (r0) -- (Af1);
-\draw[->, very thick, rounded corners=8pt] (Fx-b) -- (5.0,4.0) -- (8.5,4.0) -- (x3);
-
-% Archi spina dorsale 2
-\draw[->] (r0) -- (T);
-\draw[->] (Af1.south west) -- (cf1);
-\draw[->] (f1) -- (cf1);
-\draw[->] (Af1.south east) -- (rf2);
-\draw[->] (rf2) -- (Af2);
-\draw[->] (Af2.south west) -- (cf2);
-\draw[->] (f2) -- (cf2);
-\draw[->] (xx) -- (Af2.south east);
-\draw[->] (f1) -- (Ff-tl);
-\draw[->] (f2) -- (Ff-tr);
-\draw[->] (xx) -- (Fx-t);
-
-% Collegamento Ff -> A
-\draw[->, rounded corners=8pt] (Ff-b) -- (1.5,2.7) -- (3.5,2.7) -- (ca2);
-\draw[->] (ca2) -- (AA);
-
-% Archi interni ad A
-\draw[->] (AA.south west) -- (ca);
-\draw[->] (xa) -- (ca);
-\draw[->] (AA.south east) -- (rb);
-\draw[->] (rb) -- (AB);
-\draw[->] (AB.south west) -- (cb);
-\draw[->] (ya) -- (cb);
-\draw[->] (xb) -- (AB.south east);
-\draw[->] (ya) -- (Fy-t);
-\draw[->] (Fy-b) -- (Y);
-
-% Collegamenti al ventaglio F3
-\draw[->, rounded corners=8pt] (xa) -- (2.0,-6.0) -- (F3-tl);
-\draw[->] (xb) -- (F3-t);
-\draw[->, rounded corners=8pt] (x3) -- (8.5,-6.0) -- (F3-tr);
-\draw[->, rounded corners=8pt] (F3-b) -- (6.5,-7.6) -- (-0.8,-7.6) -- (-0.8,10.5) -- (ca0);
-
-% Archi interni a delta
-\draw[->] (Ld.north) -- (ca0);
-\draw[->] (pd) -- (Ld.south east);
-\draw[->] (pd) -- (Ad);
-\draw[->] (Ad.south west) -- (cd);
-\draw[->] (d1) -- (cd);
-\draw[->] (d2) -- (Ad.south east);
-\draw[->] (d1) -- (Fd-tl);
-\draw[->] (d2) -- (Fd-tr);
-\draw[->, rounded corners=8pt] (Fd-b) -- (14.0,2.6) -- (11.6,2.6) -- (11.6,9.1) -- (Ld.south west);
-\end{tikzpicture}
-\caption{Passo 3: annichilazione del redesso interno e riduzione assioma-taglio.}
-\end{figure}
-
-\medskip
-\textbf{Passo 4.} Il taglio tra la radice di $A$ e il ventaglio $\nabla_2$ (con $n=2$ premesse) unisce il ventaglio a un'applicazione $@$ (con $m=2$ premesse: \texttt{root} e \texttt{arg}). Poiché non sono duali, applichiamo la regola di commutazione: si creano $2$ copie di $@$ (una per ciascun ramo di $\underline{2}$), $2$ copie di $\nabla_2$ e $4$ assiomi. Eliminando i tagli con gli assiomi di $f_1, f_2$ e della radice di $A$, le due copie di $A$ (poste affiancate in parallelo) si inseriscono direttamente al posto di $f_1$ e $f_2$, duplicando il ventaglio di $y$ e portando a $5$ le occorrenze di $x$.
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[sg, scale=0.65, transform shape]
-% Radice e spina dorsale di 2
-\node[state] (T) at (3.5,11.5) {$T$};
-\node[sgax] (r0) at (3.5,10.5) {};
-\node[sgapp] (Af1) at (3.5,9.3) {$@$};
-\node[sgax] (rf2) at (6.0,8.3) {};
-\node[sgapp] (Af2) at (6.0,7.3) {$@$};
-\node[sgax] (xx) at (8.5,6.2) {};
-\sgfan{Fx}{8.5}{5.0}
-\node[sgax] (x3) at (10.2,5.0) {};
-
-% Prima copia di A (a sinistra)
-\node[sgapp, very thick] (AA1) at (0.5,6.2) {$@$};
-\node[sgcut, very thick] (ca1) at (-0.8,5.2) {};
-\node[sgax, very thick] (xa1) at (-0.8,4.2) {};
-\node[sgax, very thick] (rb1) at (1.8,5.2) {};
-\node[sgapp, very thick] (AB1) at (1.8,4.2) {$@$};
-\node[sgcut, very thick] (cb1) at (0.8,3.2) {};
-\node[sgax, very thick] (ya1) at (0.8,2.2) {};
-\node[sgax, very thick] (xb1) at (3.0,3.2) {};
-
-% Seconda copia di A (al centro)
-\node[sgapp, very thick] (AA2) at (5.2,5.2) {$@$};
-\node[sgcut, very thick] (ca2) at (4.0,4.2) {};
-\node[sgax, very thick] (xa2) at (4.0,3.2) {};
-\node[sgax, very thick] (rb2) at (6.5,4.2) {};
-\node[sgapp, very thick] (AB2) at (6.5,3.2) {$@$};
-\node[sgcut, very thick] (cb2) at (5.5,2.2) {};
-\node[sgax, very thick] (ya2) at (5.5,1.2) {};
-\node[sgax, very thick] (xb2) at (7.6,2.2) {};
-
-% Ventaglio delle y duplicato
-\sgfan[very thick]{Fy}{3.0}{0.0}
-\node[state] (Y) at (3.0,-1.2) {$y$};
-
-% Ventaglio delle 5 occorrenze di x
-\sgfan[very thick]{F5}{6.5}{-2.4}
-
-% Blocco delta (a destra)
-\node[sgcut] (ca0) at (12.5,10.5) {};
-\node[sglam] (Ld) at (14.0,9.3) {$\lambda$};
-\node[sgax] (pd) at (15.0,8.2) {};
-\node[sgapp] (Ad) at (15.0,7.2) {$@$};
-\node[sgcut] (cd) at (13.8,6.2) {};
-\node[sgax] (d1) at (13.8,5.2) {};
-\node[sgax] (d2) at (16.4,6.0) {};
-\sgfan{Fd}{15.0}{3.6}
-
-% Archi principali
-\draw[->] (r0) -- (T);
-\draw[->] (r0) -- (Af1);
-\draw[->, very thick, rounded corners=6pt] (AA1.north) -- (0.5,8.0) -- (Af1.south west);
-\draw[->] (Af1.south east) -- (rf2);
-\draw[->] (rf2) -- (Af2);
-\draw[->, very thick] (AA2.north) -- (Af2.south west);
-\draw[->] (xx) -- (Af2.south east);
-\draw[->] (xx) -- (Fx-t);
-\draw[->, rounded corners=6pt] (Fx-b) -- (8.5,4.3) -- (10.2,4.3) -- (x3);
-
-% Archi copia 1 di A
-\draw[->, very thick] (AA1.south west) -- (ca1);
-\draw[->, very thick] (xa1) -- (ca1);
-\draw[->, very thick] (AA1.south east) -- (rb1);
-\draw[->, very thick] (rb1) -- (AB1);
-\draw[->, very thick] (AB1.south west) -- (cb1);
-\draw[->, very thick] (ya1) -- (cb1);
-\draw[->, very thick] (xb1) -- (AB1.south east);
-
-% Archi copia 2 di A
-\draw[->, very thick] (AA2.south west) -- (ca2);
-\draw[->, very thick] (xa2) -- (ca2);
-\draw[->, very thick] (AA2.south east) -- (rb2);
-\draw[->, very thick] (rb2) -- (AB2);
-\draw[->, very thick] (AB2.south west) -- (cb2);
-\draw[->, very thick] (ya2) -- (cb2);
-\draw[->, very thick] (xb2) -- (AB2.south east);
-
-% Collegamenti ordinati a Fy
-\draw[->, very thick, rounded corners=6pt] (ya1) -- (0.8,0.8) -- (Fy-tl);
-\draw[->, very thick, rounded corners=6pt] (ya2) -- (5.5,0.6) -- (Fy-tr);
-\draw[->] (Fy-b) -- (Y);
-
-% Collegamenti ordinati a F5 (5 occorrenze di x)
-\draw[->, very thick, rounded corners=6pt] (xa1) -- (-0.8,-1.6) -- (F5-tl);
-\draw[->, very thick, rounded corners=6pt] (xb1) -- (3.0,-1.8) -- (F5-tl);
-\draw[->, very thick, rounded corners=6pt] (xa2) -- (4.0,-1.6) -- (F5-t);
-\draw[->, very thick, rounded corners=6pt] (xb2) -- (7.6,-1.6) -- (F5-tr);
-\draw[->, very thick, rounded corners=6pt] (x3) -- (10.2,-1.8) -- (F5-tr);
-\draw[->, rounded corners=8pt] (F5-b) -- (6.5,-3.3) -- (-1.8,-3.3) -- (-1.8,10.5) -- (ca0);
-
-% Archi interni a delta
-\draw[->] (Ld.north) -- (ca0);
-\draw[->] (pd) -- (Ld.south east);
-\draw[->] (pd) -- (Ad);
-\draw[->] (Ad.south west) -- (cd);
-\draw[->] (d1) -- (cd);
-\draw[->] (d2) -- (Ad.south east);
-\draw[->] (d1) -- (Fd-tl);
-\draw[->] (d2) -- (Fd-tr);
-\draw[->, rounded corners=8pt] (Fd-b) -- (15.0,2.6) -- (12.6,2.6) -- (12.6,9.1) -- (Ld.south west);
-\end{tikzpicture}
-\caption{Passo 4: commutazione tra il ventaglio $\nabla_2$ e l'applicazione di $A$, con duplicazione di $A$.}
-\end{figure}
-
-\medskip
-\textbf{Passo 5.} Resta il taglio tra la $\lambda$ di $\delta$ e il ventaglio delle $5$ occorrenze di $x$. Applicando la commutazione si creano $5$ copie di $\delta$: nelle due occorrenze di testa delle copie di $A$, ciascuna copia di $\delta$ incontra un'applicazione $@$, attivando i due redessi $(\delta)(y)\delta$. Eseguendo l'annichilazione su questi due redessi e i successivi passi assioma-taglio, ciascuna delle due copie di $\delta$ in testa duplica il proprio argomento $(y)\delta$ tramite il ventaglio $\nabla_2$ interno a $\delta$. Si ottiene infine il grafo in forma normale (privo di tagli tra nodi duali), in cui i due sottoblocchi identici $\big((y)\delta\big)(y)\delta$ sono disposti simmetricamente e le $5$ occorrenze finali di $\delta$ restano condivise da un unico blocco.
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[sg, scale=0.62, transform shape]
-% Radice e spina dorsale esterna
-\node[state] (T) at (4.5,11.5) {$T$};
-\node[sgax] (r0) at (4.5,10.5) {};
-\node[sgapp] (Af1) at (4.5,9.3) {$@$};
-\node[sgax] (rf2) at (7.0,8.3) {};
-\node[sgapp] (Af2) at (7.0,7.3) {$@$};
-
-% Primo sottoblocco ((y)delta)((y)delta) a sinistra
-\node[sgapp, very thick] (B1) at (1.5,6.8) {$@$};
-\node[sgax, very thick] (y1a) at (0.0,5.5) {};
-\node[sgax, very thick] (rb1) at (3.0,5.8) {};
-\node[sgapp, very thick] (C1) at (3.0,4.8) {$@$};
-\node[sgax, very thick] (y1b) at (1.8,3.6) {};
-
-% Secondo sottoblocco ((y)delta)((y)delta) al centro
-\node[sgapp, very thick] (B2) at (6.5,5.5) {$@$};
-\node[sgax, very thick] (y2a) at (5.0,4.2) {};
-\node[sgax, very thick] (rb2) at (8.0,4.5) {};
-\node[sgapp, very thick] (C2) at (8.0,3.5) {$@$};
-\node[sgax, very thick] (y2b) at (6.8,2.3) {};
-
-% Ventaglio delle 4 occorrenze di y
-\sgfan[very thick]{Fy}{3.5}{0.2}
-\node[state] (Y) at (3.5,-1.0) {$y$};
-
-% Ventaglio delle 5 occorrenze condivise di delta
-\sgfan[very thick]{Fd5}{9.5}{0.2}
-
-% Unico blocco condiviso per delta = \x.(x)x (a destra)
-\node[sglam] (Ld) at (13.5,6.5) {$\lambda$};
-\node[sgax] (pd) at (14.5,5.4) {};
-\node[sgapp] (Ad) at (14.5,4.4) {$@$};
-\node[sgcut] (cd) at (13.3,3.4) {};
-\node[sgax] (d1) at (13.3,2.4) {};
-\node[sgax] (d2) at (15.9,3.2) {};
-\sgfan{Fd}{14.5}{0.8}
-
-% Archi spina dorsale
-\draw[->] (r0) -- (T);
-\draw[->] (r0) -- (Af1);
-\draw[->, rounded corners=6pt] (B1.north) -- (1.5,8.2) -- (Af1.south west);
-\draw[->] (Af1.south east) -- (rf2);
-\draw[->] (rf2) -- (Af2);
-\draw[->] (B2.north) -- (Af2.south west);
-
-% Archi primo sottoblocco
-\draw[->, very thick] (y1a) -- (B1.south west);
-\draw[->, very thick] (B1.south east) -- (rb1);
-\draw[->, very thick] (rb1) -- (C1);
-\draw[->, very thick] (y1b) -- (C1.south west);
-
-% Archi secondo sottoblocco
-\draw[->, very thick] (y2a) -- (B2.south west);
-\draw[->, very thick] (B2.south east) -- (rb2);
-\draw[->, very thick] (rb2) -- (C2);
-\draw[->, very thick] (y2b) -- (C2.south west);
-
-% Collegamenti ordinati al ventaglio Fy (4 occorrenze di y)
-\draw[->, very thick, rounded corners=6pt] (y1a) -- (0.0,1.4) -- (Fy-tl);
-\draw[->, very thick, rounded corners=6pt] (y1b) -- (1.8,1.0) -- (Fy-tl);
-\draw[->, very thick, rounded corners=6pt] (y2a) -- (5.0,1.0) -- (Fy-tr);
-\draw[->, very thick, rounded corners=6pt] (y2b) -- (6.8,1.2) -- (Fy-tr);
-\draw[->] (Fy-b) -- (Y);
-
-% Collegamenti ordinati al ventaglio Fd5 (5 occorrenze di delta)
-\draw[->, very thick, rounded corners=6pt] (C1.south east) -- (4.2,3.4) -- (4.2,1.6) -- (Fd5-tl);
-\draw[->, very thick, rounded corners=6pt] (B1.south east) -- (4.6,5.8) -- (4.6,1.8) -- (Fd5-tl);
-\draw[->, very thick, rounded corners=6pt] (C2.south east) -- (9.2,2.4) -- (Fd5-t);
-\draw[->, very thick, rounded corners=6pt] (B2.south east) -- (9.6,4.5) -- (Fd5-tr);
-\draw[->, very thick, rounded corners=6pt] (Af2.south east) -- (10.2,6.2) -- (10.2,1.6) -- (Fd5-tr);
-
-% Collegamento dal ventaglio Fd5 alla radice di delta
-\draw[->, very thick, rounded corners=8pt] (Fd5-b) -- (9.5,-0.8) -- (11.5,-0.8) -- (11.5,7.4) -- (13.5,7.4) -- (Ld.north);
-
-% Archi interni a delta
-\draw[->] (pd) -- (Ld.south east);
-\draw[->] (pd) -- (Ad);
-\draw[->] (Ad.south west) -- (cd);
-\draw[->] (d1) -- (cd);
-\draw[->] (d2) -- (Ad.south east);
-\draw[->] (d1) -- (Fd-tl);
-\draw[->] (d2) -- (Fd-tr);
-\draw[->, rounded corners=8pt] (Fd-b) -- (14.5,-0.2) -- (12.1,-0.2) -- (12.1,6.3) -- (Ld.south west);
-\end{tikzpicture}
-\caption{Passo 5: grafo in forma normale di $(t)\delta$ con condivisione del termine $\delta$.}
-\end{figure}
-\emph{Osservazione:} nel grafo finale l'astrazione $\delta=\lambda x(x)x$ resta condivisa tramite un unico sottografo collegato al ventaglio $\nabla_5$ delle sue $5$ occorrenze nel termine normale $\big[\big((y)\delta\big)(y)\delta\big]\big[\big((y)\delta\big)(y)\delta\big]\delta$, evitando di doverla duplicare cinque volte.
-\end{enumerate}
-\end{sol}
-\newpage
-
-
 
 \begin{ex}
 Codifichiamo le stringhe binarie nel $\lambda$-calcolo. Per una stringa binaria $(b_{n-1}\dots b_0)_2$, che rappresenta un numero $x$, poniamo
@@ -938,26 +178,6 @@ Siano $\mathsf{true}:=\lambda x\,\lambda y\,x$ e $\mathsf{false}:=\lambda x\,\la
 \end{sol}
 
 \newpage 
-
-\begin{ex}
-Una coppia $\langle a,b\rangle$ è codificata dal termine
-$\langle a,b\rangle:=\lambda p.((p)a)b$, mentre il numerale di Church $\underline{n}$ è
-$\underline{n}:=\lambda f\lambda z.(f)^n z$, dove
-$(f)^n z$ è definito per ricorsione su $n$ ponendo
-$(f)^0z:=z$ e $(f)^{n+1}z:=(f)((f)^nz)$.
-Trovare dei $\lambda$-termini che rappresentino:
-\begin{enumerate}
-\item il successore $\underline{\mathrm{succ}}$, cioè tale che $(\underline{\mathrm{succ}})\,\underline{n}\twoheadrightarrow_\beta\underline{n+1}$;
-\item le proiezioni sulla prima e sulla seconda componente di una coppia, $\underline{\mathrm{True}}$ e $\underline{\mathrm{False}}$;
-\item il predecessore $\underline{\mathrm{pred}}$, cioè tale che $(\underline{\mathrm{pred}})\,\underline{n}\twoheadrightarrow_\beta\underline{n-1}$ per $n\geq1$ e $(\underline{\mathrm{pred}})\,\underline{0}\twoheadrightarrow_\beta\underline{0}$;
-\item la funzione potenza, cioè tale che $(\underline{n})\,\underline{m}\twoheadrightarrow_\beta\underline{m^n}$;
-\item la funzione esponenziale $\underline{\exp}$, cioè tale che $(\underline{\exp})\,\underline{n}\twoheadrightarrow_\beta\underline{2^n}$;
-\item come si comportano $\underline{\mathrm{False}}$ e $\underline{\mathrm{True}}$ applicati a un termine $M$ qualsiasi, cioè mostrare che $(\underline{\mathrm{False}})\,M\twoheadrightarrow_\beta\mathrm{Id}$ e $(\underline{\mathrm{True}})\,M\twoheadrightarrow_\beta C_M$, dove $\mathrm{Id}:=\lambda y.y$ e $C_M:=\lambda y.M$;
-\item il test di uguaglianza a zero $\underline{\mathrm{iszero}}$, cioè tale che $(\underline{\mathrm{iszero}})\,\underline{0}\twoheadrightarrow_\beta\underline{\mathrm{True}}$ e $(\underline{\mathrm{iszero}})\,\underline{n}\twoheadrightarrow_\beta\underline{\mathrm{False}}$ per $n\neq0$;
-\item il prodotto per $2$, cioè un termine $\underline{M_2}$ tale che $(\underline{M_2})\,\underline{k}\twoheadrightarrow_\beta\underline{2k}$;
-\item il prodotto di due interi presi in input come coppia, cioè un termine $\underline{\mathrm{mult}}$ tale che $(\underline{\mathrm{mult}})\,\langle\underline{a},\underline{b}\rangle\twoheadrightarrow_\beta\underline{ab}$.
-\end{enumerate}
-\end{ex}
 
 \begin{ex}
 Una coppia $\langle a,b\rangle$ è codificata dal termine
@@ -1198,3 +418,202 @@ Per $k=a$ otteniamo
 \]
 \end{enumerate}
 \end{sol}
+
+\newpage
+
+\begin{ex}
+Trovare un termine chiuso $M$ tale che, per ogni coppia di termini $u,v$,
+\[
+(\langle M,u\rangle)\langle M,v\rangle\to_\beta T,
+\]
+dove $T$ è, rispettivamente:
+\ 
+\begin{enumerate}
+\item $\langle M,u\rangle$;
+\item $\langle M,(u)v\rangle$;
+\item $\langle M,(v)u\rangle$;
+\item $\langle M,(N)u\rangle$, dove $N$ è un termine chiuso fissato (ad esempio il successore).
+\end{enumerate}
+\end{ex}
+
+\begin{sol}
+Per ogni $M$ si ha
+\[
+(\langle M,u\rangle)\langle M,v\rangle\to_\beta(((M)M)v)u,
+\]
+quindi basta scegliere $M$ in modo che $(((M)M)v)u$ si riduca al termine desiderato. In tutti i casi $M$ è chiuso, per cui la sostituzione di $M$ al posto di $a$ non cattura nessuna variabile.
+\ 
+\begin{enumerate}
+\item Poniamo $M:=\lambda a\lambda b\lambda c\,\langle a,c\rangle$. Allora
+\[
+(((M)M)v)u
+\to_\beta((\lambda b\lambda c\,\langle M,c\rangle)v)u
+\to_\beta(\lambda c\,\langle M,c\rangle)u
+\to_\beta\langle M,u\rangle.
+\]
+\item Poniamo $M:=\lambda a\lambda b\lambda c\,\langle a,(c)b\rangle$. Allora
+\[
+(((M)M)v)u
+\to_\beta((\lambda b\lambda c\,\langle M,(c)b\rangle)v)u
+\to_\beta(\lambda c\,\langle M,(c)v\rangle)u
+\to_\beta\langle M,(u)v\rangle.
+\]
+\item Poniamo $M:=\lambda a\lambda b\lambda c\,\langle a,(b)c\rangle$. Allora
+\[
+(((M)M)v)u
+\to_\beta((\lambda b\lambda c\,\langle M,(b)c\rangle)v)u
+\to_\beta(\lambda c\,\langle M,(v)c\rangle)u
+\to_\beta\langle M,(v)u\rangle.
+\]
+\item Poniamo $M:=\lambda a\lambda b\lambda c\,\langle a,(N)c\rangle$. Allora
+\[
+(((M)M)v)u
+\to_\beta((\lambda b\lambda c\,\langle M,(N)c\rangle)v)u
+\to_\beta(\lambda c\,\langle M,(N)c\rangle)u
+\to_\beta\langle M,(N)u\rangle.
+\]
+Qui $M$ è chiuso perché lo è $N$.
+\end{enumerate}
+\end{sol}
+
+
+\newpage
+
+\begin{ex}
+Costruire un termine $T$ tale che, per ogni parola $w\in\{0,1\}^*$,
+\[
+(T)[w]\to_\beta
+\begin{cases}
+\mathtt{True} & \text{se } w=\varepsilon,\\
+\mathtt{False} & \text{se } w\neq\varepsilon.
+\end{cases}
+\]
+\end{ex}
+
+\begin{sol}
+Sia $M:=\lambda a\lambda b\lambda c\,\langle a,(b)c\rangle$, il termine dell'esercizio~1(3).
+\ 
+\begin{enumerate}
+\item Siano $\mathtt{step}_0,\mathtt{step}_1,\mathtt{base}$ termini qualsiasi e sia $w=b_1\cdots b_n$. Mostriamo che
+\[
+(((([w])\langle M,\mathtt{step}_0\rangle)\langle M,\mathtt{step}_1\rangle)\langle M,\mathtt{base}\rangle)
+\to_\beta
+\langle M,(\mathtt{step}_{b_n})(\cdots(\mathtt{step}_{b_1})\mathtt{base}\cdots)\rangle.
+\]
+Sostituendo $x_0,x_1,z$ con $\langle M,\mathtt{step}_0\rangle,\langle M,\mathtt{step}_1\rangle,\langle M,\mathtt{base}\rangle$ si ottiene
+\[
+(\cdots((\langle M,\mathtt{base}\rangle)\langle M,\mathtt{step}_{b_1}\rangle)\cdots)\langle M,\mathtt{step}_{b_n}\rangle.
+\]
+Per induzione su $k$, dopo le prime $k$ applicazioni si ottiene $\langle M,u_k\rangle$, con $u_0:=\mathtt{base}$ e $u_k:=(\mathtt{step}_{b_k})u_{k-1}$. Infatti, per l'esercizio~1(3),
+\[
+(\langle M,u_{k-1}\rangle)\langle M,\mathtt{step}_{b_k}\rangle
+\to_\beta\langle M,(\mathtt{step}_{b_k})u_{k-1}\rangle=\langle M,u_k\rangle.
+\]
+\item Scegliamo
+\[
+\mathtt{base}:=\mathtt{True},
+\qquad
+\mathtt{step}_0:=\lambda d\,\mathtt{False},
+\qquad
+\mathtt{step}_1:=\lambda d\,\mathtt{False},
+\]
+e definiamo
+\[
+T:=\lambda s\,(((((s)\langle M,\mathtt{step}_0\rangle)\langle M,\mathtt{step}_1\rangle)\langle M,\mathtt{base}\rangle)\mathtt{False}).
+\]
+Per il punto precedente, $(T)[w]\to_\beta(\langle M,u_n\rangle)\mathtt{False}\to_\beta u_n$.
+\ 
+\begin{enumerate}
+\item Se $w=\varepsilon$, allora $u_0=\mathtt{base}=\mathtt{True}$.
+\item Se $w\neq\varepsilon$, allora $u_n=(\mathtt{step}_{b_n})u_{n-1}=(\lambda d\,\mathtt{False})u_{n-1}\to_\beta\mathtt{False}$.
+\end{enumerate}
+\end{enumerate}
+\end{sol}
+
+
+\newpage
+
+\begin{ex}
+Sia $g$ un termine che, applicato a due booleani, restituisce un booleano; scriviamo $g(b,y):=((g)b)y$. Una lista di booleani $[b_1\cdots b_n]$ è codificata come la parola binaria corrispondente, con $\mathtt{True}\leftrightarrow1$ e $\mathtt{False}\leftrightarrow0$.
+
+Costruire un termine $F$ (``fold'') tale che, per ogni $g$ come sopra, ogni booleano $x$ e ogni lista $[b_1\cdots b_n]$,
+\[
+(((F)g)x)[b_1\cdots b_n]\to_\beta
+[g(b_1,x),\;g(b_2,g(b_1,x)),\;\ldots,\;g(b_n,g(b_{n-1},\ldots g(b_1,x)\ldots))].
+\]
+\end{ex}
+
+\begin{sol}
+Sia $M:=\lambda a\lambda b\lambda c\,\langle a,(b)c\rangle$ come nell'esercizio~2. L'idea è di tenere come accumulatore una coppia $\langle \text{valore precedente},\text{lista dei valori finora calcolati}\rangle$ e di aggiornarla a ogni lettura di un bit.
+\ 
+\begin{enumerate}
+\item Serve un termine $A$ che aggiunge un booleano in coda a una lista:
+\[
+((A)b)[b_1\cdots b_n]\to_\beta[b_1\cdots b_n\,b].
+\]
+Basta porre
+\[
+A:=\lambda b\lambda w\lambda x_0\lambda x_1\lambda z\,((((w)x_0)x_1)z)(((b)x_1)x_0).
+\]
+Infatti $(((w)x_0)x_1)z\to_\beta(\cdots((z)x_{b_1})\cdots)x_{b_n}$, mentre $(((b)x_1)x_0)$ si riduce a $x_1$ se $b=\mathtt{True}$ e a $x_0$ se $b=\mathtt{False}$.
+\item Definiamo
+\[
+\mathtt{base}:=\langle x,[\varepsilon]\rangle,
+\]
+e, per $i\in\{0,1\}$, posto $B_0:=\mathtt{False}$ e $B_1:=\mathtt{True}$,
+\[
+\mathtt{step}_i:=\lambda c\,\Big\langle((g)B_i)((c)\mathtt{True}),\;((A)(((g)B_i)((c)\mathtt{True})))((c)\mathtt{False})\Big\rangle.
+\]
+Qui $(c)\mathtt{True}$ è il valore precedente e $(c)\mathtt{False}$ è la lista precedente.
+\item Poniamo
+\[
+P:=(((s)\langle M,\mathtt{step}_0\rangle)\langle M,\mathtt{step}_1\rangle)\langle M,\mathtt{base}\rangle,
+\qquad
+F:=\lambda g\lambda x\lambda s\,((P)\mathtt{False})\mathtt{False}.
+\]
+\item Verifica. Sia $[b_1\cdots b_n]$ la lista data. Per l'esercizio~2, con $s:=[b_1\cdots b_n]$,
+\[
+P\to_\beta\langle M,(\mathtt{step}_{b_n})(\cdots(\mathtt{step}_{b_1})\mathtt{base}\cdots)\rangle,
+\]
+e quindi $(P)\mathtt{False}\to_\beta(\mathtt{step}_{b_n})(\cdots(\mathtt{step}_{b_1})\mathtt{base}\cdots)$.
+Poniamo $v_0:=x$ e $v_k:=g(b_k,v_{k-1})$. Mostriamo per induzione su $k$ che
+\[
+(\mathtt{step}_{b_k})(\cdots(\mathtt{step}_{b_1})\mathtt{base}\cdots)\to_\beta\langle v_k,[v_1\cdots v_k]\rangle.
+\]
+Per $k=0$ è la definizione di $\mathtt{base}$. Per il passo induttivo, se il termine al passo $k-1$ si riduce a $\langle v_{k-1},[v_1\cdots v_{k-1}]\rangle$, allora
+\[
+(\mathtt{step}_{b_k})\langle v_{k-1},[v_1\cdots v_{k-1}]\rangle
+\to_\beta\Big\langle g(b_k,v_{k-1}),\;((A)\,g(b_k,v_{k-1}))[v_1\cdots v_{k-1}]\Big\rangle
+\to_\beta\langle v_k,[v_1\cdots v_k]\rangle.
+\]
+Poiché $g$ restituisce booleani, ogni $v_j$ si riduce a $\mathtt{True}$ o a $\mathtt{False}$, e l'ultima riduzione segue dalla proprietà di $A$.
+
+Per $k=n$ si ottiene $\langle v_n,[v_1\cdots v_n]\rangle$, e applicando ancora $\mathtt{False}$ si estrae la seconda componente:
+\[
+(((F)g)x)[b_1\cdots b_n]\to_\beta[v_1\cdots v_n],
+\]
+che è la lista richiesta.
+\end{enumerate}
+Ad esempio, per la lista $[0111]$ i primi due passi sono, scrivendo $g(0,x):=((g)\mathtt{False})x$,
+\[
+(\mathtt{step}_0)\,\mathtt{base}\to_\beta\langle g(0,x),[g(0,x)]\rangle,
+\]
+\[
+(\mathtt{step}_1)(\mathtt{step}_0)\,\mathtt{base}\to_\beta\langle g(1,g(0,x)),[g(0,x),\,g(1,g(0,x))]\rangle,
+\]
+e così via.
+\end{sol}
+
+\newpage
+
+\begin{ex}
+Sia $f\colon\mathbb N\to\mathbb N$ una funzione che ha un $\lambda$-termine. Mostrare che anche la funzione $h\colon\mathbb N\to\mathbb N$ definita da
+\[
+h(x)=
+\begin{cases}
+f(x)^2+1 & \text{se } x \text{ è pari},\\
+\lfloor x/2\rfloor & \text{se } x \text{ è dispari}
+\end{cases}
+\]
+ha un $\lambda$-termine.
+\end{ex}
