@@ -48,8 +48,8 @@
 \contentsline {section}{\numberline {11}Funzioni costruibili in tempo}{119}{section.11}%
 \contentsline {subsection}{\numberline {11.1}Funzioni costruibili in tempo}{119}{subsection.11.1}%
 \contentsline {subsection}{\numberline {11.2}La gerarchia in tempo}{124}{subsection.11.2}%
-\contentsline {subsection}{\numberline {11.3}Considerazioni conclusive sulla gerarchia in tempo}{126}{subsection.11.3}%
-\contentsline {subsection}{\numberline {11.4}Proiezioni e testimoni}{127}{subsection.11.4}%
+\contentsline {subsection}{\numberline {11.3}Considerazioni conclusive sulla gerarchia in tempo}{125}{subsection.11.3}%
+\contentsline {subsection}{\numberline {11.4}Proiezioni e testimoni}{126}{subsection.11.4}%
 \contentsline {section}{\numberline {12}Lambda calcolo}{129}{section.12}%
 \contentsline {subsection}{\numberline {12.1}Perché questa notazione}{129}{subsection.12.1}%
 \contentsline {subsection}{\numberline {12.2}I $\lambda $-termini}{129}{subsection.12.2}%

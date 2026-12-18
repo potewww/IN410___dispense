@@ -1,23 +1,26 @@
 % ======================================================================
 % Funzioni costruibili in tempo (da inserire nell'altro capitolo)
 % ======================================================================
+% ======================================================================
+% Funzioni costruibili in tempo (timer di durata T(|w|)+1)
+% ======================================================================
 \subsection{Funzioni costruibili in tempo}
 
-Lo scopo di questa sezione è di stabilire una proprietà di natura tecnica soddisfatta dalla maggior parte delle funzioni di complessità che vengono utilizzate abitualmente per situare i problemi nella classe di complessità che gli compete. La proprietà in questione è la possibilità di costruire una macchina di Turing che per ogni input abbia tempo di arresto, espresso in funzione della lunghezza dell'input, pari al valore della funzione di complessità in questione. Queste macchine, qualora esistano, possono essere utilizzate per limitare il tempo di esecuzione di una qualsiasi altra macchina di Turing.
-
-Le macchine che hanno tempo di arresto $f(n)$ per un input di lunghezza $n$ possono essere utilizzate come ``timer'' di una qualsiasi computazione che vogliamo limitare ad una certa complessità.
+Lo scopo di questa sezione è di stabilire una proprietà di natura tecnica soddisfatta dalla maggior parte delle funzioni di complessità che vengono utilizzate abitualmente per situare i problemi nella classe di complessità che gli compete. La proprietà in questione è la possibilità di costruire una macchina di Turing che per ogni input abbia tempo di arresto, espresso in funzione della lunghezza dell'input, \emph{esattamente} pari al valore della funzione di complessità in questione più uno (il passo in più è quello in cui la macchina si accorge di aver finito). Queste macchine, qualora esistano, possono essere utilizzate come ``timer'' per limitare il tempo di esecuzione di una qualsiasi altra macchina di Turing.
 
 \begin{defi}
 Sia $T\colon\mathbb N\to\mathbb N$.
 \begin{enumerate}
-\item Una macchina di Turing $\mu_T$ di alfabeto $A\supseteq\{0,1\}$ si dice \emph{$T$-timer} se è tale che per ogni $w\in\{0,1\}^*$ la computazione di $\mu_T$ a partire da $w$ termina in esattamente $T(|w|)$ passi.
+\item Una macchina di Turing $\mu_T$ di alfabeto $A\supseteq\{0,1\}$ si dice \emph{$T$-timer} se è tale che per ogni $w\in\{0,1\}^*$ la computazione di $\mu_T$ a partire da $w$ termina in esattamente $T(|w|)+1$ passi.
 \item La funzione $T$ si dice \emph{costruibile in tempo} quando esiste un $T$-timer.
 \end{enumerate}
 \end{defi}
 
 La scelta dell'alfabeto binario $\{0,1\}$ è solo una delle scelte possibili: funziona bene in questo capitolo poiché siamo nel contesto delle macchine universali per l'alfabeto binario, ma si potrebbero stabilire nozioni e risultati simili per un qualsiasi altro alfabeto, incluso l'alfabeto unario.
 
-\begin{prop}\
+\medskip\noindent\textbf{Convenzione sul conteggio dei passi.} Un passo è una applicazione della funzione di transizione, e la computazione termina nel momento in cui la macchina entra in uno stato finale. Con questa convenzione ogni timer esegue almeno un passo, e il $+1$ nella definizione è il prezzo di questo fatto: ad esempio, per accorgersi di aver letto l'ultimo carattere dell'input la macchina deve leggere anche il blank che lo segue, ed è per questo che la funzione identità risulta costruibile (lemma~\ref{lem:id}).
+
+\begin{prop}\label{prop:timer-calcolabili}\
 \begin{enumerate}
 \item Ogni funzione costruibile in tempo è Turing calcolabile;
 \item Ogni funzione totale Turing calcolabile da $\mathbb N$ in $\mathbb N$ è maggiorabile da una funzione costruibile in tempo, ovvero se $f$ è tale funzione esiste $T$ costruibile in tempo con $f(n)\le T(n)$ per ogni $n$.
@@ -27,34 +30,47 @@ La scelta dell'alfabeto binario $\{0,1\}$ è solo una delle scelte possibili: fu
 \begin{proof}
 \ 
 \begin{enumerate}
-\item Supponiamo di avere un $T$-timer $\mu$ a $k$ nastri. Costruiamo a partire da $\mu$ una macchina $\mu'$ a $k+1$ nastri che, dato l'input $n$ rappresentato in unario (cioè $1^{n+1}$), cancella un $1$ per ottenere una parola di lunghezza $n$ su cui esegue $\mu$, e che ad ogni passo di $\mu$ scrive un $1$ sul $(k+1)$-esimo nastro. Al termine di $\mu$ sono stati scritti $T(n)$ uni; ne aggiungiamo uno, copiamo il risultato $1^{T(n)+1}$ sul primo nastro e ripuliamo gli altri nastri (lemma~\ref{lem: pulizia nastri}). La macchina $\mu'$ termina quindi in una configurazione terminale che rappresenta $T(n)$ in unario, ovvero $\mu'$ calcola $T$.
-\item Supponiamo che $f$ sia una 
-funzione Turing calcolabile totale da $\mathbb N$ in $\mathbb N$ e sia $\mu$ una macchina che calcola $f$ a partire 
-da un input $m$ rappresentato in binario e restituisce il valore $f(m)$ in unario. Sia $\mu'$ la macchina che, 
-a partire da una parola $w\in\{0,1\}^*$ di lunghezza $n$ (di cui ignora il contenuto), 
-esegue la computazione di $\mu$ su ciascuno degli interi $m=0,1,\dots,n$ 
-(rappresentati in binario, generati ad esempio mediante un contatore)\footnote{Per la prima lettera di $w$, si scrive $0$ 
-sul secondo nastro, si fa agire $\mu$ prendendo come input $0$, alla fine della computazione (e finisce sicuramente poihchè $f$ è Turing calcolabile
-) si scorre il puntatore della prima riga sulla seconda lettera e si puliscono tutti gli altri nastri scrivendo $01$ sul secondo nastro. A questo punto si fa 
-agire di nuovo $\mu$ prendendo come input $01$. Questo fino a quando il puntatore della prima riga arriva sul primo blank. Ovviamente questa computazione finisce.}. 
-Poiché $f$ è totale, ogni computazione termina e la durata totale dipende solo da $n$ e non dal 
-contenuto di $w$: chiamiamo $T(n)$ tale durata, per cui $\mu'$ è un $T$-timer e $T$ è costruibile in tempo. 
-La durata totale è la somma delle durate delle singole computazioni, e dunque maggiora ognuna di queste durate. 
-In particolare maggiora la durata della computazione di $\mu$ su $n$, che è almeno il tempo necessario a scrivere $f(n)$ 
-in unario, cioè almeno $f(n)+1$. Dunque $T(n)\ge f(n)+1>f(n)$.
+\item Supponiamo di avere un $T$-timer $\mu$ a $k$ nastri. Costruiamo a partire da $\mu$ una macchina $\mu'$ a $k+1$ nastri che, dato l'input $n$ rappresentato in unario (cioè $1^{n+1}$), cancella un $1$ per ottenere la parola $1^n$ su cui esegue $\mu$, e che ad ogni passo di $\mu$ scrive un $1$ sul $(k+1)$-esimo nastro. Poiché $\mu$ dura esattamente $T(n)+1$ passi su $1^n$, al termine di $\mu$ sono stati scritti $T(n)+1$ uni, cioè proprio la rappresentazione unaria di $T(n)$. Copiamo il risultato $1^{T(n)+1}$ sul primo nastro e ripuliamo gli altri nastri (lemma~\ref{lem: pulizia nastri}). La macchina $\mu'$ termina quindi in una configurazione terminale che rappresenta $T(n)$ in unario, ovvero $\mu'$ calcola $T$.
+\item Sia $f$ totale e Turing calcolabile e sia $\mu$ una macchina che, dato $m$ in binario, scrive $f(m)$ in unario su un nastro di uscita inizialmente vuoto. Indichiamo con $\tau(m)$ la durata della computazione di $\mu$ su $m$: poiché devono essere scritti $f(m)+1$ simboli, e ad ogni passo se ne scrive al più uno, si ha $\tau(m)\ge f(m)+1$.
+
+Sia $\mu'$ la macchina che, a partire da $w\in\{0,1\}^*$ di lunghezza $n$ (di cui ignora il contenuto), esegue per $m=0,1,\dots,n$ le seguenti fasi:
+\begin{itemize}
+\item scrive $m$ in binario su un nastro contatore (la durata dell'incremento dipende solo da $m$);
+\item esegue $\mu$ su $m$;
+\item ripulisce i nastri di lavoro e riporta le testine all'inizio (lemma~\ref{lem: pulizia nastri});
+\item sposta di una cella a destra la testina del nastro $1$ e, se la cella letta è un blank, si arresta.
+\end{itemize}
+Il nastro $1$ viene quindi usato solo come ``righello'' per contare $n+1$ fasi. Ogni fase ha una durata che dipende soltanto da $m$, dunque la durata totale $D(n)\ge1$ dipende solo da $n$ e non dal contenuto di $w$: posto $T(n):=D(n)-1$, la macchina $\mu'$ è un $T$-timer. Infine $D(n)$ è la somma delle durate delle fasi $m=0,\dots,n$, e dunque maggiora la durata della fase $m=n$, che è almeno $\tau(n)\ge f(n)+1$. Quindi $T(n)=D(n)-1\ge f(n)$.
 \end{enumerate}
 \end{proof}
 
-% NOTA: con la convenzione "la computazione termina quando si raggiunge lo stato finale", un timer esegue
-% sempre almeno un passo (anche su input vuoto) e non può sapere di aver letto l'ultimo carattere
-% senza leggere il blank successivo: la macchina del lemma seguente esegue quindi |w|+1 passi.
-% Se il professore intende "esattamente |w| passi" conviene precisare la convenzione sul conteggio dei passi.
-\begin{lemm}
-La funzione identità è costruibile in tempo.
+% ----------------------------------------------------------------------
+\subsubsection*{Come lavora un timer}
+
+Prima di costruire timer concreti conviene capire due fatti che useremo in tutte le dimostrazioni di questa sezione.
+
+\medskip\noindent\textbf{1. Un timer non legge l'input, ne misura la lunghezza.} Se $\mu$ è un $T$-timer, allora $\mu$ dura esattamente $T(n)+1$ passi su \emph{qualsiasi} parola di lunghezza $n$, in particolare su $1^n$. Quindi, quando in una costruzione una macchina $M$ deve ``eseguire $\mu$ sull'input $w$'', a $M$ basta eseguire $\mu$ su una qualunque parola di lunghezza $|w|$, per esempio su $1^{|w|}$: il numero di passi è lo stesso.
+
+\medskip\noindent\textbf{2. La scansione dell'input (copia al volo).} Il problema è che $1^{|w|}$ non è scritta da nessuna parte: l'unica cosa che abbiamo è $w$ sul nastro $1$, e c'è una sola testina. Se $M$ dovesse prima copiare $w$ (costerebbe $|w|+1$ passi) oppure usare il nastro $1$ per simulare $\mu$ (la testina finirebbe lontano dall'inizio, e al termine di $\mu$ non sarebbe più possibile far partire un'altra macchina dall'inizio senza spendere passi per tornare indietro), i conti dei passi non tornerebbero. Si risolve così. $M$ ha un \emph{lettore} che, ad ogni passo $t=1,2,\dots$, legge la cella $t$ del nastro $1$ spostando la testina di una cella a destra, e scrive un $1$ nella cella $t$ di uno o più nastri ausiliari $V_1,V_2,\dots$ (i \emph{nastri virtuali}), finché non incontra il blank (al passo $n+1$). Ogni nastro virtuale $V_i$ viene usato come nastro di ingresso da una sottomacchina $\mu_i$ simulata da $M$. Questo non costa passi, perché la scrittura su tutti i nastri avviene nello stesso passo del lettore.
+
+Perché la sottomacchina trova sempre l'input pronto? Al passo $t$ la testina virtuale di $\mu_i$ (che parte dalla cella $1$ e si sposta al più di una cella per passo) si trova su una cella $p\le t$, mentre il lettore si trova sulla cella $t$.
+\begin{itemize}
+\item Se $p<t$, la cella $p$ di $V_i$ è già stata scritta: contiene $1$, oppure è un blank se il lettore ha già trovato la fine dell'input.
+\item Se $p=t$, la cella $t$ di $V_i$ viene scritta proprio in quel passo, e il suo contenuto (cioè $1$ se il lettore sta leggendo un simbolo di $w$, blank altrimenti) è lo stesso che il lettore ha appena letto: $M$ lo conosce, e lo ``anticipa'' memorizzandolo negli stati (insieme degli stati prodotto).
+\end{itemize}
+In conclusione $M$ simula $\mu_i$ passo per passo, come se avesse davanti $1^n$, e senza alcun ritardo. Inoltre il nastro $1$ non viene più toccato e ogni sottomacchina ha i suoi nastri: non servono ripuliture né ritorni delle testine.
+
+% ----------------------------------------------------------------------
+\begin{lemm}\label{lem:id}
+La funzione identità $n\mapsto n$ è costruibile in tempo.
 \end{lemm}
 
 \begin{proof}
-Prendere come timer la macchina di Turing che corrisponde ad un qualsiasi automa: come abbiamo visto, la computazione di un automa è simulabile passo-passo da una macchina di Turing; dalla definizione di automa la macchina di Turing si fermerà non appena incontrerà un blank, e dunque dopo la lettura di $|w|$ caratteri.
+La macchina a un nastro con tre stati $q_0,q_1,q_F$ e transizioni
+\[
+\mu(q_0,a):=(q_0,a,+1)\ \ (a\in\{0,1\}),\qquad \mu(q_0,\square):=(q_F,\square,+1)
+\]
+legge ad uno ad uno gli $n$ simboli dell'input ($n$ passi) e poi il blank che lo segue (un ulteriore passo, in cui entra nello stato finale): in tutto $n+1=|w|+1$ passi, qualunque sia $w$. Questa è esattamente la macchina del lettore usata nella scansione.
 \end{proof}
 
 \begin{lemm}
@@ -62,114 +78,88 @@ Le funzioni costanti $f(n)=c$ per ogni $n$ sono costruibili in tempo.
 \end{lemm}
 
 \begin{proof}
-Costruire la macchina con stati $q_0,\dots,q_c$ che ad ogni passo cambia stato e si arresta quando raggiunge l'ultimo stato $q_c=q_F$:
+Costruire la macchina con stati $q_0,\dots,q_{c+1}$ che ad ogni passo cambia stato e si arresta quando raggiunge l'ultimo stato $q_{c+1}=q_F$:
 \[
-\mu(q_i,a):=(q_{i+1},a,+1)\qquad\text{per ogni } a \text{ e per } i<c.
+\mu(q_i,a):=(q_{i+1},a,+1)\qquad\text{per ogni } a \text{ e per } i\le c.
 \]
-In questo modo la macchina si ferma dopo esattamente $c$ passi, qualunque sia l'input.
+In questo modo la macchina si ferma dopo esattamente $c+1$ passi, qualunque sia l'input.
 \end{proof}
 
-\begin{lemm}
-Siano $f_1$ ed $f_2$ due funzioni costruibili in tempo. Allora la funzione somma $f(n)=f_1(n)+f_2(n)$ \`e costruibile in tempo.
-\end{lemm}
+\begin{prop}\label{prop:somma}
+Siano $f_1$ ed $f_2$ due funzioni costruibili in tempo. Allora la funzione somma $f(n)=f_1(n)+f_2(n)$ è costruibile in tempo.
+\end{prop}
 
 \begin{proof}
-Siano $\mu_1$ un $f_1$-timer ed $\mu_2$ un $f_2$-timer di alfabeto $A \supseteq \{0,1\}$. Per costruire un $f$-timer $\mu$ che termini su ogni $w \in \{0,1\}^*$ in esattamente $f_1(|w|)+f_2(|w|)$ passi, distinguiamo due casi:
+Siano $\mu_1$ un $f_1$-timer ed $\mu_2$ un $f_2$-timer: durano rispettivamente $f_1(n)+1$ e $f_2(n)+1$ passi. La macchina $M$ che cerchiamo ha il lettore sul nastro $1$, due nastri virtuali $V_1,V_2$ riempiti contemporaneamente dal lettore, i nastri di lavoro di $\mu_1$ (con $V_1$ come nastro di ingresso) e quelli di $\mu_2$ (con $V_2$ come nastro di ingresso), tutti disgiunti. Procede in due fasi.
+\begin{enumerate}
+\item \textbf{Fase 1.} $M$ simula $\mu_1$ su $V_1$ per i primi $f_1(n)$ passi, cioè tutti tranne l'ultimo.
+\item \textbf{Fase 2.} Il passo numero $f_1(n)+1$ di $M$ è l'ultimo passo di $\mu_1$ (quello che entra nello stato finale) \emph{e contemporaneamente} il primo passo di $\mu_2$: $M$ applica le due transizioni in un solo passo (il primo passo di $\mu_2$ legge la configurazione iniziale, che $M$ conosce per anticipazione). Poi $M$ simula i passi successivi di $\mu_2$ su $V_2$ e si arresta quando $\mu_2$ entra nel suo stato finale.
+\end{enumerate}
+Il passo ``condiviso'' serve proprio a non pagare due volte il $+1$: la durata totale è $(f_1(n)+1)+(f_2(n)+1)-1=f_1(n)+f_2(n)+1$.
 
-\begin{itemize}
-    \item \textbf{Almeno una delle due funzioni \`e costante.} Per commutativit\`a della somma possiamo supporre senza perdita di generalit\`a che $f_2(n) = c$ per ogni $n \in \mathbb{N}$. La macchina $\mu$ esegue dapprima $\mu_1$ sull'input $w$ (impiegando $f_1(|w|)$ passi) e, al raggiungimento dello stato finale di $\mu_1$, avvia $\mu_2$ su un nastro ausiliario inizialmente vuoto. Poich\'e $f_2$ \`e costante, $\mu_2$ non dipende dall'input e termina in esattamente $c$ passi, per un totale di $f_1(|w|) + c$ passi.
-
-    \item \textbf{Entrambe le funzioni sono non costanti.} Su ogni input $w = w_1 \dots w_n \in \{0,1\}^*$, ciascun timer non costante deve necessariamente scandire l'intero input fino al primo simbolo \textit{blank} $\square$ (altrimenti, arrestandosi prima su una parola, tutti i suoi prolungamenti produrrebbero la stessa computazione e la funzione sarebbe costante); in particolare $f_i(n) \ge n+1$ per $i \in \{1,2\}$.
-
-    Fissiamo una dimensione di blocco $d := 6$ e consideriamo l'alfabeto esteso $B := A \cup \{\hat{0},\hat{1}\} \cup A^d \cup \{\triangleright\}$ come nella costruzione del Teorema~\ref{thm:speedup}. La macchina $\mu$ opera dotando $\mu_1$ di un nastro ausiliario in tre fasi:
-    \begin{enumerate}
-        \item \textbf{Simulazione di $\mu_1$ e compressione a blocchi.} Inizialmente $\mu$ scrive il marcatore di bordo $\triangleright$ sul nastro ausiliario e simula $\mu_1$ sul nastro di input, accumulando nello stato corrente gli ultimi simboli di $\{0,1\}$ scoperti per la prima volta (e marcandoli sul nastro di input con $\hat{0},\hat{1}$). Ogni volta che vengono raccolti $d$ nuovi simboli, $\mu$ scrive il blocco corrispondente $\beta_i \in A^d$ sul nastro ausiliario e sposta la testina ausiliaria di una cella a destra; al raggiungimento del simbolo $\square$, l'eventuale ultimo blocco incompleto viene completato con $\square$ e scritto nell'ultima cella. Al termine dei primi $f_1(n)$ passi, il nastro ausiliario contiene la codifica a blocchi $\beta_0 \beta_1 \dots \beta_{m-1}$ di $w$, dove $m = \lceil n/d \rceil \le n/d + 1$, e la testina ausiliaria dista al pi\`u $m$ celle da $\triangleright$.
-
-        \item \textbf{Riavvolgimento del nastro ausiliario.} La testina del nastro ausiliario retrocede fino a $\triangleright$ in esattamente $k \le m$ passi, lasciando la testina posizionata sul blocco iniziale $\beta_0$.
-
-        \item \textbf{Simulazione accelerata a tempo esatto di $\mu_2$.} Applichiamo la tecnica a blocchi del Teorema~\ref{thm:speedup} (Lemma~\ref{lem:vicino}) per simulare $\mu_2$ sul nastro ausiliario con blocchi di taglia $d = 6$. Poich\'e per un timer il numero di passi deve essere esatto, uniformiamo la durata di ciascun ciclo a esattamente $3$ passi (aggiungendo un passo fittizio di attesa nei cicli che terminano al passo~(b) anzich\'e~(c)). In tal modo, dopo $k$ cicli (che richiedono esattamente $3k$ passi), $\mu$ ha simulato esattamente $dk = 6k$ passi di $\mu_2$. Successivamente, $\mu$ prosegue simulando $\mu_2$ con cicli standard (oppure, per i rimanenti $f_2(n) - 6k$ passi, eseguendo $1$ passo di $\mu_2$ per ogni transizione dopo aver decompresso localmente il blocco corrente, o ancora completando i restanti $\lfloor (f_2(n)-6k)/d \rfloor$ cicli da $3$ passi pi\`u gli ultimi $r = (f_2(n)-6k) \bmod d$ passi).
-    \end{enumerate}
-    Per $n$ sufficientemente grande (gestendo i finiti input restanti tramite una tabella negli stati), si ha $6k \le 6\lceil n/6 \rceil \le n+5 \le f_2(n)$ non appena $n \ge 4$ (essendo $f_2(n) \ge n+1$, mentre se $f_2(n) < 6k$ per qualche $n$ basta aumentare $d$ affinch\'e $dk \le f_2(n)$). Il bilancio complessivo dei passi \`e quindi:
-    \[
-        \underbrace{f_1(n)}_{\text{fase 1}} + \underbrace{k}_{\text{fase 2}} + \underbrace{3k}_{\text{primi } 6k \text{ passi di } \mu_2} + \underbrace{\bigl(f_2(n) - 6k\bigr)}_{\text{passi rimanenti}} = f_1(n) + f_2(n) - 2k,
-    \]
-    e aggiungendo esattamente $2k$ passi fittizi di attesa al termine (contati ripercorrendo per due volte le $k$ celle marcate sul nastro ausiliario prima dell'arresto), $\mu$ si arresta in esattamente $f_1(n) + f_2(n)$ passi.
-\end{itemize}
-In entrambi i casi $f$ \`e dunque costruibile in tempo.
+Il lettore continua a scandire il nastro $1$ per tutto il tempo. Quando parte $\mu_2$ il nastro $V_2$ contiene la parte di $1^n$ già scritta dal lettore; il passo $s$ di $\mu_2$ è il passo globale $f_1(n)+s\ge s$ di $M$, e la testina virtuale di $\mu_2$ si trova su una cella $p\le s$ già pronta (o che il lettore sta scrivendo in quel passo). Dunque $\mu_2$ lavora come su $1^n$ e dura $f_2(n)+1$ passi.
 \end{proof}
 
-% ----------------------------------------------------------------------
-% Lezione 19
-% ----------------------------------------------------------------------
-\begin{lemm}
+\begin{lemm}\label{lem:esp}
 La funzione esponenziale $f(n)=2^n$ è costruibile in tempo.
 \end{lemm}
 
-% NOTA: nella lezione il conteggio è 1+2+...+2^{n-1}=2^n-1, più un ulteriore passo. Per giustificare che
-% un ciclo costi esattamente quanto scritto, qui il ciclo j viene contato come 2^j passi (la parola 1^{2^{j-1}}
-% viene letta due volte) e il conteggio totale è rifatto di conseguenza: il risultato finale (2^n passi) non cambia.
+% NOTA: la gestione delle estremità e delle direzioni è solo abbozzata (marcatori + inversione di verso a cicli alterni).
+% Il conteggio dei passi non dipende da questi dettagli.
 \begin{proof}
-Consideriamo una macchina a tre nastri: sul primo nastro si trova l'input $w$, di lunghezza $n$, mentre sul secondo e sul terzo nastro la macchina costruisce, per cicli successivi, parole formate da soli $1$ la cui lunghezza raddoppia ad ogni ciclo.
-
-Il primo passo legge il primo carattere dell'input: se è un blank (cioè $n=0$) la macchina si arresta, avendo eseguito $1=2^0$ passi; altrimenti scrive un $1$ sul secondo nastro e sposta a destra la testina del primo nastro. Dopo questo passo, sul secondo nastro c'è la parola $1^{2^0}$.
-
-Per $j=1,2,\dots$ il ciclo di ordine $j$ lavora come segue. I cicli di ordine dispari prendono come \emph{sorgente} il secondo nastro e come \emph{destinazione} il terzo; i cicli di ordine pari fanno viceversa. Il ciclo $j$ parte con la parola $1^{2^{j-1}}$ sul nastro sorgente. Questa viene letta due volte (la seconda volta percorrendola in senso inverso, in modo da non dover riportare la testina all'inizio) e per ogni simbolo letto la macchina scrive un $1$ sul nastro destinazione, che al termine del ciclo contiene dunque $1^{2\cdot 2^{j-1}}=1^{2^j}$. Il ciclo dura pertanto $2\cdot 2^{j-1}=2^j$ passi. Poiché la parola sul nastro destinazione è più lunga di quella che il nastro conteneva prima, la nuova parola ricopre interamente la vecchia e non serve cancellare nulla; la fine di una parola è riconosciuta dal blank che la segue.
-
-Nel primo passo di ciascun ciclo la testina del primo nastro viene spostata di una cella a destra, consumando un carattere dell'input: se il carattere letto è un blank, l'input è finito e la macchina si arresta (questo passo è l'ultimo ed è l'unico del ciclo che viene eseguito). Poiché l'input ha $n$ caratteri, vengono completati esattamente i cicli $j=1,\dots,n-1$ e poi la macchina si arresta, per un totale di
+Usiamo una macchina a tre nastri: il nastro $1$ con l'input $w$ e due nastri $A$, $B$ sui quali si costruiscono parole di soli $1$ che raddoppiano di lunghezza ad ogni ciclo. La computazione si divide in cicli $C_0,C_1,\dots$, dove il ciclo $C_j$ dura esattamente $2^j$ passi:
+\begin{itemize}
+\item Il primo passo di $C_j$ legge la cella $j+1$ del nastro $1$. Se è un blank (cioè $j=n$) la macchina smette di fare cicli: $C_n$ non viene eseguito e la macchina esegue due ultimi passi (la lettura del blank e un passo finale che entra nello stato finale). Altrimenti la testina avanza di una cella e il ciclo prosegue.
+\item Il ciclo $C_0$ è il solo passo di lettura, e scrive un $1$ sul nastro $A$.
+\item Per $j\ge1$, all'inizio di $C_j$ il nastro sorgente (alternativamente $A$ o $B$) contiene $1^{2^{j-1}}$. La macchina lo percorre prima in avanti e poi all'indietro, per un totale di $2\cdot2^{j-1}=2^j$ passi (un percorso di andata e uno di ritorno, in modo da non dover riportare la testina all'inizio), scrivendo un $1$ ad ogni passo sul nastro destinazione, che al termine contiene $1^{2^j}$. La nuova parola è più lunga di quella che il nastro destinazione conteneva (cioè $1^{2^{j-2}}$) e la ricopre interamente: non c'è nulla da cancellare. Alla fine del ciclo sorgente e destinazione si scambiano.
+\end{itemize}
+Dunque, poiché l'input ha $n$ caratteri, vengono completati esattamente i cicli $C_0,\dots,C_{n-1}$, seguiti dai due passi finali, per un totale di
 \[
-\underbrace{1}_{\text{primo passo}}+\sum_{j=1}^{n-1}2^j+\underbrace{1}_{\text{passo di arresto}}=1+(2^n-2)+1=2^n
+\sum_{j=0}^{n-1}2^j+2=(2^n-1)+2=2^n+1
 \]
-passi (per $n=0$ la macchina esegue il solo primo passo, e $2^0=1$). Quindi la macchina è un $2^n$-timer, e l'esponenziale è costruibile in tempo.
+passi (per $n=0$ la macchina esegue i soli due passi finali, e $2^0+1=2$). La macchina è quindi un $2^n$-timer.
 \end{proof}
 
-\begin{prop}
+\begin{prop}\label{prop:composizione}
 Se le funzioni $T_1$ e $T_2$ sono costruibili in tempo, allora la funzione composta $T_2\circ T_1$, cioè $n\mapsto T_2(T_1(n))$, è costruibile in tempo.
 \end{prop}
 
-% NOTA: se T_2(T_1(n)) < T_1(n) la macchina prodotto si arresta quando si arresta mu_2, interrompendo mu_1:
-% in lezione questo caso è nascosto nelle clausole della funzione di transizione (non leggibili con chiarezza).
 \begin{proof}
-Per ipotesi esistono un $T_1$-timer $\mu_1$ e un $T_2$-timer $\mu_2$. Cerchiamo una macchina $\mu$ che per ogni parola binaria $w$ di lunghezza $n$ abbia una computazione di lunghezza $T_2(T_1(n))$, ovvero tale che
-\[
-T_\mu(w)=T_{\mu_2}(w')\qquad\text{se } |w'|=T_{\mu_1}(w)=T_1(n).
-\]
+Siano $\mu_1$ un $T_1$-timer e $\mu_2$ un $T_2$-timer. Per l'osservazione sui timer, $\mu_2$ dura $T_2(T_1(n))+1$ passi su una qualsiasi parola di lunghezza $T_1(n)$: basta quindi dargli in ingresso $1^{T_1(n)}$. Il punto è produrre questa parola senza spendere passi in più. Non possiamo prima scriverla (sarebbero circa $T_1(n)$ passi) e poi far partire $\mu_2$: la durata sarebbe la somma delle due. Dobbiamo fare le due cose \emph{contemporaneamente}, e questo è ancora il meccanismo della scansione, in cui però il ruolo del lettore lo fa l'orologio di $\mu_1$.
 
-In prima battuta, osserviamo che è possibile modificare la computazione di $\mu_1$ in modo che produca un output $w'$ (aggiungendo un contatore unario che scrive un $1$ per ogni passo di $\mu_1$). Se facessimo agire $\mu_2$ su $w'$ una volta terminato $\mu_1$, la parte di computazione eseguita da $\mu_2$ sarebbe lunga proprio $T_2(T_1(|w|))$.
-
-In verità, la macchina così disegnata eseguirebbe in una prima fase la computazione che produce $w'$, di lunghezza $T_1(n)$, a cui sommerebbe la computazione di lunghezza $T_2(T_1(n))$; questo non dimostrerebbe la tesi. Per risolvere il problema bisogna sovrapporre le due computazioni, in modo da produrre la parola $w'$ \emph{mentre} la seconda macchina esegue la sua computazione sui simboli di $w'$ già prodotti. Questo evita di avere una computazione più lunga di $T_1(n)$ passi rispetto al valore cercato $T_2(T_1(n))$.
-
-Costruiamo quindi la composizione parallela delle due macchine, con l'aggiunta di un nastro in cui viene memorizzato l'output $w'$ di $\mu_1$, che fa da nastro di input per $\mu_2$. Per semplicità illustriamo la costruzione come se $\mu_1$ e $\mu_2$ fossero macchine ad un nastro ($k_1=k_2=1$), senza esplicitare i vettori di caratteri in input e in output. La macchina $\mu$ ha insieme degli stati $Q_1\times Q_2$ e ad ogni passo:
-\begin{enumerate}
-\item finché $\mu_1$ non è nello stato finale, applica la transizione di $\mu_1$ e contemporaneamente scrive un $1$ sulla cella successiva del nastro di $w'$;
-\item applica contemporaneamente la transizione di $\mu_2$, che legge il nastro di $w'$;
-\item quando $\mu_2$ raggiunge lo stato finale, anche $\mu$ si arresta (anche se $\mu_1$ non avesse ancora terminato: il suo output non serve più).
-\end{enumerate}
-Il punto delicato è che $\mu_2$ può dover leggere una cella di $w'$ non ancora scritta. Questo non accade: la testina di $\mu_2$ si sposta al più di una cella per passo, quindi al passo $t$ si trova al più sulla cella $t$ di $w'$, e la cella $t$ è scritta proprio al passo $t$. Poiché il simbolo scritto è sempre lo stesso ($1$), la macchina $\mu$ può \emph{anticipare} il simbolo letto da $\mu_2$: se $\mu_1$ non è ancora arrivata allo stato finale e la cella letta da $\mu_2$ sul nastro di $w'$ è vuota, questa è la cella che viene scritta in quel passo e $\mu_2$ la legge come un $1$; se invece $\mu_1$ è già arrivata allo stato finale, un blank è un vero blank (siamo oltre la fine di $w'$). Questa anticipazione è anche la ragione per cui lo stato iniziale di $\mu$ è la coppia $(q_0,q_2')$, dove $q_2'$ è lo stato in cui $\mu_2$ si porta dopo la prima mossa, calcolata come se avesse letto un $1$.
-
-In questo modo $\mu_2$ esegue la propria computazione esattamente come se avesse ricevuto in ingresso $w'$ (di lunghezza $T_1(n)$), e dunque $\mu$ si ferma dopo $T_2(T_1(n))$ passi.
+La macchina $M$ ha:
+\begin{itemize}
+\item il lettore sul nastro $1$ e un nastro virtuale $V_1$ su cui $M$ simula $\mu_1$ (come nella scansione);
+\item un nastro $W$, su cui ad ogni passo di $\mu_1$ \emph{che non è l'ultimo} viene scritto un $1$ nella cella successiva (nel passo $t$ viene scritta la cella $t$). Poiché $\mu_1$ dura $T_1(n)+1$ passi, al suo termine $W$ contiene $1^{T_1(n)}$;
+\item i nastri di lavoro di $\mu_2$, che usa $W$ come nastro di ingresso.
+\end{itemize}
+Al passo $t$ la testina virtuale di $\mu_2$ su $W$ è su una cella $p\le t$. Se $p<t$ la cella è già stata scritta (oppure è davvero vuota, se $p>T_1(n)$). Se $p=t$, la cella $t$ viene scritta proprio nel passo $t$ se il passo che $\mu_1$ sta eseguendo non è il suo ultimo, cioè se non porta nello stato finale (e $M$ lo sa, perché lo calcola nello stesso passo); altrimenti il blank è un vero blank. In ogni caso $M$ conosce il simbolo letto da $\mu_2$ (``anticipazione'', come nella scansione), e quindi simula $\mu_2$ passo per passo come se avesse in ingresso $1^{T_1(n)}$. $M$ si arresta quando $\mu_2$ entra nel suo stato finale, cioè dopo esattamente $T_2(T_1(n))+1$ passi. (Se $\mu_2$ si ferma prima che $\mu_1$ abbia terminato, la parte restante di $\mu_1$ non serve più.)
 \end{proof}
 
-\begin{prop}
+\begin{prop}\label{prop:prodotto}
 Se le funzioni $f_1$ ed $f_2$ sono costruibili in tempo, lo è anche il prodotto $g(n):=f_1(n)\cdot f_2(n)$.
 \end{prop}
 
+% NOTA: i dettagli dell'esecuzione all'indietro sono solo abbozzati:
+% per annullare un passo (leggi a in x, scrivi b, muovi d) la testina, che si trova in x+d, dovrebbe scrivere a in x;
+% lo fa al passo di annullamento successivo, quando e` tornata in x (scrittura ritardata di un passo, in pipeline).
+% L'unico simbolo che non verrebbe ripristinato e` quello della prima cella visitata su ogni nastro,
+% ma il suo contenuto iniziale e` noto alla macchina (dipende solo da n), quindi non serve ripristinarlo.
+% Cosi' l'esecuzione all'indietro dura esattamente quanto quella in avanti.
 \begin{proof}
-Siano $\mu_1$ e $\mu_2$ rispettivamente un $f_1$-timer e un $f_2$-timer, macchine di Turing a $k_1$ e $k_2$ nastri rispettivamente. L'idea è di eseguire il lavoro della macchina $\mu_1$ (su nastri disgiunti da quelli di $\mu_2$) in modo tale che \emph{ogni passo} di $\mu_1$ sia simulato da una fase di $\mu_2$ sull'input $w$, lunga $f_2(n)$ passi. Nel calcolo a partire da una parola di lunghezza $n$, le $f_1(n)$ fasi richiedono in totale $f_1(n)\cdot f_2(n)$ passi. Le fasi di $\mu_2$ leggono la parola di input alternativamente da sinistra a destra e da destra a sinistra, in modo da non dover riportare la testina all'inizio ad ogni fase.
+Siano $\mu_1$ e $\mu_2$ un $f_1$-timer e un $f_2$-timer. L'idea è di eseguire $\mu_1$ ``a rallentatore'': ogni suo passo (tranne l'ultimo) viene eseguito in coincidenza con l'ultimo passo di una \emph{fase} di $f_2(n)$ passi, nella quale la macchina $M$ fa girare $\mu_2$. Le $f_1(n)$ fasi richiedono $f_1(n)\cdot f_2(n)$ passi, e il passo in più che serve per arrivare a $f_1(n)f_2(n)+1$ è l'ultimo passo di $\mu_1$. $M$ ha due nastri virtuali $V_1,V_2$ riempiti dal lettore, come nella scansione, e usa $V_1$ per $\mu_1$ e $V_2$ per $\mu_2$.
 
-Il problema è che, non avendo posto alcuna condizione sulla configurazione finale di un timer, non sappiamo se la parola iniziale (o almeno una parola della stessa lunghezza) sia ancora scritta sul primo nastro al termine di $\mu_2$, né se il simbolo attualmente accessibile sia il primo, come sarebbe necessario per poter ripetere la computazione. Mostriamo che si può trasformare $\mu_2$ in modo da ottenere questa situazione (o quasi).
+Se già il primo passo di $\mu_2$ entra nello stato finale (cioè $f_2(n)=0$, e $M$ lo sa perché dipende solo dal primo simbolo letto), $M$ entra subito nel suo stato finale: dura $1=g(n)+1$ passi. Altrimenti $f_2(n)\ge1$ e ogni fase è fatta di $f_2(n)$ passi, che sono i passi di $\mu_2$ tranne l'ultimo.
 
-L'idea è di usare il primo nastro solo in lettura, e mai per scrivere. Per questo usiamo un nastro ausiliario, inizialmente vuoto, che chiamiamo \emph{nastro $1^{\mathrm{bis}}$}, su cui scriviamo ciò che $\mu_2$ avrebbe scritto sul nastro $1$. Il problema è che la parola iniziale è presente sul nastro $1$ e non sul nastro $1^{\mathrm{bis}}$ (e vogliamo evitare di iniziare con una copia sistematica di tutta la parola dal nastro $1$ al nastro $1^{\mathrm{bis}}$, perché questo cambierebbe la lunghezza del calcolo).
-
-La difficoltà consiste quindi nel riconoscere, quando si legge una cella vuota del nastro $1^{\mathrm{bis}}$, se si tratta di un ``vero'' blank o di un blank corrispondente a un carattere del nastro $1$ che non è ancora stato copiato. La distinzione si può fare se siamo certi che ad ogni passo della computazione viene scritto un carattere sul nastro $1^{\mathrm{bis}}$: in tal caso le celle visitate non contengono blank ``interni'', e quindi un blank letto a sinistra è un vero blank, mentre una cella vuota a destra (cioè letta dopo una mossa a destra) è un falso blank, che viene trattato come il carattere corrispondente del nastro $1$ (che può essere a sua volta vuoto se la lettura della parola iniziale è completata, momento dal quale non è più necessario fare distinzione). Il processo di copia del nastro $1$ sul nastro $1^{\mathrm{bis}}$ può essere dunque eseguito in contemporanea al calcolo, a patto che non vengano lasciate celle vuote durante il calcolo. Questa condizione è facile da soddisfare: poiché l'alfabeto non è stato vincolato, basta usare un carattere $*$ che rappresenta il blank ma non è un blank.
-
-A questo punto l'ipotesi desiderata è assicurata, tranne per il fatto che la casella accessibile alla fine del calcolo è quella che contiene l'ultimo carattere della parola e non quella che contiene il primo, come invece richiederebbe la definizione. Per evitare un ritorno (che cambierebbe la lunghezza del calcolo), è sufficiente modificare $\mu_2$ in modo che funzioni come prima ma a partire dall'ultimo carattere e non dal primo: basta considerare la macchina ``mirror'' di $\mu_2$, ottenuta invertendo la direzione di tutti i movimenti. Le fasi pari e dispari useranno rispettivamente $\mu_2$ e la sua macchina mirror. Questo conclude la dimostrazione.
+Il problema è che al termine di una fase i nastri di $\mu_2$ sono sporchi e le testine sono in posizioni arbitrarie, mentre una nuova fase ha bisogno di una configurazione iniziale pulita, e il ripristino non può costare passi. Lo risolviamo alternando due tipi di fasi:
+\begin{itemize}
+\item le fasi \emph{in avanti} (la prima, la terza, \dots) sono esecuzioni di $\mu_2$ su $V_2$ che, oltre a simulare $\mu_2$, scrivono su un nastro ausiliario di \emph{storia} un record per ogni passo (la transizione eseguita e i simboli sovrascritti). Durano $f_2(n)$ passi;
+\item le fasi \emph{all'indietro} (la seconda, la quarta, \dots) sono l'esecuzione della stessa computazione al contrario: la testina del nastro di storia scorre i record dall'ultimo al primo e ad ogni passo annulla un passo di $\mu_2$ (le testine tornano indietro e i simboli sovrascritti vengono rimessi). Come ogni passo in avanti si annulla con un passo all'indietro, anche queste fasi durano $f_2(n)$ passi.
+\end{itemize}
+Al termine di una fase all'indietro tutti i nastri di $\mu_2$ e la testina su $V_2$ sono tornati nella configurazione iniziale, e può partire una nuova fase in avanti. Nell'ultimo passo della fase numero $i$, $M$ esegue contemporaneamente il passo numero $i$ di $\mu_1$ su $V_1$ (la sua testina virtuale è su una cella $p\le i\le i\cdot f_2(n)$, quindi sempre già scritta dal lettore). Dopo le $f_1(n)$ fasi sono stati eseguiti $f_1(n)$ passi di $\mu_1$, e $M$ esegue un ultimo passo, il passo numero $f_1(n)+1$ di $\mu_1$, che entra nello stato finale. In totale $f_1(n)\cdot f_2(n)+1$ passi.
 \end{proof}
 
-L'argomento precedente può essere facilmente modificato per mostrare che anche l'esponenziale di due funzioni costruibili in tempo è ancora costruibile in tempo (la somma era già stata trattata nel lemma precedente). Per i nostri scopi basterà sapere che le funzioni di complessità più comuni sono costruibili in tempo, la qual cosa si deduce dalle proprietà di chiusura che abbiamo appena mostrato.
-
-% ======================================================================
-% Lezione 20: la gerarchia in tempo
-% ======================================================================
+L'argomento precedente può essere modificato per mostrare che anche l'esponenziale di due funzioni costruibili in tempo è ancora costruibile in tempo; non lo faremo. Per i nostri scopi basterà sapere che le funzioni di complessità più comuni sono costruibili in tempo, o maggiorabili con funzioni costruibili in tempo (proposizione~\ref{prop:timer-calcolabili}), la qual cosa si deduce dalle proprietà di chiusura che abbiamo appena mostrato: ad esempio, le costanti, l'identità, i polinomi a coefficienti naturali nella variabile $n$ (somma e prodotto), e $2^n$.
 \subsection{La gerarchia in tempo}
 
 Le macchine di Turing universali ci hanno permesso di dimostrare l'esistenza di problemi semidecidibili per macchina di Turing che non sono decidibili. Vedremo ora che le stesse macchine di Turing (universali) permettono di ottenere risultati analoghi relativamente alle classi di complessità in tempo. In pratica mostreremo l'esistenza di una gerarchia di classi di complessità tra loro separabili.

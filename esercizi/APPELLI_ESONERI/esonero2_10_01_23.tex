@@ -62,7 +62,7 @@ a più nastri,
 possiamo permetterci di non spostarci e quindi aspetttare un tempo.
 Quindi, si compiono quindi $n+1$ passi per leggere tutto l'input,
 e poi altri $\lfloor n/2\rfloor$ (questi si compiono poichè ogni $2$ passi la macchina fa un passo fantasma).
-  \item Supponiamo di aver costruito una macchina $\nu$ a $m \in \mathbb{N}$ nastri che, per ogni input $w$ di lunghezza $n \ge 1$, è un $(n^k-1)$-timer ($n^k-1$ è una funzione quasi costruibile ma non costruibile in tempo, quindi la macchina sarà un timer solo per input $n\geq1$) per un arbitrario $k \in \mathbb{N}_{\ge 1}$, ossia termina in esattamente
+ \item supponiamo di aver costruito una macchina $\nu$ a $m \in \mathbb{N}$ nastri che, per ogni input $w$ di lunghezza $n \ge 1$, è un $(n^k-1)$-timer ($n^k-1$ è una funzione quasi costruibile ma non costruibile in tempo, quindi la macchina sarà un timer solo per input $n\geq1$) per un arbitrario $k \in \mathbb{N}_{\ge 1}$, ossia termina in esattamente
 \[
 T_\nu(|w|) = (n^k - 1) + 1 = n^k \quad \text{passi.}
 \]
@@ -87,53 +87,60 @@ T_{\nu'}(|w|)
 passi. Insieme al caso $n=0$ verificato sopra, $\nu'$ è un $g_k$-timer per ogni input $w \in \Sigma^*$.
 
 Rimane quindi da costruire un $(n^k-1)$-timer per $n \ge 1$, ossia una macchina $\mu_k$ che su ogni input di lunghezza $n \ge 1$ termini in esattamente $n^k$ passi.
+\subsection*{Costruzione di un $(n^k-1)$-timer $\mu_k$ (per $k \ge 2$ e $n \ge 2$)}
 
-%--------------
-
-Vogliamo costruire una macchina di Turing deterministica $\mu_k$ a $k$ nastri che, data in input una parola $w \in \Sigma^*$ di lunghezza $n = |w| \ge 2$ scritta sul nastro $1$ (con i nastri di lavoro $2, \dots, k$ inizialmente vuoti), termini in esattamente $n^k$ passi.
-
-L'idea è cancellare il primo simbolo del nastro $1$ durante la copia iniziale (così da pagare il costo lineare della copia accorciando il nastro $1$ a lunghezza $n-1$) e, quando la testina del nastro $1$ incontra la cella $\square$ al ritorno, eseguire un ultimo giro completo sui soli nastri $2, \dots, k-1$.
+L'obiettivo è fare esattamente $n^k$ passi con una macchina di Turing deterministica $\mu_k$ a $k$ nastri, partendo con la parola di input $w$ (lunga $n = |w|$) sul nastro $1$ e tutti gli altri nastri vuoti. (Il caso $n=1$ si gestisce direttamente nello stato iniziale arrestandosi dopo $1$ passo.)
 
 \begin{enumerate}
-    \item \textbf{Fase 1 (Copia iniziale con cancellazione del primo simbolo):}
+    \item \textbf{Fase 1 (Copia e accorciamento del nastro $1$):}
+    Scorriamo il nastro $1$ fino al primo spazio vuoto ($\square$) e, in parallelo, copiamo un marcatore $\#$ su tutti i nastri $2, \dots, k$.
     \begin{itemize}
-        \item Al \emph{primo passo}, dalla posizione $(1, \dots, 1)$, la macchina legge il primo simbolo di $w$ sul nastro $1$, lo \textbf{cancella} (scrivendo $\square$), marca con un simbolo distinto $\hat{\#}$ la prima cella del nastro $2$ (e scrive $\#$ sui nastri $3, \dots, k$), e sposta tutte le $k$ testine di $+1$, portandosi in $(2, \dots, 2)$.
-        \item Nei passi successivi, finché legge un simbolo di $\Sigma$ sul nastro $1$, lo lascia invariato, scrive $\#$ sui nastri $2, \dots, k$ e sposta tutte le testine di $+1$.
+        \item Al \emph{primissimo passo} cancelliamo il primo carattere del nastro $1$ (scrivendo $\square$) e segniamo il primo $\#$ sui nastri $2, \dots, k$ con un simbolo di inizio speciale (ad esempio $\hat{\#}$).
+        \item Quando la testina del nastro $1$ legge $\square$, tutte le testine si trovano in posizione $n+1$.
     \end{itemize}
-    Al termine di questa fase tutte le testine si trovano in posizione $(n+1, \dots, n+1)$ e sono stati eseguiti esattamente \textbf{$n$ passi}. Sul nastro $1$ restano esattamente \textbf{$n-1$} simboli (celle $2, \dots, n$), mentre ciascuno dei nastri $2, \dots, k$ contiene esattamente \textbf{$n$} marcatori (celle $1, \dots, n$, con il primo elemento del nastro $2$ distinto dal simbolo $\hat{\#}$).
+    In questa fase si effettuano esattamente \textbf{$n$ passi}.
 
-    \item \textbf{Fase 2 (Rientro e serpentina sulla griglia $(n-1) \times n^{k-1}$):}
+    \item \textbf{Fase 2 (Rientro e serpentina ``corta'' sui $k$ nastri):}
     \begin{itemize}
-        \item \emph{Rientro:} in $1$ passo, la macchina sposta tutte le $k$ testine di $-1$, entrando in posizione $(n, \dots, n)$.
-        \item \emph{Serpentina:} a partire da $(n, \dots, n)$, ad ogni passo effettuato su un nastro $i$ la macchina percorre completamente la riga sul nastro $i+1$ (invertendo ogni volta il verso di percorrenza). In particolare, il nastro $1$ (che non contiene più la prima lettera) impiega $n-1$ passi per essere percorso fino al $\square$ a uno dei due lati e $1$ ulteriore passo per riposizionarsi sulla prima casella non vuota accanto (pronta per un nuovo giro), per un totale di $n$ passi per ogni ciclo completo. Poiché questo avviene in corrispondenza delle $n^{k-1}$ configurazioni sui nastri $2, \dots, k$ (o equivalentemente per ciascuno degli $n-1$ simboli residui del nastro $1$), in questa fase si compiono complessivamente
-        \[
-        (n-1) n^{k-1} = n^k - n^{k-1} \quad \text{passi.}
-        \]
+        \item \emph{Passo di rientro:} in $1$ passo riportiamo tutte le testine indietro di $-1$ (in posizione $n$) e, nello stesso passo, segniamo l'ultima cella di ciascuno dei nastri $2, \dots, k$ con un simbolo di blocco finale (ad esempio $\tilde{\#}$). In questo modo ogni nastro di lavoro ha entrambi gli estremi ben riconoscibili.
+        \item \emph{Serpentina:} ora il nastro $1$ è lungo $n-1$ (avendo cancellato la prima lettera) e i nastri $2, \dots, k$ sono tutti lunghi $n$. Eseguiamo una serpentina normale (ogni volta che avanziamo di $1$ su un nastro, percorriamo tutto il nastro subito sotto invertendo direzione, così da non sprecare passi per tornare a capo).
     \end{itemize}
-
-    \item \textbf{Fase 3 (Ultimo giro sui nastri $2, \dots, k-1$):}
-    Al termine della Fase~2 si aggiunge un ultimo giro con le seguenti modifiche:
+    Poiché il nastro $1$ è più corto di $1$, ogni passata sul nastro $1$ fa risparmiare $1$ passo. Contando esplicitamente:
     \begin{itemize}
-        \item Sul nastro $2$ si scorre tutta la parola come prima fino a raggiungere l'ultimo elemento (poiché sia il primo elemento $\hat{\#}$ sia il bordo destro sono riconosciuti dalla macchina, è possibile individuare l'ultimo elemento indipendentemente dalla direzione di percorrenza).
-        \item Non appena si raggiunge l'ultimo elemento sul nastro $2$, vengono effettuati tutti i giri rimanenti tranne quello sull'ultimo nastro (il nastro $k$), che non viene più considerato.
+        \item $1$ passo per il rientro in $(n, \dots, n)$;
+        \item $n^{k-1}$ righe sul nastro $1$, ciascuna lunga $n-1$ (quindi $n-2$ spostamenti): $n^{k-1}(n-2)$;
+        \item passaggi da una riga all'altra sui nastri $2, \dots, k$: $n^{k-1} - 1$.
     \end{itemize}
-    In questo modo si recuperano esattamente i passi mancanti:
+    In totale la Fase~2 impiega esattamente
     \[
-    n^{k-1} - n \quad \text{passi.}
+    1 + n^{k-1}(n-2) + (n^{k-1} - 1) = n^k - 2n^{k-1} + n^{k-1} = n^k - n^{k-1} \quad \text{passi.}
+    \]
+    \emph{Nota:} per $k = 2$ abbiamo $n^{k-1} = n$, quindi la somma di Fase~1 e Fase~2 è già $n + (n^2 - n) = n^2$ e la macchina si arresta qui.
+
+    \item \textbf{Fase 3 (Recupero dei passi mancanti, solo per $k \ge 3$):}
+    Dopo la Fase~2, il nastro $1$ resta fermo sul proprio bordo $\square$ e tutti gli altri $k-1$ nastri ($2, \dots, k$) si trovano già ai loro estremi con i marcatori di inizio $\hat{\#}$ e fine $\tilde{\#}$. Eseguiamo quindi un giro a serpentina sui soli $k-1$ nastri $2, \dots, k$, con una piccola modifica: \emph{saltiamo la primissima riga sul nastro $2$} (i primi $n$ passi), partendo direttamente dalla seconda riga fino alla fine.
+
+    Contando esplicitamente:
+    \begin{itemize}
+        \item $1$ passo per saltare subito alla seconda riga;
+        \item restanti $n^{k-2} - 1$ righe sul nastro $2$, ciascuna lunga $n$ (quindi $n-1$ spostamenti): $(n^{k-2} - 1)(n - 1)$;
+        \item passaggi tra queste righe sui nastri $3, \dots, k$: $n^{k-2} - 2$;
+        \item $1$ passo finale di arresto.
+    \end{itemize}
+    In totale la Fase~3 impiega esattamente
+    \[
+    1 + (n^{k-2} - 1)(n - 1) + (n^{k-2} - 2) + 1 = (n^{k-2} - 1)n = n^{k-1} - n \quad \text{passi.}
     \]
 \end{enumerate}
 
-\noindent\textbf{Tempo totale di esecuzione.} Sommando le tre fasi, per ogni $k \ge 3$ e ogni input $w$ di lunghezza $n \ge 2$, si ottiene
+\noindent\textbf{Conto totale.} Sommando i passi delle tre fasi otteniamo esattamente
 \[
-T_{\mu_k}(|w|)
-= \underbrace{n}_{\text{Fase 1}}
-+ \underbrace{(n^k - n^{k-1})}_{\text{Fase 2}}
-+ \underbrace{(n^{k-1} - n)}_{\text{Fase 3}}
+\underbrace{n}_{\text{Fase 1}}
++ \underbrace{\left(n^k - n^{k-1}\right)}_{\text{Fase 2}}
++ \underbrace{\left(n^{k-1} - n\right)}_{\text{Fase 3}}
 = n^k \quad \text{passi.}
 \]
-(Per $n=1$ lo stato iniziale gestisce direttamente l'arresto in $1^k = 1$ passo.) Pertanto $\mu_k$ è un $(n^k-1)$-timer.
 \end{enumerate}
-
 \end{sol}
 
 \newpage
