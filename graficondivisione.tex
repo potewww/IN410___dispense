@@ -15,7 +15,9 @@
     sgapp/.style={state, minimum size=0.6cm},
     sglam/.style={inner sep=1.5pt},
     sgbox/.style={draw, rounded corners=3pt, minimum width=2cm, minimum height=0.7cm},
-    sglbl/.style={font=\scriptsize, inner sep=1pt}
+    sglbl/.style={font=\scriptsize, inner sep=1pt},
+    sgd/.style={font=\scriptsize\bfseries, text=BrickRed, inner sep=1pt},
+    sgl/.style={font=\scriptsize\bfseries, text=RoyalBlue, inner sep=1pt}
 }
 
 % Ventaglio: \sgfan[opzioni]{nome}{x}{y}; definisce le coordinate
@@ -34,7 +36,7 @@
 
 Nel $\lambda$-calcolo calcolare significa sostituire l'argomento alla variabile legata. Se la variabile occorre più volte, l'argomento viene copiato per intero, e ogni sua parte non ancora calcolata dovrà essere calcolata una volta per ciascuna copia.\footnote{La $\beta$-riduzione e le nozioni di redesso e di forma normale sono introdotte nella sezione sul $\lambda$-calcolo (Definizione~\ref{def:beta0}).}
 
-I \emph{grafi di condivisione} rappresentano i $\lambda$-termini in modo da evitare queste copie: l'argomento resta unico, le occorrenze della variabile che lo richiedono vengono raccolte da un nodo apposito (il \emph{ventaglio}) e il calcolo procede per modifiche \emph{locali} del grafo, che copiano un pezzo alla volta e solo quando è necessario.\footnote{Lo scopo è eseguire il minor numero possibile di $\beta$-riduzioni. La nozione di numero minimo di $\beta$-riduzioni la dobbiamo ancora fare.}
+I \emph{grafi di condivisione} rappresentano i $\lambda$-termini in modo da evitare queste copie: l'argomento resta unico, le occorrenze della variabile che lo richiedono vengono raccolte da un nodo apposito (il \emph{ventaglio}) e il calcolo procede per modifiche \emph{locali} del grafo, che copiano un pezzo alla volta e solo quando è necessario.\footnote{Lo scopo è eseguire il minor numero possibile di $\beta$-riduzioni. Il numero minimo di $\beta$-riduzioni necessarie per arrivare alla forma normale di un termine non è stato trattato nella sezione sul $\lambda$-calcolo. Una strategia di riduzione che raggiunge questo minimo si dice \emph{ottimale} (riduzione ottimale di Lévy). Nella $\beta$-riduzione ordinaria un redesso contenuto nell'argomento viene duplicato insieme all'argomento, e va poi calcolato una volta per ciascuna copia; la condivisione permette di calcolarlo una volta sola.}
 
 L'idea si articola in tre passi.
 \begin{enumerate}
@@ -45,6 +47,110 @@ L'idea si articola in tre passi.
 
 Nei disegni gli archi sono orientati, la radice del termine è in alto e le variabili sono in basso.
 
+\subsection{L'albero sintattico}
+
+Il punto di partenza per costruire il grafo di un termine è il suo albero sintattico, che registra la successione delle regole della grammatica usate per costruirlo.
+
+\begin{defi}[Albero sintattico]\label{def:sg-albero}
+L'\emph{albero sintattico} $\mathcal T(t)$ di un $\lambda$-termine $t$ è l'albero con radice definito per induzione strutturale su $t$:
+\begin{enumerate}
+    \item se $t=x\in V$, $\mathcal T(x)$ è la sola foglia $x$;
+    \item se $t=(u)v$, la radice è un nodo $@$ con due figli ordinati: a sinistra $\mathcal T(u)$ (la \emph{funzione}), a destra $\mathcal T(v)$ (l'\emph{argomento});
+    \item se $t=\lambda x\,u$, la radice è un nodo $\lambda x$ con un solo figlio, $\mathcal T(u)$.
+\end{enumerate}
+Una foglia $x$ è \emph{legata} dal primo nodo $\lambda x$ che si incontra risalendo dalla foglia verso la radice; se un tale nodo non esiste, è \emph{libera}.
+\end{defi}
+
+Indichiamo con $\delta=\lambda x\,(x)x$ il duplicatore e con $I=\lambda z\,z$ l'identità.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[sg]
+% delta
+\node[sglam] (L) at (0,3) {$\lambda x$};
+\node[sgapp] (A) at (0,1.8) {$@$};
+\node (x1) at (-0.7,0.7) {$x$};
+\node (x2) at (0.7,0.7) {$x$};
+\draw (L) -- (A) (A) -- (x1) (A) -- (x2);
+\node[sglbl] at (0,-0.1) {$\mathcal T(\delta)$};
+% I
+\node[sglam] (M) at (3,3) {$\lambda z$};
+\node (z) at (3,1.8) {$z$};
+\draw (M) -- (z);
+\node[sglbl] at (3,-0.1) {$\mathcal T(I)$};
+% (delta)I
+\node[sgapp] (R) at (7.2,4.2) {$@$};
+\node[sglam] (L2) at (6.2,3) {$\lambda x$};
+\node[sgapp] (A2) at (6.2,1.8) {$@$};
+\node (y1) at (5.5,0.7) {$x$};
+\node (y2) at (6.9,0.7) {$x$};
+\node[sglam] (M2) at (8.4,3) {$\lambda z$};
+\node (z2) at (8.4,1.8) {$z$};
+\draw (R) -- (L2) -- (A2) (A2) -- (y1) (A2) -- (y2) (R) -- (M2) -- (z2);
+\node[sglbl] at (7.2,-0.1) {$\mathcal T((\delta)I)$};
+\end{tikzpicture}
+\caption{Gli alberi sintattici di $\delta$, di $I$ e di $(\delta)I$.}
+\label{fig:sg-alberi}
+\end{figure}
+
+Dall'albero sintattico si passa al grafo di condivisione in due passi: prima le foglie legate a uno stesso $\lambda$ vengono raccolte in un ventaglio, collegato a quel $\lambda$; poi si orientano gli archi e si inseriscono i nodi di assioma e di taglio.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[sg]
+\node[sgapp] (R) at (1,4.2) {$@$};
+\node[sglam] (L) at (0,3) {$\lambda$};
+\node[sgapp] (A) at (0,1.8) {$@$};
+\sgfan[very thick]{F}{0}{0.4}
+\node[sglam] (M) at (2.6,3) {$\lambda$};
+\sgfan[very thick]{G}{2.6}{1.6}
+\draw (R) -- (L) -- (A) (R) -- (M);
+\draw[very thick] (A.south west) to[bend right=20] (F-tl);
+\draw[very thick] (A.south east) to[bend left=20] (F-tr);
+\draw[very thick, rounded corners=8pt] (F-b) -- (0,-0.2) -- (-1.3,-0.2) -- (-1.3,3) -- (L);
+\draw[very thick] (M.south east) to[bend left=30] (G-t);
+\draw[very thick, rounded corners=8pt] (G-b) -- (2.6,0.9) -- (1.8,0.9) -- (1.8,2.6) -- (M.south west);
+\end{tikzpicture}
+\caption{Primo passo per $(\delta)I$: le foglie sono sostituite dai ventagli, e il nome delle variabili legate scompare.}
+\label{fig:sg-albero-ventagli}
+\end{figure}
+
+\begin{exam}
+Sia $t=\lambda x\,((\underline 2)(x)(y)x)x$, dove $\underline 2=\lambda f\,\lambda x\,(f)(f)x$. L'albero sintattico di $(t)\delta$ è il seguente.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[sg, scale=0.85, transform shape]
+\node[sgapp] (R) at (1,8) {$@$};
+\node[sglam] (Lx) at (-0.5,6.9) {$\lambda x$};
+\node[sgapp] (A) at (-0.5,5.8) {$@$};
+\node[sgapp] (B) at (-1.6,4.7) {$@$};
+\node (x0) at (0.4,4.7) {$x$};
+\node[sglam] (Lf) at (-2.8,3.6) {$\lambda f$};
+\node[sglam] (Ly) at (-2.8,2.5) {$\lambda x$};
+\node[sgapp] (C) at (-2.8,1.4) {$@$};
+\node (f1) at (-3.6,0.3) {$f$};
+\node[sgapp] (D) at (-2,0.3) {$@$};
+\node (f2) at (-2.7,-0.8) {$f$};
+\node (x3) at (-1.3,-0.8) {$x$};
+\node[sgapp] (E) at (-0.4,3.6) {$@$};
+\node (x4) at (-1.1,2.5) {$x$};
+\node[sgapp] (F) at (0.4,2.5) {$@$};
+\node (y) at (-0.3,1.4) {$y$};
+\node (x5) at (1.1,1.4) {$x$};
+\node[sglam] (M) at (2.6,6.9) {$\lambda x$};
+\node[sgapp] (G) at (2.6,5.8) {$@$};
+\node (x6) at (1.9,4.7) {$x$};
+\node (x7) at (3.3,4.7) {$x$};
+\draw (R) -- (Lx) -- (A) -- (B) -- (Lf) -- (Ly) -- (C) -- (D);
+\draw (A) -- (x0) (B) -- (E) (C) -- (f1) (D) -- (f2) (D) -- (x3);
+\draw (E) -- (x4) (E) -- (F) (F) -- (y) (F) -- (x5);
+\draw (R) -- (M) -- (G) (G) -- (x6) (G) -- (x7);
+\end{tikzpicture}
+\caption{L'albero sintattico di $(t)\delta$.}
+\label{fig:sg-albero-esonero}
+\end{figure}
+\end{exam}
+
 \subsection{Nodi e grafi}
 
 \begin{defi}[Nodi]\label{def:sg-nodi}
@@ -54,11 +160,11 @@ Un \emph{nodo} ha un \emph{tipo}, che ne determina le \emph{porte}. Ogni porta �
     \item \emph{nome} $x$, per ogni $x\in V$: una premessa, nessuna uscita;
     \item \emph{assioma}: nessuna premessa, due uscite;
     \item \emph{taglio}: due premesse, nessuna uscita;
-    \item \emph{ventaglio} $\nabla_n$, per ogni $n\ge 1$: $n$ premesse e un'uscita;
+    \item \emph{ventaglio} $\nabla_n$, per ogni $n\ge 0$: $n$ premesse e un'uscita;
     \item \emph{applicazione} $@$: due premesse, \texttt{root} e \texttt{arg}, e un'uscita \texttt{fun};
     \item \emph{astrazione} $\lambda$: due premesse, \texttt{par} e \texttt{body}, e un'uscita \texttt{root}.
 \end{enumerate}
-Le due uscite di un assioma, le due premesse di un taglio e le $n$ premesse di un ventaglio non sono distinte tra loro. Le premesse di $@$ e di $\lambda$ sono invece distinte dal loro nome.
+Le due uscite di un assioma e le due premesse di un taglio non sono distinte tra loro. Le premesse di $@$ e di $\lambda$ sono invece distinte dal loro nome. Le $n$ premesse di un ventaglio sono numerate da $1$ a $n$: la numerazione si sceglie liberamente quando si costruisce il grafo, e poi viene rispettata dalle regole di riscrittura.
 \end{defi}
 
 \begin{figure}[H]
@@ -141,13 +247,13 @@ Per $t\in\Lambda$ definiamo $G^\circ(t)$ come segue.
         \item un'uscita di $o$ va nella premessa \texttt{root} di $@$.
     \end{itemize}
     La radice di $G^\circ(t)$ è l'altra uscita di $o$, e le uscite di occorrenza sono quelle di $G^\circ(u)$ e di $G^\circ(v)$.
-    \item[3)] Se $t=\lambda x\,u$, supponiamo che $x$ occorra libera in $u$.\footnote{Il caso in cui $x$ non occorre libera in $u$ lo dobbiamo ancora fare.} Siano $\omega_1,\dots,\omega_k$ ($k\ge1$) le uscite di occorrenza di $G^\circ(u)$ etichettate con $x$. $G^\circ(t)$ si ottiene da $G^\circ(u)$ aggiungendo un'astrazione $\lambda$, un ventaglio $\nabla_k$ e i seguenti archi:
+    \item[3)] Se $t=\lambda x\,u$, e siano $\omega_1,\dots,\omega_k$ ($k\ge0$) le uscite di occorrenza di $G^\circ(u)$ etichettate con $x$. $G^\circ(t)$ si ottiene da $G^\circ(u)$ aggiungendo un'astrazione $\lambda$, un ventaglio $\nabla_k$ e i seguenti archi:
     \begin{itemize}
         \item $\omega_1,\dots,\omega_k$ vanno nelle $k$ premesse di $\nabla_k$;
         \item l'uscita di $\nabla_k$ va nella premessa \texttt{par} di $\lambda$;
         \item l'uscita $\rho$ di $G^\circ(u)$ va nella premessa \texttt{body} di $\lambda$.
     \end{itemize}
-    La radice di $G^\circ(t)$ è l'uscita \texttt{root} di $\lambda$, e le sue uscite di occorrenza sono quelle di $G^\circ(u)$ non etichettate con $x$.
+    La radice di $G^\circ(t)$ è l'uscita \texttt{root} di $\lambda$, e le sue uscite di occorrenza sono quelle di $G^\circ(u)$ non etichettate con $x$. Se $x$ non occorre libera in $u$ si ha $k=0$: il ventaglio $\nabla_0$, senza premesse, è un nodo di \emph{cancellazione}.\footnote{Corrisponde al fatto che in $(\lambda x\,u)v$, se $x\notin\mathrm{FV}(u)$, l'argomento $v$ viene cancellato. Le regole per eliminare la parte del grafo che rappresenta $v$ non le trattiamo: per la rilettura basta osservare che essa non è più raggiunta a partire dalla radice.}
 \end{enumerate}
 \end{defi}
 
@@ -206,7 +312,7 @@ Sia $t\in\Lambda$. Il grafo $G(t)$ si ottiene da $G^\circ(t)$ come segue:
 \end{defi}
 
 \begin{prop}\label{prop:sg-ben-formato}
-Per ogni $t\in\Lambda$ (con la restrizione della Definizione~\ref{def:sg-pregrafo}, punto 3)) $G^\circ(t)$ è un grafo, le cui uscite libere sono la radice $\rho$ e le uscite di occorrenza. Inoltre $G(t)$ è un grafo di condivisione.
+Per ogni $t\in\Lambda$, $G^\circ(t)$ è un grafo, le cui uscite libere sono la radice $\rho$ e le uscite di occorrenza. Inoltre $G(t)$ è un grafo di condivisione.
 \end{prop}
 \begin{proof}
 Per induzione strutturale su $t$. Per $t=x$ l'unico nodo è un assioma, con le due uscite libere $\rho$ e $\omega$. Per $t=(u)v$, per ipotesi induttiva ogni premessa di $G^\circ(u)$ e di $G^\circ(v)$ è bersaglio di un arco, e le due premesse di $c$, la premessa \texttt{arg} e la premessa \texttt{root} di $@$ lo sono per costruzione. Le uscite che si consumano sono $\rho$ di $G^\circ(u)$ e di $G^\circ(v)$, l'uscita \texttt{fun} e una uscita di $o$, quindi restano libere l'altra uscita di $o$ e le uscite di occorrenza. Il caso $t=\lambda x\,u$ è analogo: si consumano le uscite $\omega_1,\dots,\omega_k$, l'uscita di $\nabla_k$ e $\rho$ di $G^\circ(u)$, e le premesse di $\nabla_k$ e di $\lambda$ sono bersaglio di un arco ciascuna. Infine, in $G(t)$ le uscite libere di $G^\circ(t)$ sono tutte consumate: $\rho$ da $T$ e le uscite di occorrenza dai ventagli. \qedhere
@@ -277,13 +383,122 @@ Costruiamo i grafi di $x$, di $(x)x$ e di $\delta=\lambda x\,(x)x$.
 \end{enumerate}
 \end{exam}
 
+\subsection{Profondità e lift}
+
+Per decidere che cosa fare quando due ventagli si incontrano, o quando un ventaglio incontra un altro nodo, ai nodi del grafo si assegna un numero intero.
+
+\begin{defi}[Profondità e lift]\label{def:sg-profondita}
+In $G(t)$ la \emph{profondità} dei nodi è assegnata a partire dalla radice secondo le regole seguenti:
+\begin{enumerate}
+    \item la radice $T$ e i nomi delle variabili libere hanno profondità $0$;
+    \item passando nell'argomento di un'applicazione (porta \texttt{arg}) la profondità aumenta di $1$;
+    \item in tutti gli altri passaggi la profondità non cambia;
+    \item un ventaglio ha la profondità del nodo a cui porta la sua uscita, cioè del $\lambda$ che lega la variabile, oppure del nome.
+\end{enumerate}
+Il \emph{lift} di una premessa di un ventaglio è la differenza tra la profondità dell'occorrenza di variabile da cui arriva l'arco e la profondità del ventaglio.
+\end{defi}
+
+Nei disegni le profondità sono scritte in \textcolor{BrickRed}{rosso} e i lift in \textcolor{RoyalBlue}{blu}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[sg]
+\node[state] (T) at (0,7.6) {$T$};
+\node[sgax] (r) at (0,6.7) {};
+\node[sgapp] (A) at (0,5.8) {$@$};
+\node[sgcut] (c) at (-1.6,5) {};
+\node[sglam] (L) at (-1.6,4) {$\lambda$};
+\node[sgax] (rb) at (-1,3.1) {};
+\node[sgapp] (B) at (-1,2.2) {$@$};
+\node[sgcut] (c2) at (-2.2,1.5) {};
+\node[sgax] (x1) at (-2.2,0.7) {};
+\node[sgax] (x2) at (0.2,1.2) {};
+\sgfan{F}{-1}{-0.3}
+\node[sglam] (M) at (2,4) {$\lambda$};
+\node[sgax] (z) at (2.8,3) {};
+\sgfan{G}{2.8}{1.8}
+\draw[->] (r) -- (T);
+\draw[->] (r) -- (A);
+\draw[->] (A.south west) -- (c);
+\draw[->] (L) -- (c);
+\draw[->] (M) -- (A.south east);
+\draw[->] (rb) -- (L.south east);
+\draw[->] (rb) -- (B);
+\draw[->] (B.south west) -- (c2);
+\draw[->] (x1) -- (c2);
+\draw[->] (x1) -- (F-tl);
+\draw[->] (x2) -- (B.south east);
+\draw[->] (x2) -- (F-tr);
+\draw[->, rounded corners=8pt] (F-b) -- (-1,-1) -- (-3.2,-1) -- (-3.2,3.6) -- (L.south west);
+\draw[->] (z) -- (M.south east);
+\draw[->] (z) -- (G-t);
+\draw[->, rounded corners=8pt] (G-b) -- (2.8,1.1) -- (1.4,1.1) -- (1.4,3.6) -- (M.south west);
+\node[sgd] at (0.55,7.6) {$0$};
+\node[sgd] at (0.5,5.8) {$0$};
+\node[sgd] at (-1.15,4) {$0$};
+\node[sgd] at (-0.5,2.2) {$0$};
+\node[sgd] at (-0.5,-0.3) {$0$};
+\node[sgd] at (2.45,4) {$1$};
+\node[sgd] at (3.3,1.8) {$1$};
+\node[sgl] at (-1.45,0.15) {$0$};
+\node[sgl] at (-0.55,0.15) {$1$};
+\node[sgl] at (3.05,2.25) {$0$};
+\end{tikzpicture}
+\caption{$G((\delta)I)$ con profondità e lift. La seconda occorrenza di $x$ sta in un argomento, quindi ha lift $1$.}
+\label{fig:sg-profondita}
+\end{figure}
+
 \subsection{Regole di riscrittura}
 
-Il calcolo avviene attorno ai nodi di taglio. Un taglio unisce due archi che arrivano da uscite, e le regole dicono cosa fare a seconda di cosa c'è all'altro capo di questi archi. Le regole sono tre: la prima elimina un assioma, la seconda fa incontrare un'applicazione e un'astrazione (è il passo di calcolo vero e proprio), la terza copia un nodo quando i due nodi che si incontrano non sono fatti per annullarsi a vicenda.
+Il calcolo avviene attorno ai nodi di taglio (\emph{cut}). In ogni nodo che ha un'uscita, questa uscita si chiama \emph{porta principale}: è l'uscita di un assioma, l'uscita \texttt{fun} di $@$, l'uscita \texttt{root} di $\lambda$ e l'uscita di un ventaglio.
+
+\begin{defi}[Coppia attiva]\label{def:sg-coppia-attiva}
+Un taglio $c$ le cui due premesse ricevono le porte principali di due nodi $f$ e $g$ si dice un \emph{redesso del grafo}, e $\{f,g\}$ è una \emph{coppia attiva}. Le regole di riscrittura si applicano solo alle coppie attive. La regola da applicare dipende dal tipo dei due nodi e, se sono ventagli, dalle loro profondità.
+\end{defi}
+
+Le radici $T$ e i nomi non hanno uscita, quindi non compaiono mai in una coppia attiva.
+
+\begin{defi}[Nodi duali]\label{def:sg-duali}
+Due nodi che formano una coppia attiva si dicono \emph{duali} se sono:
+\begin{enumerate}
+    \item un'applicazione $@$ e un'astrazione $\lambda$;
+    \item due ventagli $\nabla_n$ e $\nabla_n$ della \emph{stessa profondità} (e quindi, per la costruzione, con lo stesso numero $n$ di premesse).
+\end{enumerate}
+Tutte le altre coppie di nodi \emph{non} sono duali. In particolare non sono duali:
+\begin{itemize}
+    \item un ventaglio e un'applicazione, e un ventaglio e un'astrazione;
+    \item due ventagli con profondità diversa;
+    \item due applicazioni, o due astrazioni (coppie che non si presentano nelle riduzioni di $G(t)$, e per le quali non è data alcuna regola);
+    \item un assioma e un qualsiasi altro nodo (l'assioma si elimina con una regola a parte).
+\end{itemize}
+\end{defi}
+
+La tabella riassume la regola da applicare a ciascuna coppia attiva.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{c|c|c|c|c}
+ & assioma & $@$ & $\lambda$ & $\nabla_m$ (prof.\ $d'$)\\\hline
+assioma & \multicolumn{4}{c}{assioma-taglio}\\\hline
+$@$ & & non si presenta & annichilazione & commutazione\\\hline
+$\lambda$ & & & non si presenta & commutazione\\\hline
+$\nabla_n$ (prof.\ $d$) & & & & \begin{tabular}{@{}c@{}}annichilazione se $d=d'$\\commutazione se $d\neq d'$\end{tabular}
+\end{tabular}
+\end{center}
+
+\begin{rema}[Perché proprio queste coppie]
+Due nodi duali sono fatti per annullarsi a vicenda: scompaiono entrambi e ciò che arrivava in uno viene messo in contatto con ciò che arrivava nell'altro. Un'applicazione e un'astrazione sono duali perché la loro interazione è la $\beta$-riduzione. Due ventagli della stessa profondità sono i due capi di una stessa duplicazione: il secondo disfa ciò che ha fatto il primo. Un ventaglio, invece, non può annullarsi con un'applicazione o con un'astrazione, perché ha il compito di duplicarle: quando le incontra le copia, e per questo la regola è la commutazione. Due ventagli di profondità diversa appartengono a duplicazioni diverse, una dentro l'altra: quello di profondità minore, che è il più esterno, duplica l'altro.
+\end{rema}
 
 \begin{defi}[Regola assioma-taglio]\label{def:sg-assioma-taglio}
-Sia $c$ un taglio, una cui premessa riceve un arco da un'uscita $s$ e l'altra riceve un arco da un'uscita di un assioma $o$, con $s$ non uscita di $o$. Sia $p$ la premessa in cui entra l'arco che esce dall'altra uscita di $o$. Si eliminano $c$ e $o$ e si aggiunge un arco da $s$ a $p$.
+Sia $c$ un taglio le cui premesse ricevono gli archi da due uscite: l'uscita $s$ di un nodo qualsiasi e un'uscita di un assioma $o$, con $s$ non uscita di $o$. Sia $p$ la premessa in cui entra l'arco che esce dall'altra uscita di $o$. La regola di \emph{assioma-taglio} fa questo:
+\begin{enumerate}
+    \item si eliminano $c$ e $o$;
+    \item si aggiunge un arco dall'uscita $s$ alla premessa $p$.
+\end{enumerate}
+Nessuna profondità cambia. Se $s$ è l'uscita di un altro assioma, la regola si può applicare in due modi diversi (a ciascuno dei due assiomi), con lo stesso risultato.
 \end{defi}
+
 
 \begin{figure}[H]
 \centering
@@ -320,12 +535,19 @@ ha due premesse e nessuna conclusione attiva per la formula tagliata (corrispond
 (o, equivalentemente, con $A$ al posto di $A^\perp$ sulla derivazione di destra). Nel grafo (Figura~\ref{fig:sg-assioma-taglio}), l'uscita $s$ corrisponde alla conclusione della sotto-derivazione $\vdash \Delta, A$, mentre la premessa $p$ corrisponde al contesto che riceve tale conclusione: eliminare $o$ e $c$ equivale esattamente a collegare direttamente la derivazione al suo destinatario, senza passare per l'identità logica dell'assioma.
 \end{rema}
 
-\begin{defi}[Nodi duali]\label{def:sg-duali}
-Un'applicazione $@$ e un'astrazione $\lambda$ si dicono \emph{duali}: hanno lo stesso numero di premesse, e le premesse si corrispondono così: \texttt{arg} con \texttt{par}, e \texttt{root} con \texttt{body}.\footnote{Come estendere la dualità ai ventagli, e quindi come trattare un taglio tra due ventagli con lo stesso numero di premesse, lo dobbiamo ancora fare.}
-\end{defi}
-
-\begin{defi}[Regola di annichilazione]\label{def:sg-annichilazione}
-Sia $c$ un taglio le cui premesse ricevono l'uscita \texttt{fun} di un'applicazione $f$ e l'uscita \texttt{root} di un'astrazione $g$. Siano $s_{\mathrm{arg}}$ e $s_{\mathrm{root}}$ le uscite da cui arrivano gli archi nelle premesse \texttt{arg} e \texttt{root} di $f$, e $t_{\mathrm{par}}$ e $t_{\mathrm{body}}$ le uscite da cui arrivano gli archi nelle premesse \texttt{par} e \texttt{body} di $g$. Si eliminano $f$, $g$ e $c$ e si aggiungono due tagli: uno con premesse in arrivo da $s_{\mathrm{arg}}$ e da $t_{\mathrm{par}}$ e uno con premesse in arrivo da $s_{\mathrm{root}}$ e da $t_{\mathrm{body}}$.
+\begin{defi}[Regola di annichilazione tra applicazione e astrazione]\label{def:sg-annichilazione}
+Sia $c$ un taglio le cui premesse ricevono l'uscita \texttt{fun} di un'applicazione $f$ e l'uscita \texttt{root} di un'astrazione $g$. Le premesse di $f$ e di $g$ ricevono gli archi seguenti:
+\begin{itemize}
+    \item la premessa \texttt{arg} di $f$ riceve l'arco dall'uscita $s_{\mathrm{arg}}$, e la premessa \texttt{root} di $f$ dall'uscita $s_{\mathrm{root}}$;
+    \item la premessa \texttt{par} di $g$ riceve l'arco dall'uscita $t_{\mathrm{par}}$, e la premessa \texttt{body} di $g$ dall'uscita $t_{\mathrm{body}}$.
+\end{itemize}
+La regola di \emph{annichilazione} fa questo:
+\begin{enumerate}
+    \item si eliminano i nodi $f$, $g$ e $c$ (e gli archi che li collegano);
+    \item si aggiunge un taglio $c_1$ le cui premesse ricevono gli archi da $s_{\mathrm{arg}}$ e da $t_{\mathrm{par}}$;
+    \item si aggiunge un taglio $c_2$ le cui premesse ricevono gli archi da $s_{\mathrm{root}}$ e da $t_{\mathrm{body}}$.
+\end{enumerate}
+Le profondità degli altri nodi non cambiano.
 \end{defi}
 
 \begin{figure}[H]
@@ -364,19 +586,69 @@ Sia $c$ un taglio le cui premesse ricevono l'uscita \texttt{fun} di un'applicazi
 Nell'annichilazione i nodi $f$ e $g$ scompaiono e ciò che arrivava in $f$ viene messo in contatto con ciò che arrivava in $g$: l'argomento (\texttt{arg}) con il parametro (\texttt{par}), e la radice (\texttt{root}) con il corpo (\texttt{body}). Questo è il passo corrispondente alla $\beta$-riduzione (Definizione~\ref{def:beta0}): il redesso $(\lambda x\,v)u$ si calcola in $v\sbq{u/x}$.
 \end{rema}
 
-Quando i due nodi collegati da un taglio non sono duali, non possono semplicemente annullarsi, e si procede con una commutazione: i nodi non si eliminano, ma si scambiano di posto.
+\begin{defi}[Regola di annichilazione tra ventagli]\label{def:sg-annichilazione-ventagli}
+Siano $f$ e $g$ due ventagli duali, cioè due ventagli $\nabla_n$ della stessa profondità $d$, e sia $c$ un taglio le cui premesse ricevono le uscite di $f$ e di $g$. Le premesse dei ventagli sono numerate da $1$ a $n$. Siano $s_i$ l'uscita da cui arriva l'arco nella $i$-esima premessa di $f$ e $t_i$ l'uscita da cui arriva l'arco nella $i$-esima premessa di $g$, per $1\le i\le n$. La regola fa questo:
+\begin{enumerate}
+    \item si eliminano $f$, $g$ e $c$;
+    \item per ogni $i=1,\dots,n$ si aggiunge un taglio $c_i$, le cui premesse ricevono gli archi da $s_i$ e da $t_i$.
+\end{enumerate}
+Se $n=0$ non si aggiunge nessun taglio: i due ventagli semplicemente scompaiono.
+\end{defi}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[sg]
+\node[state] (f) at (0,3) {$\nabla_n$};
+\node[sgcut] (c) at (0,1.8) {};
+\node[state] (g) at (0,0.6) {$\nabla_n$};
+\draw[->] (-0.8,4.3) -- node[sglbl] {$s_1$} (f.north west);
+\draw[->] (0.8,4.3) -- node[sglbl,swap] {$s_n$} (f.north east);
+\draw[->] (-0.8,-0.7) -- node[sglbl,swap] {$t_1$} (g.south west);
+\draw[->] (0.8,-0.7) -- node[sglbl] {$t_n$} (g.south east);
+\draw[->] (f) -- (c);
+\draw[->] (g) -- (c);
+\node[sglbl] at (0,4) {$\cdots$};
+\node[sglbl] at (0,-0.4) {$\cdots$};
+\node[sgd] at (0.7,3) {$d$};
+\node[sgd] at (0.7,0.6) {$d$};
+\node at (2.3,1.8) {$\Longrightarrow$};
+\node[sgcut, very thick] (c1) at (4,1.8) {};
+\node[sgcut, very thick] (cn) at (6,1.8) {};
+\draw[->, very thick] (4,3.3) -- node[sglbl] {$s_1$} (c1);
+\draw[->, very thick] (4,0.3) -- node[sglbl,swap] {$t_1$} (c1);
+\draw[->, very thick] (6,3.3) -- node[sglbl] {$s_n$} (cn);
+\draw[->, very thick] (6,0.3) -- node[sglbl,swap] {$t_n$} (cn);
+\node at (5,1.8) {$\cdots$};
+\end{tikzpicture}
+\caption{Annichilazione di due ventagli con la stessa profondità.}
+\label{fig:sg-annichilazione-ventagli}
+\end{figure}
+
+
+Quando i due nodi di una coppia attiva non sono duali non possono annullarsi, e si procede con una commutazione: i nodi non si eliminano, ma si scambiano di posto, e uno dei due viene copiato.
 
 \begin{defi}[Regola di commutazione]\label{def:sg-commutazione}
-Sia $c$ un taglio le cui premesse ricevono le uscite di due nodi $f$ e $g$ non duali, ciascuno di tipo applicazione, astrazione o ventaglio (se sono due ventagli, supponiamo che abbiano un numero diverso di premesse). Siano $n$ e $m$ il numero di premesse di $f$ e di $g$, enumerate in un ordine qualsiasi. Siano $s_1,\dots,s_n$ le uscite da cui arrivano gli archi nelle premesse di $f$ e $t_1,\dots,t_m$ quelle da cui arrivano gli archi nelle premesse di $g$. Si eliminano $f$, $g$ e $c$ e si aggiungono:
+Sia $c$ un taglio le cui premesse ricevono le uscite di due nodi $f$ e $g$ \emph{non} duali, e supponiamo che $f$ sia un ventaglio $\nabla_n$ ($n\ge0$) di profondità $d$ e con lift $\ell_1,\dots,\ell_n$. Il nodo $g$ è un'applicazione, un'astrazione o un ventaglio, ha $m$ premesse ($m=2$ se è un'applicazione o un'astrazione) e ha profondità $d'$ con $d<d'$. Se $g$ è un ventaglio, $f$ è quello di profondità minore, cioè quello che copia. Le premesse di $f$ e di $g$ sono numerate, rispettivamente, da $1$ a $n$ e da $1$ a $m$ (nelle applicazioni e nelle astrazioni la numerazione è una qualsiasi numerazione fissata delle loro due premesse). Siano $s_1,\dots,s_n$ le uscite da cui arrivano gli archi nelle premesse di $f$ e $t_1,\dots,t_m$ quelle da cui arrivano gli archi nelle premesse di $g$. La regola di \emph{commutazione} fa questo:
+\begin{enumerate}
+    \item si eliminano $f$, $g$ e $c$;
+    \item si aggiungono $n$ copie $g_1,\dots,g_n$ di $g$ e $m$ copie $f_1,\dots,f_m$ di $f$;
+    \item si aggiungono $n\cdot m$ assiomi $o_{ij}$, per $1\le i\le n$ e $1\le j\le m$, collegati così: un'uscita di $o_{ij}$ va nella $j$-esima premessa di $g_i$, l'altra uscita di $o_{ij}$ va nella $i$-esima premessa di $f_j$;
+    \item si aggiungono $n$ tagli $c_i$, con premesse in arrivo da $s_i$ e dall'uscita di $g_i$;
+    \item si aggiungono $m$ tagli $d_j$, con premesse in arrivo da $t_j$ e dall'uscita di $f_j$.
+\end{enumerate}
+Le profondità e i lift dei nodi nuovi sono questi:
 \begin{itemize}
-    \item $n$ copie $g_1,\dots,g_n$ di $g$ e $m$ copie $f_1,\dots,f_m$ di $f$;
-    \item $n\cdot m$ assiomi $o_{ij}$, per $1\le i\le n$ e $1\le j\le m$;
-    \item $n$ tagli $c_i$, con premesse in arrivo da $s_i$ e dall'uscita di $g_i$;
-    \item $m$ tagli $d_j$, con premesse in arrivo da $t_j$ e dall'uscita di $f_j$;
-    \item per ogni $i,j$ un arco da un'uscita di $o_{ij}$ alla $j$-esima premessa di $g_i$ e un arco dall'altra uscita di $o_{ij}$ alla $i$-esima premessa di $f_j$.
+    \item ogni copia $f_j$ ha la stessa profondità $d$ e gli stessi lift $\ell_1,\dots,\ell_n$ di $f$;
+    \item la copia $g_i$ ha profondità $d'+\ell_i-1$; se $g$ è un ventaglio, $g_i$ ha gli stessi lift di $g$.
 \end{itemize}
-In particolare le $i$-esime premesse di tutte le $f_j$ sono collegate alle $j$-esime premesse di $g_i$.
 \end{defi}
+
+La regola ha tre casi particolari che conviene tenere presenti.
+\begin{itemize}
+    \item Se $n=1$, $f$ ha una sola premessa e $g$ ha una sola copia $g_1$, mentre di $f$ si hanno $m$ copie, una per ogni premessa di $g$.
+    \item Se $n\ge2$, $g$ viene copiato $n$ volte: è il ventaglio che dice quante copie fare.
+    \item Se $n=0$, $f$ non ha premesse (è un nodo di cancellazione) e non si fa nessuna copia di $g$. Si aggiungono $m$ ventagli $\nabla_0$, uno per ogni premessa di $g$: la cancellazione si propaga a tutto ciò che arrivava in $g$. In modo simmetrico, se $m=0$ le copie di $g$ sono $n$ ventagli $\nabla_0$, ciascuno in taglio con una delle uscite $s_i$, e non resta alcuna copia di $f$.
+\end{itemize}
 
 \begin{figure}[H]
 \centering
@@ -385,51 +657,242 @@ In particolare le $i$-esime premesse di tutte le $f_j$ sono collegate alle $j$-e
 \node[state] (f) at (0,4.0) {$f$};
 \node[sgcut] (c) at (0,2.7) {};
 \node[state] (g) at (0,1.4) {$g$};
-\draw[->] (-0.5,5.4) -- node[sglbl] {$s_1$} (f.north west);
-\draw[->] (0.5,5.4) -- node[sglbl,swap] {$s_2$} (f.north east);
+\draw[->] (-0.6,5.4) -- node[sglbl] {$s_1$} (f.north west);
+\draw[->] (0.6,5.4) -- node[sglbl,swap] {$s_n$} (f.north east);
+\node[sglbl] at (0,5.1) {$\cdots$};
+\draw[->] (-0.6,0.0) -- node[sglbl,swap] {$t_1$} (g.south west);
+\draw[->] (0.6,0.0) -- node[sglbl] {$t_m$} (g.south east);
+\node[sglbl] at (0,0.3) {$\cdots$};
+\draw[->] (f) -- (c);
+\draw[->] (g) -- (c);
+\node[sgd] at (0.65,4.0) {$d$};
+\node[sgd] at (0.65,1.4) {$d'$};
+\node[sgl] at (-1.1,4.9) {$\ell_1$};
+\node[sgl] at (1.1,4.9) {$\ell_n$};
+\node at (2.2,2.7) {$\Longrightarrow$};
+% Dopo
+\node[state, very thick] (g1) at (5,4.4) {$g_1$};
+\node[state, very thick] (gn) at (9,4.4) {$g_n$};
+\node[sglbl] at (7,4.4) {$\cdots$};
+\node[state, very thick] (f1) at (5,1.0) {$f_1$};
+\node[state, very thick] (fm) at (9,1.0) {$f_m$};
+\node[sglbl] at (7,1.0) {$\cdots$};
+\node[sgcut, very thick] (c1) at (5,6.0) {};
+\node[sgcut, very thick] (cn) at (9,6.0) {};
+\node[sgcut, very thick] (d1) at (5,-0.6) {};
+\node[sgcut, very thick] (dm) at (9,-0.6) {};
+\draw[->, very thick] (5,7.3) -- node[sglbl] {$s_1$} (c1);
+\draw[->, very thick] (9,7.3) -- node[sglbl] {$s_n$} (cn);
+\draw[->, very thick] (g1.north) -- (c1);
+\draw[->, very thick] (gn.north) -- (cn);
+\draw[->, very thick] (f1.south) -- (d1);
+\draw[->, very thick] (fm.south) -- (dm);
+\draw[->, very thick] (5,-1.9) -- node[sglbl,swap] {$t_1$} (d1);
+\draw[->, very thick] (9,-1.9) -- node[sglbl,swap] {$t_m$} (dm);
+\node[sgd] at (6.1,4.8) {$d'+\ell_1-1$};
+\node[sgd] at (10.1,4.8) {$d'+\ell_n-1$};
+\node[sgd] at (5.6,0.6) {$d$};
+\node[sgd] at (9.6,0.6) {$d$};
+% assiomi
+\node[sgax, very thick] (o11) at (4.4,2.7) {};
+\node[sgax, very thick] (o1m) at (5.9,2.7) {};
+\node[sgax, very thick] (on1) at (8.1,2.7) {};
+\node[sgax, very thick] (onm) at (9.6,2.7) {};
+\node[sglbl] at (4.0,2.95) {$o_{11}$};
+\node[sglbl] at (6.2,2.95) {$o_{1m}$};
+\node[sglbl] at (7.8,2.95) {$o_{n1}$};
+\node[sglbl] at (10.0,2.95) {$o_{nm}$};
+\node[sglbl] at (7,2.7) {$\cdots$};
+\draw[->, very thick] (o11) -- (g1.south west);
+\draw[->, very thick] (o1m) -- (g1.south east);
+\draw[->, very thick] (on1) -- (gn.south west);
+\draw[->, very thick] (onm) -- (gn.south east);
+\draw[->, very thick] (o11) -- (f1.north west);
+\draw[->, very thick] (on1) -- (f1.north east);
+\draw[->, very thick] (o1m) -- (fm.north west);
+\draw[->, very thick] (onm) -- (fm.north east);
+\end{tikzpicture}
+\caption{Regola di commutazione nel caso generale, con $n$ premesse per $f$ e $m$ per $g$. Compaiono $n$ copie di $g$, $m$ copie di $f$ e $n\cdot m$ assiomi $o_{ij}$: l'assioma $o_{ij}$ collega la $j$-esima premessa di $g_i$ con la $i$-esima premessa di $f_j$. Sono disegnati solo i quattro assiomi d'angolo. Tutto ciò che è nuovo è in grassetto.}
+\label{fig:sg-commutazione}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[sg, scale=0.75, transform shape]
+% Prima: f = ventaglio con n=3 premesse, g = astrazione con m=2 premesse
+\node[state] (f) at (0,4.0) {$\nabla_3$};
+\node[sgcut] (c) at (0,2.7) {};
+\node[state] (g) at (0,1.4) {$\lambda$};
+\draw[->] (-0.7,5.4) -- node[sglbl] {$s_1$} (f.north west);
+\draw[->] (0,5.4) -- node[sglbl] {$s_2$} (f.north);
+\draw[->] (0.7,5.4) -- node[sglbl,swap] {$s_3$} (f.north east);
 \draw[->] (f) -- (c);
 \draw[->] (g) -- (c);
 \draw[->] (-0.5,0.0) -- node[sglbl,swap] {$t_1$} (g.south west);
 \draw[->] (0.5,0.0) -- node[sglbl] {$t_2$} (g.south east);
 \node at (2.0,2.7) {$\Longrightarrow$};
-
-% Dopo: copie di g in alto, copie di f in basso
-\node[state, very thick] (g1) at (4.5,4.4) {$g_1$};
-\node[state, very thick] (g2) at (8.5,4.4) {$g_2$};
-\node[state, very thick] (f1) at (4.5,1.0) {$f_1$};
-\node[state, very thick] (f2) at (8.5,1.0) {$f_2$};
-\node[sgcut, very thick] (c1) at (4.5,6.0) {};
-\node[sgcut, very thick] (c2) at (8.5,6.0) {};
-\node[sgcut, very thick] (d1) at (4.5,-0.6) {};
-\node[sgcut, very thick] (d2) at (8.5,-0.6) {};
-\draw[->, very thick] (4.5,7.3) -- node[sglbl] {$s_1$} (c1);
-\draw[->, very thick] (8.5,7.3) -- node[sglbl] {$s_2$} (c2);
+% Dopo: tre copie di g in alto, due copie di f in basso
+\node[state, very thick] (g1) at (4.0,4.6) {$\lambda_1$};
+\node[state, very thick] (g2) at (7.0,4.6) {$\lambda_2$};
+\node[state, very thick] (g3) at (10.0,4.6) {$\lambda_3$};
+\node[state, very thick] (f1) at (5.5,0.8) {$\nabla_3$};
+\node[state, very thick] (f2) at (8.5,0.8) {$\nabla_3$};
+\node[sgcut, very thick] (c1) at (4.0,6.2) {};
+\node[sgcut, very thick] (c2) at (7.0,6.2) {};
+\node[sgcut, very thick] (c3) at (10.0,6.2) {};
+\node[sgcut, very thick] (d1) at (5.5,-0.8) {};
+\node[sgcut, very thick] (d2) at (8.5,-0.8) {};
+\draw[->, very thick] (4.0,7.5) -- node[sglbl] {$s_1$} (c1);
+\draw[->, very thick] (7.0,7.5) -- node[sglbl] {$s_2$} (c2);
+\draw[->, very thick] (10.0,7.5) -- node[sglbl] {$s_3$} (c3);
 \draw[->, very thick] (g1.north) -- (c1);
 \draw[->, very thick] (g2.north) -- (c2);
+\draw[->, very thick] (g3.north) -- (c3);
 \draw[->, very thick] (f1.south) -- (d1);
 \draw[->, very thick] (f2.south) -- (d2);
-\draw[->, very thick] (4.5,-1.9) -- node[sglbl,swap] {$t_1$} (d1);
-\draw[->, very thick] (8.5,-1.9) -- node[sglbl,swap] {$t_2$} (d2);
-% assiomi
-\node[sgax, very thick] (o11) at (4.0,2.7) {};
-\node[sgax, very thick] (o12) at (5.9,2.7) {};
-\node[sgax, very thick] (o21) at (7.1,2.7) {};
-\node[sgax, very thick] (o22) at (9.0,2.7) {};
+\draw[->, very thick] (5.5,-2.1) -- node[sglbl,swap] {$t_1$} (d1);
+\draw[->, very thick] (8.5,-2.1) -- node[sglbl,swap] {$t_2$} (d2);
+% sei assiomi o_{ij}: o_{i1} e o_{i2} sono le due premesse di g_i
+\node[sgax, very thick] (o11) at (3.4,2.7) {};
+\node[sgax, very thick] (o12) at (4.8,2.7) {};
+\node[sgax, very thick] (o21) at (6.3,2.7) {};
+\node[sgax, very thick] (o22) at (7.7,2.7) {};
+\node[sgax, very thick] (o31) at (9.2,2.7) {};
+\node[sgax, very thick] (o32) at (10.6,2.7) {};
 \draw[->, very thick] (o11) -- (g1.south west);
-\draw[->, very thick] (o11) -- (f1.north west);
 \draw[->, very thick] (o12) -- (g1.south east);
-\draw[->, very thick] (o12) -- (f2.north west);
 \draw[->, very thick] (o21) -- (g2.south west);
-\draw[->, very thick] (o21) -- (f1.north east);
 \draw[->, very thick] (o22) -- (g2.south east);
-\draw[->, very thick] (o22) -- (f2.north east);
+\draw[->, very thick] (o31) -- (g3.south west);
+\draw[->, very thick] (o32) -- (g3.south east);
+% altra uscita di o_{ij} nella i-esima premessa di f_j
+\draw[->, very thick] (o11) -- (f1.north west);
+\draw[->, very thick] (o21) -- (f1.north);
+\draw[->, very thick] (o31) -- (f1.north east);
+\draw[->, very thick] (o12) -- (f2.north west);
+\draw[->, very thick] (o22) -- (f2.north);
+\draw[->, very thick] (o32) -- (f2.north east);
 \end{tikzpicture}
-\caption{Regola di commutazione per $n=m=2$. Il caso generale è analogo. Tutto ciò che è nuovo è in grassetto.}
-\label{fig:sg-commutazione}
+\caption{Commutazione per $n=3$ e $m=2$: il ventaglio $\nabla_3$ incontra un'astrazione, che viene copiata tre volte, mentre il ventaglio viene copiato due volte. Tutto ciò che è nuovo è in grassetto.}
+\label{fig:sg-commutazione-32}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[sg, scale=0.8, transform shape]
+% Prima: n=1, m=2
+\node[state] (f) at (0,4.0) {$\nabla_1$};
+\node[sgcut] (c) at (0,2.7) {};
+\node[state] (g) at (0,1.4) {$\lambda$};
+\draw[->] (0,5.4) -- node[sglbl] {$s_1$} (f.north);
+\draw[->] (f) -- (c);
+\draw[->] (g) -- (c);
+\draw[->] (-0.5,0.0) -- node[sglbl,swap] {$t_1$} (g.south west);
+\draw[->] (0.5,0.0) -- node[sglbl] {$t_2$} (g.south east);
+\node at (2.0,2.7) {$\Longrightarrow$};
+% Dopo: una copia di g, due copie di f
+\node[state, very thick] (g1) at (5.5,4.4) {$\lambda'$};
+\node[sgcut, very thick] (c1) at (5.5,6.0) {};
+\draw[->, very thick] (5.5,7.3) -- node[sglbl] {$s_1$} (c1);
+\draw[->, very thick] (g1.north) -- (c1);
+\node[state, very thick] (f1) at (4.0,1.0) {$\nabla_1$};
+\node[state, very thick] (f2) at (7.0,1.0) {$\nabla_1$};
+\node[sgcut, very thick] (d1) at (4.0,-0.6) {};
+\node[sgcut, very thick] (d2) at (7.0,-0.6) {};
+\draw[->, very thick] (f1.south) -- (d1);
+\draw[->, very thick] (f2.south) -- (d2);
+\draw[->, very thick] (4.0,-1.9) -- node[sglbl,swap] {$t_1$} (d1);
+\draw[->, very thick] (7.0,-1.9) -- node[sglbl,swap] {$t_2$} (d2);
+\node[sgax, very thick] (o11) at (4.6,2.7) {};
+\node[sgax, very thick] (o12) at (6.4,2.7) {};
+\draw[->, very thick] (o11) -- (g1.south west);
+\draw[->, very thick] (o12) -- (g1.south east);
+\draw[->, very thick] (o11) -- (f1.north);
+\draw[->, very thick] (o12) -- (f2.north);
+\end{tikzpicture}
+\caption{Commutazione per $n=1$ e $m=2$: una sola copia di $\lambda$ e due copie di $\nabla_1$. Tutto ciò che è nuovo è in grassetto.}
+\label{fig:sg-commutazione-12}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[sg, scale=0.8, transform shape]
+% Prima: n=0, m=2
+\node[state] (f) at (0,4.0) {$\nabla_0$};
+\node[sgcut] (c) at (0,2.7) {};
+\node[state] (g) at (0,1.4) {$@$};
+\draw[->] (f) -- (c);
+\draw[->] (g) -- (c);
+\draw[->] (-0.5,0.0) -- node[sglbl,swap] {$t_1$} (g.south west);
+\draw[->] (0.5,0.0) -- node[sglbl] {$t_2$} (g.south east);
+\node at (2.0,2.2) {$\Longrightarrow$};
+% Dopo
+\node[state, very thick] (f1) at (4.0,2.2) {$\nabla_0$};
+\node[state, very thick] (f2) at (6.5,2.2) {$\nabla_0$};
+\node[sgcut, very thick] (d1) at (4.0,0.8) {};
+\node[sgcut, very thick] (d2) at (6.5,0.8) {};
+\draw[->, very thick] (f1) -- (d1);
+\draw[->, very thick] (f2) -- (d2);
+\draw[->, very thick] (4.0,-0.5) -- node[sglbl,swap] {$t_1$} (d1);
+\draw[->, very thick] (6.5,-0.5) -- node[sglbl,swap] {$t_2$} (d2);
+\end{tikzpicture}
+\caption{Commutazione per $n=0$: il nodo di cancellazione $\nabla_0$ elimina $g$ e passa a ciascuna delle sue premesse. Tutto ciò che è nuovo è in grassetto.}
+\label{fig:sg-commutazione-0}
 \end{figure}
 
 \begin{rema}
-Se $f$ ha $n$ premesse, la commutazione produce $n$ copie di $g$. Per esempio, se $f$ è un ventaglio con una sola premessa, di $g$ si ha una sola copia, e di $f$ se ne hanno tante quante le premesse di $g$. Se il ventaglio avesse tre premesse, si avrebbero tre copie di $g$. Si verifica subito che ciascuna regola trasforma un grafo in un grafo, nel senso della Definizione~\ref{def:sg-grafo}, e che non cambia le uscite libere.
+Si verifica subito che ciascuna regola trasforma un grafo in un grafo, nel senso della Definizione~\ref{def:sg-grafo}, e che non cambia le uscite libere. Se due ventagli formano una coppia attiva, è sempre quello di profondità minore a copiare l'altro: nelle Figure~\ref{fig:sg-commutazione-32} e~\ref{fig:sg-commutazione-ventagli} i ruoli di $f$ e di $g$ non si possono scambiare.
+\end{rema}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[sg, scale=0.75, transform shape]
+\sgfan[fill=Orange!70]{f}{0}{4}
+\node[sgcut] (c) at (0,2.7) {};
+\draw[fill=BrickRed!70] (-0.25,1.2) -- (0.25,1.2) -- (0,1.6) -- cycle;
+\draw[->] (-0.7,5.3) -- node[sgl] {$\ell_1$} (f-tl);
+\draw[->] (0.7,5.3) -- node[sgl,swap] {$\ell_2$} (f-tr);
+\draw[->] (f-b) -- (c);
+\draw[->] (0,1.6) -- (c);
+\foreach \x in {-0.7,0,0.7} \draw[->] (\x,0) -- (0,1.2);
+\node[sgd] at (0.55,4) {$d$};
+\node[sgd] at (0.55,1.4) {$d'$};
+\node at (2,2.7) {$\Longrightarrow$};
+% copie di g
+\foreach \i/\x in {1/5,2/8}{
+  \node[sgcut, very thick] (c\i) at (\x,6) {};
+  \draw[very thick, fill=BrickRed!70] (\x-0.3,4.4) -- (\x+0.3,4.4) -- (\x,4.9) -- cycle;
+  \draw[->, very thick] (\x,7) -- node[sglbl] {$s_\i$} (c\i);
+  \draw[->, very thick] (\x,4.9) -- (c\i);
+}
+\node[sgd] at (6,4.7) {$d'+\ell_1-1$};
+\node[sgd] at (9,4.7) {$d'+\ell_2-1$};
+% copie di f
+\sgfan[very thick, fill=Orange!70]{f1}{4.5}{0.8}
+\sgfan[very thick, fill=Orange!70]{f2}{6.5}{0.8}
+\sgfan[very thick, fill=Orange!70]{f3}{8.5}{0.8}
+\foreach \j in {1,2,3}{
+  \node[sgcut, very thick] (d\j) at (2.5+2*\j,-0.3) {};
+  \draw[->, very thick] (f\j-b) -- (d\j);
+  \draw[->, very thick] (2.5+2*\j,-1.3) -- node[sglbl,swap] {$t_\j$} (d\j);
+  \node[sgd] at (3.05+2*\j,0.8) {$d$};
+}
+% assiomi
+\foreach \i/\b in {1/5,2/8}{\foreach \j/\dx/\ex in {1/-0.8/-0.2,2/0/0,3/0.8/0.2}{
+  \node[sgax, very thick] (o\i\j) at (\b+\dx,2.7) {};
+  \draw[->, very thick] (o\i\j) -- (\b+\ex,4.4);
+}}
+\foreach \j in {1,2,3}{
+  \draw[->, very thick] (o1\j) -- (f\j-tl);
+  \draw[->, very thick] (o2\j) -- (f\j-tr);
+}
+\end{tikzpicture}
+\caption{Commutazione tra due ventagli con $d<d'$: $f=\nabla_2$ (arancione) copia $g=\nabla_3$ (rosso).}
+\label{fig:sg-commutazione-ventagli}
+\end{figure}
+
+\begin{rema}[Ventagli bloccati e ordine dei passi]\label{rema:sg-bloccati}
+Le regole si applicano solo ai tagli. Un ventaglio la cui uscita entra direttamente in una premessa di un'applicazione o di un'astrazione (e non in un taglio) è \emph{bloccato}: nessuna regola si applica in quel punto. Quando sono disponibili più passi assioma-taglio, l'ordine in cui si eseguono non cambia il risultato.
 \end{rema}
 
 Vediamo le regole all'opera su alcuni esempi. In ciascun passaggio disegniamo in grassetto ciò che è stato modificato rispetto al grafo precedente.
@@ -778,7 +1241,7 @@ Riduciamo $G\bigl((\delta)y\bigr)$, con $\delta=\lambda x\,(x)x$. Il grafo ha un
     \end{tikzpicture}
     \]
 \end{enumerate}
-Il grafo ottenuto è $G\bigl((y)y\bigr)$, tranne per il ventaglio $\nabla_1$ interposto tra $\nabla_2$ e il nome $y$.\footnote{Come eliminare un ventaglio con una sola premessa lo dobbiamo ancora fare.}
+Il grafo ottenuto è $G\bigl((y)y\bigr)$, tranne per il ventaglio $\nabla_1$ interposto tra $\nabla_2$ e il nome $y$.\footnote{Un ventaglio $\nabla_1$ non raccoglie niente. Quando il suo lift è $1$, come in questo caso, non cambia la profondità di ciò che lo attraversa ($d'+1-1=d'$), e si può eliminare collegando direttamente la sorgente dell'arco che entra alla destinazione dell'arco che esce. Quando il lift è $0$ va invece conservato fino alla fine della riduzione, perché abbassa di uno la profondità dei nodi che lo attraversano.}
 \end{exam}
 
 
@@ -953,5 +1416,341 @@ Riduciamo $G\bigl((\lambda x\,x)\,\delta\bigr)$, con $\delta=\lambda x\,(x)x$.
     \end{tikzpicture}
     \]
 \end{enumerate}
-Restano due tagli. Quello a destra ha una premessa che arriva da un assioma, e si elimina con la regola assioma-taglio. Quello a sinistra unisce due ventagli con un numero diverso di premesse (una e due), che quindi non sono duali, e si procede ancora con la commutazione.\footnote{Il proseguimento del calcolo, e il procedimento inverso che dal grafo ricostruisce un $\lambda$-termine (lettura, o \emph{read-back}), li dobbiamo ancora fare.}
+Restano due tagli. Le profondità spiegano cosa fare. Nel grafo iniziale $\delta$ è un argomento, quindi ha profondità $1$, mentre i nodi dell'identità hanno profondità $0$. La copia $\lambda'$ ha profondità $1+0-1=0$, le due copie di $\nabla_1$ hanno profondità $0$, e il ventaglio delle occorrenze di $x$ ha ancora profondità $1$.
+\begin{enumerate}
+    \setcounter{enumi}{5}
+    \item Il taglio a destra si elimina con la regola assioma-taglio. Il taglio a sinistra unisce due ventagli con $d=0<d'=1$: il ventaglio $\nabla_1$ copia $\nabla_2$, che scende a profondità $0$. I due ventagli che poi si incontrano hanno entrambi profondità $0$ e si annichilano; restano solo assiomi e tagli, che si eliminano. Rimane un taglio tra l'uscita di un ventaglio $\nabla_1$ e l'applicazione, e uno tra la seconda copia e l'argomento:
+    \[
+    \begin{tikzpicture}[sg, scale=0.7, transform shape]
+    \node[state] (T) at (0,8) {$T$};
+    \node[sglam] (L) at (0,6.8) {$\lambda'$};
+    \node[sgax] (r) at (0.6,5.7) {};
+    \node[sgapp] (A) at (0.6,4.6) {$@$};
+    \node[sgcut] (c) at (-0.7,3.8) {};
+    \sgfan[very thick]{u}{-0.7}{2.8}
+    \node[sgax] (o1) at (-0.7,1.8) {};
+    \sgfan[very thick]{v}{1.9}{2.8}
+    \node[sgax] (o2) at (1.9,1.8) {};
+    \sgfan[very thick]{F}{0.6}{0.4}
+    \draw[->] (L) -- (T);
+    \draw[->] (r) -- (L.south east);
+    \draw[->] (r) -- (A);
+    \draw[->] (A.south west) -- (c);
+    \draw[->, very thick] (u-b) -- (c);
+    \draw[->, very thick] (o1) -- (u-t);
+    \draw[->, very thick] (v-b) -- (A.south east);
+    \draw[->, very thick] (o2) -- (v-t);
+    \draw[->, very thick] (o1) -- (F-tl);
+    \draw[->, very thick] (o2) -- (F-tr);
+    \draw[->, very thick, rounded corners=8pt] (F-b) -- (0.6,-0.4) -- (-2,-0.4) -- (-2,6.4) -- (L.south west);
+    \node[sgd] at (-0.2,2.8) {$0$};
+    \node[sgd] at (2.4,2.8) {$0$};
+    \node[sgd] at (1.1,0.4) {$0$};
+    \node[sgd] at (1.1,4.6) {$1$};
+    \node[sgl] at (0.1,0.85) {$0$};
+    \node[sgl] at (1.1,0.85) {$1$};
+    \end{tikzpicture}
+    \]
+    \item Il ventaglio sul taglio ($d=0$) copia l'applicazione ($d'=1$), che scende a profondità $0$. I ventagli unari così prodotti si annichilano con quelli che incontrano, e dopo gli ultimi passi assioma-taglio non restano tagli:
+    \[
+    \begin{tikzpicture}[sg, scale=0.75, transform shape]
+    \node[state] (T) at (0,6) {$T$};
+    \node[sglam] (L) at (0,4.8) {$\lambda$};
+    \node[sgax] (r) at (0.6,3.7) {};
+    \node[sgapp] (A) at (0.6,2.6) {$@$};
+    \node[sgax] (o) at (1.6,1.6) {};
+    \sgfan{F}{0.6}{0.4}
+    \draw[->] (L) -- (T);
+    \draw[->] (r) -- (L.south east);
+    \draw[->] (r) -- (A);
+    \draw[->, very thick] (A.south west) -- (F-tl);
+    \draw[->, very thick] (o) -- (A.south east);
+    \draw[->, very thick] (o) -- (F-tr);
+    \draw[->, rounded corners=8pt] (F-b) -- (0.6,-0.4) -- (-1.2,-0.4) -- (-1.2,4.4) -- (L.south west);
+    \node[sgd] at (1.1,2.6) {$0$};
+    \node[sgd] at (1.1,0.4) {$0$};
+    \node[sgl] at (0.15,1) {$0$};
+    \node[sgl] at (1.25,0.9) {$1$};
+    \end{tikzpicture}
+    \]
+\end{enumerate}
+Il grafo è quello di $\delta$, a meno di passi assioma-taglio, in accordo con $(I)\delta\,\beta_0\,\delta$.
 \end{exam}
+
+\begin{exam}\label{ex:sg-deltaI}
+Riduciamo fino in fondo $G((\delta)I)$, il cui grafo iniziale è nella Figura~\ref{fig:sg-profondita}. Il risultato atteso è
+\[
+(\delta)I\ \beta_0\ (I)I\ \beta_0\ I .
+\]
+\begin{enumerate}
+    \item Annichilazione tra $@$ e $\lambda$, seguita da assioma-taglio sull'assioma del corpo di $\delta$:
+    \[
+    \begin{tikzpicture}[sg, scale=0.7, transform shape]
+    \node[state] (T) at (0,7) {$T$};
+    \node[sgax] (rp) at (0,6) {};
+    \node[sgapp] (B) at (-1,3.4) {$@$};
+    \node[sgcut] (c2) at (-2.4,2.6) {};
+    \node[sgax] (x1) at (-2.4,1.7) {};
+    \node[sgax] (x2) at (0.5,2.3) {};
+    \sgfan{F}{-1}{0.4}
+    \node[sgcut, very thick] (ca) at (1.2,5) {};
+    \node[sglam] (M) at (3,4) {$\lambda$};
+    \node[sgax] (z) at (3.8,3) {};
+    \sgfan{G}{3.8}{1.8}
+    \draw[->] (rp) -- (T);
+    \draw[->, very thick] (rp) -- (B);
+    \draw[->] (B.south west) -- (c2);
+    \draw[->] (x1) -- (c2);
+    \draw[->] (x1) -- (F-tl);
+    \draw[->] (x2) -- (B.south east);
+    \draw[->] (x2) -- (F-tr);
+    \draw[->, very thick] (M) -- (ca);
+    \draw[->, very thick, rounded corners=8pt] (F-b) -- (-1,-0.4) -- (1.2,-0.4) -- (ca);
+    \draw[->] (z) -- (M.south east);
+    \draw[->] (z) -- (G-t);
+    \draw[->, rounded corners=8pt] (G-b) -- (3.8,1) -- (2.4,1) -- (2.4,3.6) -- (M.south west);
+    \node[sgd] at (-0.5,3.4) {$0$};
+    \node[sgd] at (-0.5,0.4) {$0$};
+    \node[sgd] at (3.45,4) {$1$};
+    \node[sgd] at (4.3,1.8) {$1$};
+    \node[sgl] at (-1.45,0.9) {$0$};
+    \node[sgl] at (-0.55,0.9) {$1$};
+    \end{tikzpicture}
+    \]
+    \item Commutazione: $\nabla_2$ ($d=0$) incontra $\lambda$ ($d'=1$). Le due copie di $\lambda$ hanno profondità $1+0-1=0$ e $1+1-1=1$.
+    \[
+    \begin{tikzpicture}[sg, scale=0.7, transform shape]
+    \node[state] (T) at (-4,9) {$T$};
+    \node[sgax] (rp) at (-4,8) {};
+    \node[sgapp] (B) at (-4,7) {$@$};
+    \node[sgcut] (cf) at (-5,6.2) {};
+    \node[sgax] (x1) at (-4.2,5.3) {};
+    \node[sgax] (x2) at (-2.6,6) {};
+    \node[sgcut, very thick] (c1) at (-2,5.2) {};
+    \node[sgcut, very thick] (c2) at (2,5.2) {};
+    \node[sglam, very thick] (L1) at (-2,4.2) {$\lambda_1$};
+    \node[sglam, very thick] (L2) at (2,4.2) {$\lambda_2$};
+    \node[sgax, very thick] (p1) at (-2.8,2.8) {};
+    \node[sgax, very thick] (b1) at (-1.2,2.8) {};
+    \node[sgax, very thick] (p2) at (1.2,2.8) {};
+    \node[sgax, very thick] (b2) at (2.8,2.8) {};
+    \sgfan[very thick]{P}{-1.5}{1}
+    \sgfan[very thick]{Q}{1.5}{1}
+    \node[sgcut, very thick] (d1) at (-1.5,-0.1) {};
+    \node[sgcut, very thick] (d2) at (1.5,-0.1) {};
+    \sgfan{G}{-1.5}{-1.2}
+    \node[sgax] (z) at (1.5,-1.4) {};
+    \draw[->] (rp) -- (T);
+    \draw[->] (rp) -- (B);
+    \draw[->] (B.south west) -- (cf);
+    \draw[->] (x1) -- (cf);
+    \draw[->] (x2) -- (B.south east);
+    \draw[->, very thick] (x1) -- (c1);
+    \draw[->, very thick] (x2) -- (c2);
+    \draw[->, very thick] (L1) -- (c1);
+    \draw[->, very thick] (L2) -- (c2);
+    \draw[->, very thick] (p1) -- (L1.south west);
+    \draw[->, very thick] (b1) -- (L1.south east);
+    \draw[->, very thick] (p2) -- (L2.south west);
+    \draw[->, very thick] (b2) -- (L2.south east);
+    \draw[->, very thick] (p1) -- (P-tl);
+    \draw[->, very thick] (p2) -- (P-tr);
+    \draw[->, very thick] (b1) -- (Q-tl);
+    \draw[->, very thick] (b2) -- (Q-tr);
+    \draw[->, very thick] (P-b) -- (d1);
+    \draw[->, very thick] (Q-b) -- (d2);
+    \draw[->] (G-b) -- (-1.5,-1.9) -- (-0.4,-1.9) -- (-0.4,-0.1) -- (d1);
+    \draw[->] (z) -- (d2);
+    \draw[->] (z) -- (G-t);
+    \node[sgd] at (-3.5,7) {$0$};
+    \node[sgd] at (-1.5,4.2) {$0$};
+    \node[sgd] at (2.5,4.2) {$1$};
+    \node[sgd] at (-2,1) {$0$};
+    \node[sgd] at (2,1) {$0$};
+    \node[sgd] at (-2,-1.2) {$1$};
+    \end{tikzpicture}
+    \]
+    \item Assioma-taglio sui tagli in alto e sul taglio in basso a destra: $\lambda_1$ va in taglio con $@$, $\lambda_2$ diventa l'argomento, e l'uscita del ventaglio di destra entra in $\nabla_1$.
+    \[
+    \begin{tikzpicture}[sg, scale=0.7, transform shape]
+    \node[state] (T) at (-1,9) {$T$};
+    \node[sgax] (rp) at (-1,8) {};
+    \node[sgapp] (B) at (-1,7) {$@$};
+    \node[sgcut] (c1) at (-2,5.6) {};
+    \node[sglam] (L1) at (-2,4.4) {$\lambda_1$};
+    \node[sglam] (L2) at (2,4.4) {$\lambda_2$};
+    \node[sgax] (p1) at (-2.8,2.8) {};
+    \node[sgax] (b1) at (-1.2,2.8) {};
+    \node[sgax] (p2) at (1.2,2.8) {};
+    \node[sgax] (b2) at (2.8,2.8) {};
+    \sgfan{P}{-1.5}{1}
+    \sgfan{Q}{1.5}{1}
+    \node[sgcut] (d1) at (-1.5,-0.1) {};
+    \sgfan{G}{-1.5}{-1.2}
+    \draw[->] (rp) -- (T);
+    \draw[->] (rp) -- (B);
+    \draw[->] (B.south west) -- (c1);
+    \draw[->, very thick] (L1) -- (c1);
+    \draw[->, very thick] (L2) -- (B.south east);
+    \draw[->] (p1) -- (L1.south west);
+    \draw[->] (b1) -- (L1.south east);
+    \draw[->] (p2) -- (L2.south west);
+    \draw[->] (b2) -- (L2.south east);
+    \draw[->] (p1) -- (P-tl);
+    \draw[->] (p2) -- (P-tr);
+    \draw[->] (b1) -- (Q-tl);
+    \draw[->] (b2) -- (Q-tr);
+    \draw[->] (P-b) -- (d1);
+    \draw[->] (G-b) -- (-1.5,-1.9) -- (-0.4,-1.9) -- (-0.4,-0.1) -- (d1);
+    \draw[->, very thick, rounded corners=8pt] (Q-b) -- (1.5,-0.6) -- (G-t);
+    \node[sgd] at (-0.5,7) {$0$};
+    \node[sgd] at (-1.5,4.4) {$0$};
+    \node[sgd] at (2.5,4.4) {$1$};
+    \node[sgd] at (-2,1) {$0$};
+    \node[sgd] at (2,1) {$0$};
+    \node[sgd] at (-2,-1.2) {$1$};
+    \end{tikzpicture}
+    \]
+    \item Nel taglio in basso il ventaglio di sinistra ($d=0$) copia $\nabla_1$ ($d'=1$): si ottengono due copie di $\nabla_1$, di profondità $0$ e $1$. I due ventagli $\nabla_2$ rimasti, entrambi di profondità $0$, si annichilano. Dopo gli assioma-taglio, ciascuna copia di $\lambda$ è un'identità: la condivisione ha copiato $I$.
+    \[
+    \begin{tikzpicture}[sg, scale=0.75, transform shape]
+    \node[state] (T) at (0,7) {$T$};
+    \node[sgax] (rp) at (0,6) {};
+    \node[sgapp] (B) at (0,5) {$@$};
+    \node[sgcut] (c1) at (-1.5,4) {};
+    \node[sglam] (L1) at (-1.5,2.9) {$\lambda_1$};
+    \node[sgax] (a1) at (-0.8,1.8) {};
+    \sgfan[very thick]{U}{-0.8}{0.6}
+    \node[sglam] (L2) at (1.8,2.9) {$\lambda_2$};
+    \node[sgax] (a2) at (2.5,1.8) {};
+    \sgfan[very thick]{V}{2.5}{0.6}
+    \draw[->] (rp) -- (T);
+    \draw[->] (rp) -- (B);
+    \draw[->] (B.south west) -- (c1);
+    \draw[->] (L1) -- (c1);
+    \draw[->] (L2) -- (B.south east);
+    \draw[->, very thick] (a1) -- (L1.south east);
+    \draw[->, very thick] (a1) -- (U-t);
+    \draw[->, very thick, rounded corners=8pt] (U-b) -- (-0.8,-0.1) -- (-2.3,-0.1) -- (-2.3,2.5) -- (L1.south west);
+    \draw[->, very thick] (a2) -- (L2.south east);
+    \draw[->, very thick] (a2) -- (V-t);
+    \draw[->, very thick, rounded corners=8pt] (V-b) -- (2.5,-0.1) -- (1,-0.1) -- (1,2.5) -- (L2.south west);
+    \node[sgd] at (0.5,5) {$0$};
+    \node[sgd] at (-1,2.9) {$0$};
+    \node[sgd] at (2.3,2.9) {$1$};
+    \node[sgd] at (-0.3,0.6) {$0$};
+    \node[sgd] at (3,0.6) {$1$};
+    \end{tikzpicture}
+    \]
+    Questo è il grafo di $(I)I$.
+    \item Annichilazione tra $@$ e $\lambda_1$, seguita da assioma-taglio:
+    \[
+    \begin{tikzpicture}[sg, scale=0.75, transform shape]
+    \node[state] (T) at (0,8) {$T$};
+    \node[sgax] (rp) at (0,7) {};
+    \sgfan{U}{0}{5.8}
+    \node[sgcut, very thick] (c) at (0,4.7) {};
+    \node[sglam] (L) at (0,3.6) {$\lambda_2$};
+    \node[sgax] (a) at (0.7,2.5) {};
+    \sgfan{V}{0.7}{1.3}
+    \draw[->] (rp) -- (T);
+    \draw[->, very thick] (rp) -- (U-t);
+    \draw[->, very thick] (U-b) -- (c);
+    \draw[->, very thick] (L) -- (c);
+    \draw[->] (a) -- (L.south east);
+    \draw[->] (a) -- (V-t);
+    \draw[->, rounded corners=8pt] (V-b) -- (0.7,0.6) -- (-0.9,0.6) -- (-0.9,3.2) -- (L.south west);
+    \node[sgd] at (0.5,5.8) {$0$};
+    \node[sgd] at (0.5,3.6) {$1$};
+    \node[sgd] at (1.2,1.3) {$1$};
+    \node[sgl] at (-0.3,6.3) {$0$};
+    \end{tikzpicture}
+    \]
+    \item Commutazione: $\nabla_1$ ($d=0$, lift $0$) copia $\lambda_2$ ($d'=1$), che scende a profondità $1+0-1=0$. Dopo l'assioma-taglio sulla radice e su quello del corpo:
+    \[
+    \begin{tikzpicture}[sg, scale=0.75, transform shape]
+    \node[state] (T) at (0,7) {$T$};
+    \node[sglam, very thick] (L) at (0,5.8) {$\lambda$};
+    \node[sgax, very thick] (p) at (-1,4.6) {};
+    \node[sgax, very thick] (b) at (1,4.6) {};
+    \sgfan[very thick]{P}{-1}{3.4}
+    \sgfan[very thick]{Q}{1}{3.4}
+    \node[sgcut, very thick] (d) at (-1,2.2) {};
+    \sgfan{V}{1}{1}
+    \draw[->, very thick] (L) -- (T);
+    \draw[->, very thick] (p) -- (L.south west);
+    \draw[->, very thick] (b) -- (L.south east);
+    \draw[->, very thick] (p) -- (P-t);
+    \draw[->, very thick] (b) -- (Q-t);
+    \draw[->, very thick] (P-b) -- (d);
+    \draw[->, very thick] (Q-b) -- (V-t);
+    \draw[->, rounded corners=8pt] (V-b) -- (1,0.3) -- (-1,0.3) -- (d);
+    \node[sgd] at (0.45,5.8) {$0$};
+    \node[sgd] at (-1.5,3.4) {$0$};
+    \node[sgd] at (1.5,3.4) {$0$};
+    \node[sgd] at (1.5,1) {$1$};
+    \end{tikzpicture}
+    \]
+    \item Il ventaglio sul taglio ($d=0$) copia l'altro ($d'=1$), che scende a profondità $0$; la nuova coppia di ventagli di profondità $0$ si annichila, e restano solo assiomi e tagli:
+    \[
+    \begin{tikzpicture}[sg, scale=0.85, transform shape]
+    \node[state] (T) at (0,4.6) {$T$};
+    \node[sglam] (L) at (0,3.4) {$\lambda$};
+    \node[sgax] (a) at (0.7,2.3) {};
+    \sgfan[very thick]{F}{0.7}{1.1}
+    \draw[->] (L) -- (T);
+    \draw[->, very thick] (a) -- (L.south east);
+    \draw[->, very thick] (a) -- (F-t);
+    \draw[->, very thick, rounded corners=8pt] (F-b) -- (0.7,0.4) -- (-0.9,0.4) -- (-0.9,3) -- (L.south west);
+    \node[sgd] at (0.45,3.4) {$0$};
+    \node[sgd] at (1.2,1.1) {$0$};
+    \end{tikzpicture}
+    \]
+\end{enumerate}
+Non restano tagli, e il grafo ottenuto è $G(I)$.
+\end{exam}
+
+\subsection{Rilettura}
+
+La \emph{rilettura} (o \emph{read-back}) ricostruisce il $\lambda$-termine a partire da un grafo senza tagli tra nodi $@$, $\lambda$ e ventagli. Si parte dalla radice, si percorrono gli archi (anche contro il loro orientamento) e si scrivono i simboli del termine nell'ordine di visita. Il percorso porta con sé una memoria, inizialmente vuota, fatta di una pila di indici.
+
+\begin{defi}[Regole di rilettura]\label{def:sg-rilettura}
+\ 
+\begin{enumerate}
+    \item \emph{Radice.} Dalla radice si entra nel grafo; al ritorno alla radice la visita termina.
+    \item \emph{Assioma e taglio.} Si prosegue sull'altro arco, senza scrivere nulla.
+    \item \emph{Applicazione.} Entrando da \texttt{root} si scrive ``$($'' e si visita \texttt{fun}; al ritorno si scrive ``$)$'' e si visita \texttt{arg}; al ritorno da \texttt{arg} si torna indietro da \texttt{root}.
+    \item \emph{Astrazione.} Entrando da \texttt{root} si sceglie un nome fresco $x$, si scrive $\lambda x$ e si visita \texttt{body}; al ritorno si esce da \texttt{root}.
+    \item \emph{Parametro.} Se il percorso arriva alla porta \texttt{par} di un $\lambda$ a cui è stato assegnato il nome $x$, si scrive $x$ e si torna indietro lungo lo stesso arco.
+    \item \emph{Variabile libera.} Arrivando a un nome $y$ si scrive $y$ e si torna indietro.
+    \item \emph{Ventaglio.} Entrando dalla $i$-esima premessa si aggiunge $i$ alla pila e si prosegue dall'uscita. Tornando indietro dall'uscita si toglie l'indice in cima alla pila e si riprende dalla premessa corrispondente.
+\end{enumerate}
+\end{defi}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[sg]
+\node[sgapp] (A) at (0,0) {$@$};
+\draw[->] (0,1.3) -- node[sglbl] {root} (A);
+\draw[->] (A.south west) -- node[sglbl,swap] {fun} (-1,-1.3);
+\draw[->] (1,-1.3) -- node[sglbl,swap] {arg} (A.south east);
+\draw[->, dashed, bend right=40] (-0.4,1.2) to node[sglbl,swap] {1: $($} (-1.4,-1);
+\draw[->, dashed, bend right=50] (-0.6,-1.4) to node[sglbl,swap] {2: $)$} (0.6,-1.4);
+\draw[->, dashed, bend right=40] (1.4,-1) to node[sglbl,swap] {3} (0.4,1.2);
+\node[sglam] (L) at (5,0) {$\lambda$};
+\draw[->] (L) -- node[sglbl] {root} (5,1.3);
+\draw[->] (4,-1.3) -- node[sglbl] {par} (L.south west);
+\draw[->] (6,-1.3) -- node[sglbl,swap] {body} (L.south east);
+\draw[->, dashed, bend left=30] (5.4,1.2) to node[sglbl] {1: $\lambda x$} (6.4,-1);
+\end{tikzpicture}
+\caption{L'ordine di visita delle porte nella rilettura.}
+\label{fig:sg-rilettura}
+\end{figure}
+
+\begin{exam}
+Rileggiamo il grafo ottenuto da $(I)\delta$. Dalla radice si arriva a $\lambda$: si sceglie $x$ e si scrive $\lambda x$. Il corpo, attraverso l'assioma, porta alla porta \texttt{root} di $@$: si scrive ``$($''. La porta \texttt{fun} porta alla premessa $1$ del ventaglio: la pila diventa $(1)$, si arriva a \texttt{par} e si scrive $x$. Tornando indietro si toglie $1$ e si risale fino a $@$: si scrive ``$)$''. La porta \texttt{arg}, attraverso l'assioma, porta alla premessa $2$: la pila diventa $(2)$, si arriva di nuovo a \texttt{par} e si scrive $x$. Si ottiene $\lambda x\,(x)x=\delta$.
+\end{exam}
+
+\begin{rema}
+Queste regole bastano per gli esempi trattati. In un grafo generale la pila degli indici deve tenere conto delle profondità dei ventagli attraversati, e la rilettura è più delicata; si vedano J.~Lamping, \emph{An algorithm for optimal lambda calculus reduction} (1990), e A.~Asperti, S.~Guerrini, \emph{The optimal implementation of functional programming languages} (1998).
+\end{rema}

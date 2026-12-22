@@ -718,15 +718,7 @@ Da $t'\simeq_\beta t\simeq_\beta t''$ segue $t'\simeq_\beta t''$, quindi per la 
 
 
 % ============================================================
-% DA SOSTITUIRE A PARTIRE DA \subsection{Riduzione di testa}
-% FINO ALLA FINE DI lambdacalcolo.tex.
-% Ordine: riduzione di testa -> sostituzione e riduzione di testa
-% -> termini risolubili -> equivalenza di testa -> alberi di Böhm
-% -> booleani, interi di Church, rappresentabilità.
-% Le dimostrazioni nuove sono in lambdacalcolo_lemmi1_aggiunte.tex
-% ============================================================
 
-% ------------------------------------------------------------
 \subsection{Riduzione di testa}
 
 Ad ogni sequenza di simboli ``$(\lambda$'' nella scrittura di un termine corrisponde uno ed un solo redesso (un redesso si scrive $(\lambda x\,u)t$). Si può dunque definire, per un qualsiasi termine non normale, il suo \emph{redesso più a sinistra}.
@@ -810,6 +802,22 @@ Un termine $t$ del $\lambda$-calcolo si dice \emph{risolubile} se, per ogni term
 \bigl(t\sbq{u_1/x_1,\dots,u_k/x_k}\bigr)v_1\dots v_j\ \simeq_\beta\ u.
 \]
 \end{defi}
+
+\begin{rema}[L'idea della risolubilità]
+Un termine è risolubile quando, fornendogli gli argomenti giusti, si riesce a fargli produrre un risultato (qualunque, per convenzione $I$). Intuitivamente, un termine risolubile è un calcolo che ``risponde'' quando viene interrogato da un contesto, mentre un termine non risolubile è un calcolo che non produce mai nessuna informazione, in nessun contesto: è l'analogo di un programma che va in ciclo prima di restituire anche solo un primo carattere.
+
+Questa nozione è diversa da quella di forma normale. Avere una forma normale richiede che \emph{tutti} i sottotermini siano stati completamente calcolati, mentre essere risolubile richiede soltanto che il calcolo arrivi a produrre un primo pezzo di risposta, cioè una variabile in testa. Vale quindi
+\[
+t \text{ ha forma normale}\ \Longrightarrow\ t \text{ è risolubile},
+\]
+ma non il viceversa. Ad esempio il termine $\lambda x\,.\,(x)\,\Omega$, con $\Omega:=(\lambda x\,(x)x)\lambda x\,(x)x$, non ha forma normale, perché contiene $\Omega$ che si riduce solo a sé stesso, ma è risolubile: infatti
+\[
+(\lambda x\,.\,(x)\,\Omega)\,\lambda y\,.\,I\ \to\ (\lambda y\,.\,I)\,\Omega\ \to\ I,
+\]
+e il sottotermine $\Omega$ viene scartato senza mai essere calcolato. Invece $\Omega$ stesso non è risolubile: comunque lo si applichi ad argomenti $u_1,\dots,u_k$, il termine $(\cdots((\Omega)u_1)\cdots)u_k$ continua ad avere $\Omega$ in testa e non si riduce mai a $I$ (edi osservazione \ref{rappre}).
+
+Vedremo che la risolubilità si può verificare guardando solo la testa del termine, cioè contraendo sempre il redex più a sinistra e più esterno (teorema di Wadsworth).
+\end{rema}
 
 Prima di caratterizzare i termini risolubili serve un fatto sulla $\beta$-equivalenza.
 
@@ -1035,31 +1043,41 @@ Sia $t$ un termine. L'\emph{albero di Böhm} $\mathrm{BT}(t)$ di $t$ è definito
 Se $t\succ_\tau t'$, le sequenze di riduzione di testa di $t$ e di $t'$ hanno lo stesso ultimo termine, quindi $\mathrm{BT}(t)=\mathrm{BT}(t')$.
 \end{rema}
 
+\begin{rema}[Il simbolo $\bot$]
+Nella definizione, un sottotermine non risolubile dà un sottoalbero $\bot$, formato dalla sola foglia $\bot$. Quindi l'albero di Böhm di un termine risolubile può avere foglie $\bot$ e può essere infinito. Se $t\succ_\tau t'$ allora $\mathrm{BT}(t)=\mathrm{BT}(t')$ (osservazione precedente): per calcolare l'albero di Böhm si può sostituire $t$ con un qualsiasi termine della sua sequenza di riduzione di testa.
+\end{rema}
+
+\begin{exam}
+Sia $\delta=\lambda x\,(x)x$, $\omega=(\delta)\delta$ e $t=\lambda x\,((x)\,\omega)\,\lambda z\,z$. Il termine $t$ è in forma normale di testa, con testa la variabile $x$ e argomenti $\omega$ e $\lambda z\,z$. Il termine $\omega$ non è risolubile (la sua sequenza di riduzione di testa è infinita), quindi $\mathrm{BT}(\omega)=\bot$, mentre $\lambda z\,z$ è in forma normale di testa senza argomenti, quindi $\mathrm{BT}(\lambda z\,z)$ è la foglia $\lambda z\,z$. Dunque
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    >=stealth', shorten >=1pt, auto
+]
+% Radice
+\node (r) at (0,0) {$\lambda x\,x$};
+
+% Figli
+\node (b1) at (-1.5,-1.6) {$\bot$};
+\node (b2) at (1.5,-1.6) {$\lambda z\,z$};
+
+% Archi
+\draw[-] (r) -- (b1);
+\draw[-] (r) -- (b2);
+\end{tikzpicture}
+\caption{L'albero di Böhm di $\lambda x\,((x)\,\omega)\,\lambda z\,z$.}
+\label{fig:BT-esempio}
+\end{figure}
+In generale, se $t\succ_\tau^{*}\lambda x_1\dots\lambda x_n\,(h)u_1\dots u_m$ e $u_2$ non è risolubile, la radice $\lambda x_1\dots\lambda x_n\,h$ ha come secondo figlio $\bot$.
+\end{exam}
+
+
 % ------------------------------------------------------------
 \subsection{Rappresentazione di altri tipi di dato}
 
 \subsubsection{Booleani}
 
-\begin{defi}[Booleani]
-Definiamo i due booleani $\mathsf{true}$ e $\mathsf{false}$ come
-\[
-\mathsf{true}:=\lambda x\,\lambda y\,x
-\qquad\text{e}\qquad
-\mathsf{false}:=\lambda x\,\lambda y\,y.
-\]
-\end{defi}
-
-Di conseguenza, per qualsiasi coppia di termini $t,u$, il termine $((\mathsf{true})t)u$ si riduce (tramite riduzione di testa) a $t$, e $((\mathsf{false})t)u$ a $u$. Con questa scelta le usuali funzioni booleane sono rappresentabili con $\lambda$-termini.
-
-\begin{defi}[Connettivi booleani e condizionale]
-\begin{align*}
-\mathsf{not}&:=\lambda b\,\bigl((b)\,\mathsf{false}\bigr)\,\mathsf{true},\\
-\mathsf{and}&:=\lambda b_1\,\lambda b_2\,\bigl((b_1)\,b_2\bigr)\,\mathsf{false},\\
-\mathsf{or}&:=\lambda b_1\,\lambda b_2\,\bigl((b_1)\,\mathsf{true}\bigr)\,b_2,\\
-\mathsf{xor}&:=\lambda b_1\,\lambda b_2\,\bigl((b_1)\,(\mathsf{not})\,b_2\bigr)\,b_2,\\
-\mathsf{ite}&:=\lambda b\,\lambda x\,\lambda y\,\bigl((b)\,x\bigr)\,y.
-\end{align*}
-\end{defi}
+Rappresentiamo i due valori di verità con i termini $\mathsf{true}$ e $\mathsf{false}$, definiti nella Proposizione~\ref{prop:base} insieme agli altri termini di base. L'idea è che un booleano sia un termine che sceglie tra due argomenti: $\mathsf{true}$ sceglie il primo e $\mathsf{false}$ il secondo, cioè, per qualsiasi coppia di termini $t,u$, il termine $((\mathsf{true})t)u$ si riduce (tramite riduzione di testa) a $t$, e $((\mathsf{false})t)u$ a $u$. Con questa scelta le usuali funzioni booleane sono rappresentabili con $\lambda$-termini (si veda sempre la Proposizione~\ref{prop:base}).
 
 \subsubsection{Interi di Church}
 
@@ -1109,6 +1127,125 @@ Per le funzioni totali i due concetti coincidono.
 %   sol:church-mult         (punto: prodotto)
 % Dimostrazioni tecniche: lambdacalcolo_lemmi2_aggiunte.tex
 % ============================================================
+
+\begin{rema}[Rappresentabilità e rappresentabilità forte]
+    \label{rappre}
+La differenza tra le due nozioni sta solo nel caso in cui $\phi(n_1,\dots,n_k)$ è indefinita. Poiché ogni termine in forma normale è risolubile, un termine non risolubile è in particolare non normalizzabile, e dunque
+\[
+\Phi \text{ rappresenta fortemente } \phi\ \Longrightarrow\ \Phi \text{ rappresenta } \phi.
+\]
+Il viceversa non vale. Se $\phi(n_1,\dots,n_k)$ è indefinita, dire che il termine
+\[
+(\cdots((\Phi)\underline{n_1})\cdots)\underline{n_k}
+\]
+non è normalizzabile non esclude che esso produca comunque un'informazione parziale, cioè che sia risolubile. Chiedere che sia non risolubile significa invece che, in nessun contesto, esso produce alcuna informazione: un valore indefinito deve essere rappresentato da un termine completamente indefinito.
+
+Ad esempio, sia $\Omega:=(\lambda x\,(x)x)\lambda x\,(x)x$ e consideriamo la funzione $\phi$ che non è definita su nessun input. Il termine
+\[
+\Phi:=\lambda x_1\dots x_k\,.\,\lambda y\,.\,(y)\,\Omega
+\]
+rappresenta $\phi$, perché per ogni $(n_1,\dots,n_k)\in\mathbb N^k$
+\[
+(\cdots((\Phi)\underline{n_1})\cdots)\underline{n_k}\ \to^*\ \lambda y\,.\,(y)\,\Omega,
+\]
+che non è normalizzabile, dato che contiene $\Omega$. Tuttavia $\lambda y\,.\,(y)\,\Omega$ è già in forma normale di testa, ed è quindi risolubile: applicato a $\lambda z\,.\,\lambda w\,.\,w$ (o a un termine analogo che ignora il suo argomento) si riduce a un termine qualsiasi, perché $\Omega$ viene semplicemente scartato. Dunque $\Phi$ non rappresenta fortemente $\phi$.
+\end{rema}
+
+\subsection{Funzioni di base}\label{sec:funzioni-base}
+
+Raccogliamo qui in un'unica proposizione le scritture in $\lambda$-calcolo delle funzioni e dei dati che useremo nel seguito: i booleani, la coppia con le sue proiezioni, e le funzioni aritmetiche sugli interi di Church. Le costruzioni più elaborate (composizione seriale-parallela, punti fissi, minimalizzazione) sono trattate nelle sezioni successive.
+
+\begin{prop}[Funzioni di base]\label{prop:base}\ref{differenza tra rappresentazione e rappresentazione forte}
+Abbiamo le seguenti scritture in $\lambda$-calcolo. Tutte le funzioni considerate sono totali, quindi la rappresentabilità e la rappresentabilità forte coincidono.
+\begin{enumerate}
+    \item\label{pb:bool} \emph{Booleani.} $\mathsf{true}:=\lambda x\,\lambda y\,x$ e $\mathsf{false}:=\lambda x\,\lambda y\,y$. Per ogni coppia di termini $t,u$ si ha $((\mathsf{true})t)u\succ_\tau^{*}t$ e $((\mathsf{false})t)u\succ_\tau^{*}u$.
+    \item\label{pb:conn} \emph{Connettivi e condizionale.}
+    \begin{align*}
+    \mathsf{not}&:=\lambda b\,\bigl((b)\,\mathsf{false}\bigr)\,\mathsf{true},\\
+    \mathsf{and}&:=\lambda b_1\,\lambda b_2\,\bigl((b_1)\,b_2\bigr)\,\mathsf{false},\\
+    \mathsf{or}&:=\lambda b_1\,\lambda b_2\,\bigl((b_1)\,\mathsf{true}\bigr)\,b_2,\\
+    \mathsf{xor}&:=\lambda b_1\,\lambda b_2\,\bigl((b_1)\,(\mathsf{not})\,b_2\bigr)\,b_2,\\
+    \mathsf{ite}&:=\lambda b\,\lambda x\,\lambda y\,\bigl((b)\,x\bigr)\,y.
+    \end{align*}
+    \item\label{pb:coppia} \emph{Coppia e proiezioni.} $\langle a,b\rangle:=\lambda p\,((p)a)b$ (con $p$ non libera in $a,b$), $\mathtt{first}:=\lambda p\,(p)\,\mathsf{true}$ e $\mathtt{second}:=\lambda p\,(p)\,\mathsf{false}$. Per ogni $a,b$ si ha $(\langle a,b\rangle)\,\mathsf{true}\ \beta\ a$, $(\langle a,b\rangle)\,\mathsf{false}\ \beta\ b$, e quindi $(\mathtt{first})\langle a,b\rangle\ \beta\ a$ e $(\mathtt{second})\langle a,b\rangle\ \beta\ b$.
+    \item\label{pb:costante} La costante $C_{1,0}$ è rappresentata da $\lambda d\,\underline 0$.
+    \item\label{pb:succ} Il successore $S$ è rappresentato da
+    \[
+    \mathtt{succ}:=\lambda s\,\lambda g\,\lambda w\,((s)g)(g)w.
+    \]
+    In particolare $(\mathtt{succ})\,\underline n\ \beta\ \underline{n+1}$.
+    \item\label{pb:pred} Il predecessore (con $0\mapsto0$) è rappresentato da
+    \[
+    \mathtt{pred}:=\lambda n\,\bigl(((n)\,\varphi)\,\langle\underline 0,\underline 0\rangle\bigr)\,\mathsf{false},
+    \qquad
+    \varphi:=\lambda s\,\lambda q\,((q)(\mathtt{succ})(s)\,\mathsf{true})(s)\,\mathsf{true}.
+    \]
+    Il termine $\varphi$ manda la coppia $\langle\underline a,\underline b\rangle$ nella coppia $\langle\underline{a+1},\underline a\rangle$.
+    \item\label{pb:iszero} Il test di uguaglianza a zero è
+    \[
+    \mathtt{iszero}:=\lambda n\,((n)\,\lambda x\,\mathsf{false})\,\mathsf{true},
+    \]
+    e soddisfa $(\mathtt{iszero})\,\underline 0\simeq_\beta\mathsf{true}$ e $(\mathtt{iszero})\,\underline n\simeq_\beta\mathsf{false}$ per ogni $n\ne0$.
+    \item\label{pb:add} L'addizione è rappresentata da
+    \[
+    \mathtt{add}:=\lambda m\,\lambda n\,\lambda g\,\lambda y\,((m)g)((n)g)y.
+    \]
+    \item\label{pb:mult} La moltiplicazione è rappresentata da
+    \[
+    \mathtt{mult}:=\lambda m\,\lambda n\,\lambda g\,(m)(n)g.
+    \]
+    \item\label{pb:exp} L'esponenziale $n\mapsto2^n$ è rappresentato da
+    \[
+    \mathtt{exp}:=\lambda n\,\bigl((n)\,(\mathtt{mult})\,\underline 2\bigr)\,\underline 1.
+    \]
+    \item\label{pb:le} Posto $A:=\lambda f\,\lambda g\,(g)f$, la funzione $\texttt{le}$ ($\texttt{le}(a,b)=1$ se $a\le b$ e $0$ altrimenti) è rappresentata da
+    \[
+    \mathtt{le}:=\lambda m\,\lambda n\,\bigl(((m)A)\,\lambda d\,\underline 1\bigr)((n)A)\,\lambda d\,\underline 0.
+    \]
+    \item\label{pb:proiezione} La proiezione $P_{n,i}$ è rappresentata da $\lambda x_1\dots\lambda x_n\,x_i$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+\ 
+\begin{enumerate}
+    \item Per ogni $t,u$: $((\lambda x\,\lambda y\,x)t)u\succ_\tau(\lambda y\,t)u\succ_\tau t$ (con $y$ non libera in $t$) e $((\lambda x\,\lambda y\,y)t)u\succ_\tau(\lambda y\,y)u\succ_\tau u$.
+    \item Si usa il punto~\ref{pb:bool}. $((\mathsf{not})\,\mathsf{true})\ \beta\ ((\mathsf{true})\,\mathsf{false})\,\mathsf{true}\ \beta\ \mathsf{false}$ e $(\mathsf{not})\,\mathsf{false}\ \beta\ ((\mathsf{false})\,\mathsf{false})\,\mathsf{true}\ \beta\ \mathsf{true}$. Per $\mathsf{and}$: $((\mathsf{and})\,\mathsf{true})\,b\ \beta\ ((\mathsf{true})\,b)\,\mathsf{false}\ \beta\ b$ e $((\mathsf{and})\,\mathsf{false})\,b\ \beta\ \mathsf{false}$. Per $\mathsf{or}$: $((\mathsf{or})\,\mathsf{true})\,b\ \beta\ \mathsf{true}$ e $((\mathsf{or})\,\mathsf{false})\,b\ \beta\ b$. Per $\mathsf{xor}$: $((\mathsf{xor})\,\mathsf{true})\,b\ \beta\ (\mathsf{not})\,b$ e $((\mathsf{xor})\,\mathsf{false})\,b\ \beta\ b$. Infine $(((\mathsf{ite})\,b)\,x)\,y\ \beta\ ((b)\,x)\,y$, che per $b=\mathsf{true}$ dà $x$ e per $b=\mathsf{false}$ dà $y$.
+    \item Il calcolo è il punto~\ref{sol:church-proiez} dell'Esercizio~\ref{ex:church-arit}, dove $\mathsf{true}$ e $\mathsf{false}$ sono scritti $\mathtt{True}$ e $\mathtt{False}$. Le proiezioni $\mathtt{first},\mathtt{second}$ ne sono una conseguenza immediata.
+    \item Per ogni $n$, $(\lambda d\,\underline 0)\,\underline n\ \beta\ \underline 0$.
+    \item Il calcolo di $(\mathtt{succ})\,\underline n$ è il punto~\ref{sol:church-succ} dell'Esercizio~\ref{ex:church-arit}.
+    \item Il calcolo è il punto~\ref{sol:church-pred} dell'Esercizio~\ref{ex:church-arit}: $((\underline n)\,\varphi)\langle\underline 0,\underline 0\rangle\ \beta\ \langle\underline n,\underline{n-1}\rangle$ per $n\ge1$, mentre per $n=0$ si ottiene $\langle\underline 0,\underline 0\rangle$; la seconda componente è $\underline{n-1}$, rispettivamente $\underline 0$.
+    \item È il punto~\ref{sol:church-iszero} dell'Esercizio~\ref{ex:church-arit}.
+    \item Siano $a,b\in\mathbb N$. Si ha $((\mathtt{add})\,\underline a)\,\underline b\ \beta\ \lambda g\,\lambda y\,((\underline a)g)((\underline b)g)y$. Ora $((\underline b)g)y\ \beta\ (g)^b y$ e $((\underline a)g)T\ \beta\ (g)^aT$ per ogni $T$, quindi
+    \[
+    ((\underline a)g)((\underline b)g)y\ \simeq_\beta\ (g)^a(g)^by=(g)^{a+b}y,
+    \]
+    cioè $((\mathtt{add})\,\underline a)\,\underline b\simeq_\beta\underline{a+b}$.
+    \item Siano $a,b\in\mathbb N$. Si ha $((\mathtt{mult})\,\underline a)\,\underline b\ \beta\ \lambda g\,(\underline a)(\underline b)g$. Posto $u:=(\underline b)g\ \beta\ \lambda z\,(g)^bz$, si ha $(\underline a)\,u\ \beta\ \lambda z\,(u)^az$, e $(u)^kz\ \beta\ (g)^{bk}z$ per ogni $k$, per induzione su $k$ (è la verifica svolta nel punto~\ref{sol:church-mult} dell'Esercizio~\ref{ex:church-arit}, dove la stessa catena di passaggi calcola $(\underline a)(\underline b)f$). Per $k=a$ si ottiene $\lambda g\,\lambda z\,(g)^{ba}z=\underline{ab}$.
+    \item Posto $T:=(\mathtt{mult})\,\underline 2$, per il punto precedente $(T)\,\underline k\simeq_\beta\underline{2k}$ per ogni $k$. Per l'Osservazione~\ref{rem:iterazione}, $((\underline n)\,T)\,\underline 1\ \beta\ (T)^n\,\underline 1$, e per induzione su $n$ si ha $(T)^n\,\underline 1\simeq_\beta\underline{2^n}$: per $n=0$ è $\underline 1$, e $(T)^{n+1}\underline 1=(T)(T)^n\underline 1\simeq_\beta(T)\,\underline{2^n}\simeq_\beta\underline{2^{n+1}}$. Si veda anche il punto~\ref{sol:church-exp} dell'Esercizio~\ref{ex:church-arit}, dove si usa invece l'identità $(\underline n)\,\underline m\simeq_\beta\underline{m^n}$, valida per $n\ge1$.
+    \item Il calcolo è nel Lemma~\ref{lem:le}.
+    \item Per ogni $k_1,\dots,k_n$, $(\dots((\lambda x_1\dots\lambda x_n\,x_i)\underline{k_1})\dots)\underline{k_n}\ \beta\ \underline{k_i}$. \qedhere
+\end{enumerate}
+\end{proof}
+
+Per ogni $n\in\mathbb N$ poniamo $\widetilde n:=(\mathtt{succ})^n\underline 0$, cioè $\widetilde 0=\underline 0$ e $\widetilde{n+1}=(\mathtt{succ})\,\widetilde n$. Per il punto~\ref{pb:succ} della proposizione, per induzione su $n$ si ha $\widetilde n\simeq_\beta\underline n$, perché $\widetilde{n+1}=(\mathtt{succ})\,\widetilde n\simeq_\beta(\mathtt{succ})\,\underline n\ \beta\ \underline{n+1}$.
+
+\begin{lemm}\label{lem:le}
+Posto $A:=\lambda f\,\lambda g\,(g)f$, per ogni $m,n\in\mathbb N$ si ha
+\[
+\bigl(((\underline m)A)\,\lambda d\,\underline 1\bigr)((\underline n)A)\,\lambda d\,\underline 0\ \simeq_\beta\
+\begin{cases}
+\underline 1 & \text{se } m\le n,\\
+\underline 0 & \text{se } m>n.
+\end{cases}
+\]
+Di conseguenza $((\mathtt{le})\,\underline m)\,\underline n\simeq_\beta\underline{\texttt{le}(m,n)}$.
+\end{lemm}
+\vediprova{le}
+
+\begin{rema}
+Il termine $\mathtt{succ}$ non è l'unico che rappresenta il successore: anche $\lambda n\,\lambda g\,\lambda y\,(g)((n)g)y$ lo rappresenta, e si verifica con lo stesso tipo di calcolo. Il termine $\mathtt{le}$ restituisce gli interi $\underline 1$ e $\underline 0$ e non i booleani, perché le funzioni della classe che stiamo considerando hanno valori in $\mathbb N$. Sostituendo $\mathsf{true}$ a $\underline 1$ e $\mathsf{false}$ a $\underline 0$ si ottiene la versione a valori booleani. Altri termini aritmetici (la divisione per $2$, il test di parità) sono costruiti nella sezione degli esercizi.
+\end{rema}
+
 
 % ------------------------------------------------------------
 \subsection{Il teorema di $\lambda$-definibilità}
@@ -1164,101 +1301,6 @@ Infatti $(\underline n)\,\mathrm{Step}\ \beta\ \lambda z\,(\mathrm{Step})^nz$, e
 
 È l'analogo dello schema di ricorsione primitiva: se $f(0)=b$ e $f(n+1)=s\bigl(f(n)\bigr)$, allora $f(n)=s^n(b)$. Il termine $\mathrm{Base}$ gioca il ruolo del valore iniziale $b$ e il termine $\mathrm{Step}$ quello del passo $s$, e $\lambda n\,((n)\,\mathrm{Step})\,\mathrm{Base}$ rappresenta la funzione $n\mapsto s^n(b)$. Questa idea sta dietro alle costruzioni fatte nella sezione degli esercizi: quando il passo ha bisogno di ricordare anche il valore precedente, come nel predecessore, si itera su una coppia.
 \end{rema}
-% ------------------------------------------------------------
-\subsection{Coppie e funzioni aritmetiche di base}
-
-Servono ancora due ingredienti oltre ai booleani e agli interi di Church. Il primo è la coppia, le cui proiezioni sono proprio i booleani.
-
-\begin{defi}[Coppia]
-Dati $a,b\in\Lambda$ e una variabile $p$ non libera in $a,b$ si pone
-\[
-\langle a,b\rangle:=\lambda p\,((p)a)b.
-\]
-\end{defi}
-
-\begin{prop}[Proiezioni]\label{prop:proiezioni}
-Per ogni $a,b\in\Lambda$ si ha $(\langle a,b\rangle)\,\mathsf{true}\ \beta\ a$ e $(\langle a,b\rangle)\,\mathsf{false}\ \beta\ b$.
-\end{prop}
-\begin{proof}
-È il calcolo svolto nel punto~\ref{sol:church-proiez} dell'Esercizio~\ref{ex:church-arit}, dove $\mathsf{true}$ e $\mathsf{false}$ sono scritti $\mathtt{True}$ e $\mathtt{False}$.
-\end{proof}
-
-Il secondo ingrediente è la notazione per gli interi ottenuti applicando il successore.
-
-\begin{defi}
-Per ogni $n\in\mathbb N$ poniamo $\widetilde n:=(\mathtt{succ})^n\underline 0$, cioè $\widetilde 0=\underline 0$ e $\widetilde{n+1}=(\mathtt{succ})\,\widetilde n$ (il termine $\mathtt{succ}$ è definito nella proposizione seguente).
-\end{defi}
-
-\begin{prop}[Funzioni di base]\label{prop:base}
-Le funzioni di base sono rappresentate dai seguenti $\lambda$-termini chiusi. Poiché sono funzioni totali, la rappresentabilità e la rappresentabilità forte coincidono.
-\begin{enumerate}
-    \item La costante $C_{1,0}$ è rappresentata da $\lambda d\,\underline 0$.
-    \item Il successore $S$ è rappresentato da
-    \[
-    \mathtt{succ}:=\lambda s\,\lambda g\,\lambda w\,((s)g)(g)w.
-    \]
-    In particolare $(\mathtt{succ})\,\underline n\ \beta\ \underline{n+1}$, e quindi $\widetilde n\simeq_\beta\underline n$ e $(\mathtt{succ})\,\widetilde n=\widetilde{n+1}\simeq_\beta\underline{n+1}$.
-    \item L'addizione è rappresentata da
-    \[
-    \mathtt{add}:=\lambda m\,\lambda n\,\lambda g\,\lambda y\,((m)g)((n)g)y.
-    \]
-    \item La moltiplicazione è rappresentata da
-    \[
-    \mathtt{mult}:=\lambda m\,\lambda n\,\lambda g\,(m)(n)g.
-    \]
-    \item Posto $A:=\lambda f\,\lambda g\,(g)f$, la funzione $\texttt{le}$ è rappresentata da
-    \[
-    \mathtt{le}:=\lambda m\,\lambda n\,\bigl(((m)A)\,\lambda d\,\underline 1\bigr)((n)A)\,\lambda d\,\underline 0.
-    \]
-    \item La proiezione $P_{n,i}$ è rappresentata da $\lambda x_1\dots\lambda x_n\,x_i$.
-\end{enumerate}
-\end{prop}
-\begin{proof}
-\ 
-\begin{enumerate}
-    \item Per ogni $n$, $(\lambda d\,\underline 0)\,\underline n\ \beta\ \underline 0$.
-    \item Il calcolo di $(\mathtt{succ})\,\underline n$ è il punto~\ref{sol:church-succ} dell'Esercizio~\ref{ex:church-arit}. Per induzione su $n$ si ha poi $\widetilde n\simeq_\beta\underline n$, perché $\widetilde 0=\underline 0$ e $\widetilde{n+1}=(\mathtt{succ})\,\widetilde n\simeq_\beta(\mathtt{succ})\,\underline n\ \beta\ \underline{n+1}$.
-    \item Siano $a,b\in\mathbb N$. Si ha $((\mathtt{add})\,\underline a)\,\underline b\ \beta\ \lambda g\,\lambda y\,((\underline a)g)((\underline b)g)y$. Ora $((\underline b)g)y\ \beta\ (g)^b y$ e $((\underline a)g)T\ \beta\ (g)^aT$ per ogni $T$, quindi
-    \[
-    ((\underline a)g)((\underline b)g)y\ \simeq_\beta\ (g)^a(g)^by=(g)^{a+b}y,
-    \]
-    cioè $((\mathtt{add})\,\underline a)\,\underline b\simeq_\beta\underline{a+b}$.
-    \item Siano $a,b\in\mathbb N$. Si ha $((\mathtt{mult})\,\underline a)\,\underline b\ \beta\ \lambda g\,(\underline a)(\underline b)g$. Posto $u:=(\underline b)g\ \beta\ \lambda z\,(g)^bz$, si ha $(\underline a)\,u\ \beta\ \lambda z\,(u)^az$, e $(u)^kz\ \beta\ (g)^{bk}z$ per ogni $k$, per induzione su $k$ (è la verifica svolta nel punto~\ref{sol:church-mult} dell'Esercizio~\ref{ex:church-arit}, dove la stessa catena di passaggi calcola $(\underline a)(\underline b)f$). Per $k=a$ si ottiene $\lambda g\,\lambda z\,(g)^{ba}z=\underline{ab}$.
-    \item Il calcolo è nel Lemma~\ref{lem:le}.
-    \item Per ogni $k_1,\dots,k_n$, $(\dots((\lambda x_1\dots\lambda x_n\,x_i)\underline{k_1})\dots)\underline{k_n}\ \beta\ \underline{k_i}$. \qedhere
-\end{enumerate}
-\end{proof}
-
-\begin{lemm}\label{lem:le}
-Posto $A:=\lambda f\,\lambda g\,(g)f$, per ogni $m,n\in\mathbb N$ si ha
-\[
-\bigl(((\underline m)A)\,\lambda d\,\underline 1\bigr)((\underline n)A)\,\lambda d\,\underline 0\ \simeq_\beta\
-\begin{cases}
-\underline 1 & \text{se } m\le n,\\
-\underline 0 & \text{se } m>n.
-\end{cases}
-\]
-Di conseguenza $((\mathtt{le})\,\underline m)\,\underline n\simeq_\beta\underline{\texttt{le}(m,n)}$.
-\end{lemm}
-\vediprova{le}
-
-\begin{rema}
-Il termine $\mathtt{succ}$ non è l'unico che rappresenta il successore: anche $\lambda n\,\lambda g\,\lambda y\,(g)((n)g)y$ lo rappresenta, e si verifica con lo stesso tipo di calcolo. Il termine $\mathtt{le}$ restituisce gli interi $\underline 1$ e $\underline 0$ e non i booleani, perché le funzioni della classe che stiamo considerando hanno valori in $\mathbb N$. Sostituendo $\mathsf{true}$ a $\underline 1$ e $\mathsf{false}$ a $\underline 0$ si ottiene la versione a valori booleani. Gli altri termini aritmetici costruiti nella sezione degli esercizi, come il predecessore e l'esponenziale, non servono alla dimostrazione del Teorema~\ref{thm:lambda-def}.
-\end{rema}
-
-Per decidere se un intero è zero ci servirà anche il test seguente.
-
-\begin{prop}[Test di uguaglianza a zero]\label{prop:iszero}
-Il termine
-\[
-\mathtt{iszero}:=\lambda n\,((n)\,\lambda x\,\mathsf{false})\,\mathsf{true}
-\]
-soddisfa $(\mathtt{iszero})\,\underline 0\simeq_\beta\mathsf{true}$ e $(\mathtt{iszero})\,\underline n\simeq_\beta\mathsf{false}$ per ogni $n\ne0$.
-\end{prop}
-\begin{proof}
-È il punto~\ref{sol:church-iszero} dell'Esercizio~\ref{ex:church-arit}, dove $\mathsf{true}$ e $\mathsf{false}$ sono scritti $\mathtt{True}$ e $\mathtt{False}$.
-\end{proof}
-
 % ------------------------------------------------------------
 \subsection{Composizione seriale-parallela}
 
@@ -1326,7 +1368,7 @@ Siano $\Phi,\nu$ due termini.
     \[
     \langle\!\langle\Phi,\nu\rangle\!\rangle\ \simeq_\beta\ (\Phi)(\mathtt{succ})^n\underline 0=(\Phi)\,\widetilde n\ \simeq_\beta\ (\Phi)\underline n,
     \]
-    per la Proposizione~\ref{prop:base}(2). Infine $(\Phi)\underline n$ risolubile implica $\Phi$ risolubile. \qedhere
+    per la Proposizione~\ref{prop:base}(\ref{pb:succ}). Infine $(\Phi)\underline n$ risolubile implica $\Phi$ risolubile. \qedhere
 \end{enumerate}
 \end{proof}
 
@@ -1486,7 +1528,7 @@ Sia $H$ un termine chiuso che rappresenta fortemente $h$ e sia
 \qquad
 \Phi_H:=\lambda w\,\bigl((((H)w)G)\Psi\bigr)\underline 0=\lambda w\,\langle\!\langle\Psi,(H)w\rangle\!\rangle.
 \]
-Per la Proposizione~\ref{prop:iszero}, $(\Psi)\underline q\simeq_\beta\mathsf{false}$ se $q=0$ e $(\Psi)\underline q\simeq_\beta\mathsf{true}$ se $q\ne0$. Poniamo
+Per la Proposizione~\ref{prop:base}(\ref{pb:iszero}), $(\Psi)\underline q\simeq_\beta\mathsf{false}$ se $q=0$ e $(\Psi)\underline q\simeq_\beta\mathsf{true}$ se $q\ne0$. Poniamo
 \[
 s_n:=(\Phi_H)\,\widetilde n,\qquad u_n:=((\Delta)\Phi_H)\,\widetilde n,
 \]
@@ -1537,4 +1579,146 @@ Per quanto detto, una funzione ricorsiva parziale è definita da un'espressione 
     \item Se $\mathsf R=\mathsf{COMP}(\mathsf R_0,\mathsf R_1,\dots,\mathsf R_k)$, la tesi segue dall'ipotesi induttiva e dalla Proposizione~\ref{prop:composizione}.
     \item Se $\mathsf R=\mathsf{MIN}(\mathsf R_0)$, la tesi segue dall'ipotesi induttiva e dalla Proposizione~\ref{prop:minimalizzazione} (con parametri, per l'osservazione che la segue). \qedhere
 \end{itemize}
+\end{proof}
+
+% ------------------------------------------------------------
+\subsection{Liste e alberi}
+
+Gli interi di Church si possono vedere come un tipo di dato induttivo: $\underline n$ è definito a partire dal costruttore ``zero'' e dal costruttore ``successore'', e come visto nell'Osservazione~\ref{rem:iterazione} il numerale $\underline n$ itera $n$ volte un passo a partire da una base. La stessa idea permette di rappresentare altri tipi di dato induttivi, scegliendo un termine per ogni costruttore.
+
+\subsubsection{Liste}
+
+I costruttori delle liste sono ``lista vuota'' e ``aggiungi un elemento''. Come per gli interi, la lista vuota coincide con il numerale $\underline 0$, e l'aggiunta di un elemento è molto simile al successore:
+\[
+\mathtt{emptylist}:=\lambda k\,\lambda x\,x,
+\qquad
+\mathtt{cons}:=\lambda a\,\lambda l\,\lambda g\,\lambda y\,((g)a)((l)g)y.
+\]
+Una lista $[a_1,\dots,a_n]$ si ottiene applicando $\mathtt{cons}$ successivamente ad $a_n,\dots,a_1$ a partire da $\mathtt{emptylist}$ (si ha quindi $\mathtt{emptylist}=\underline 0$ e $((\mathtt{cons})\,a)\,\mathtt{emptylist}=[a]$). Per esempio,
+\[
+[a,b]=\lambda f\,\lambda x\,((f)a)((f)b)x.
+\]
+Applicando una lista a due termini $\mathrm{Step}$ e $\mathrm{Base}$ si ottiene
+\[
+\bigl(([a,b])\,\mathrm{Step}\bigr)\,\mathrm{Base}\ \beta\ \bigl((\mathrm{Step})\,a\bigr)\bigl((\mathrm{Step})\,b\bigr)\,\mathrm{Base},
+\]
+e in generale $\bigl(([a_1,\dots,a_n])\,\mathrm{Step}\bigr)\,\mathrm{Base}\ \beta\ ((\mathrm{Step})\,a_1)((\mathrm{Step})\,a_2)\cdots((\mathrm{Step})\,a_n)\,\mathrm{Base}$. È l'analogo, per le liste, di quanto visto per i numerali: ogni funzione definita da un passo e da una base su una lista si ottiene scegliendo $\mathrm{Step}$ e $\mathrm{Base}$ opportuni.
+
+\begin{exam}[Lunghezza, somma e parità]
+\ 
+\begin{enumerate}
+    \item \emph{Lunghezza.} Si pone $\mathrm{Base}_{\mathrm{len}}:=\underline 0$ e $\mathrm{Step}_{\mathrm{len}}:=\lambda e\,\lambda s\,(\mathtt{succ})\,s$: il primo argomento $e$ è l'elemento della lista, che viene ignorato, e $s$ è il valore calcolato sul resto della lista. Si ottiene
+    \[
+    \mathtt{length}:=\lambda l\,((l)\,\mathrm{Step}_{\mathrm{len}})\,\mathrm{Base}_{\mathrm{len}}.
+    \]
+    \item \emph{Somma} di una lista di interi di Church. Basta cambiare il passo: $\mathrm{Step}_{\mathrm{sum}}:=\lambda e\,\lambda s\,((\mathtt{add})\,s)\,e$ con la stessa base $\underline 0$.
+    \item \emph{Parità} della lunghezza. $\mathrm{Step}_{\mathrm{par}}:=\lambda e\,\lambda s\,(\mathsf{not})\,s$ con base $\mathsf{true}$: il risultato è $\mathsf{true}$ se e solo se la lista ha lunghezza pari.
+    \item \emph{Lunghezza e parità insieme.} Si itera sulla coppia: $\mathrm{Base}:=\langle\underline 0,\mathsf{true}\rangle$ e
+    \[
+    \mathrm{Step}:=\lambda e\,\lambda s\,\bigl\langle(\mathtt{succ})\,(s)\,\mathsf{true},\ (\mathsf{not})\,(s)\,\mathsf{false}\bigr\rangle.
+    \]
+\end{enumerate}
+\end{exam}
+
+\begin{exam}[Testa e coda]
+Per la testa e la coda si itera su coppie $\langle\text{testa},\text{coda}\rangle$, ricostruendo a ogni passo la lista. Il passo è
+\[
+\mathrm{Step}_{\mathrm{HT}}:=\lambda e\,\lambda s\,\bigl\langle e,\ ((\mathtt{cons})\,(s)\,\mathsf{true})\,(s)\,\mathsf{false}\bigr\rangle,
+\]
+perché se $s$ è la coppia $\langle\text{testa},\text{coda}\rangle$ del resto della lista, la lista stessa è $((\mathtt{cons})\,(s)\,\mathsf{true})\,(s)\,\mathsf{false}$, e questa è la coda della lista a cui si aggiunge $e$. Con base $\mathrm{Base}_{\mathrm{HT}}:=\langle\ast,\mathtt{emptylist}\rangle$ si ottengono
+\[
+\mathtt{head}:=\lambda l\,\bigl(((l)\,\mathrm{Step}_{\mathrm{HT}})\,\mathrm{Base}_{\mathrm{HT}}\bigr)\,\mathsf{true},
+\qquad
+\mathtt{tail}:=\lambda l\,\bigl(((l)\,\mathrm{Step}_{\mathrm{HT}})\,\mathrm{Base}_{\mathrm{HT}}\bigr)\,\mathsf{false}.
+\]
+Questa costruzione ha però un problema: la testa della lista vuota dovrebbe essere indefinita, e la coda della lista vuota è la lista vuota. Inoltre, quando il passo viene applicato alla base $\langle\ast,\mathtt{emptylist}\rangle$, ricostruisce la lista $((\mathtt{cons})\,\ast)\,\mathtt{emptylist}$, che ha un elemento in più. Per risolvere il problema si prende come base la tripla ``flag, testa, coda'', con $\omega=(\delta)\delta$ al posto di $\ast$ (così la testa della lista vuota non è risolubile):
+\[
+\mathrm{Base}_{\mathrm{HT}}:=\bigl\langle\mathsf{true},\langle\omega,\mathtt{emptylist}\rangle\bigr\rangle,
+\]
+dove il flag vale $\mathsf{true}$ se la lista è vuota. Il passo diventa
+\[
+\mathrm{Step}_{\mathrm{HT}}:=\lambda e\,\lambda s\,\Bigl\langle\mathsf{false},\ \bigl\langle e,\ \mathrm{Rb}(s)\bigr\rangle\Bigr\rangle,
+\]
+dove, ponendo $h:=(\mathtt{first})\,(\mathtt{second})\,s$ e $c:=(\mathtt{second})\,(\mathtt{second})\,s$, il termine
+\[
+\mathrm{Rb}(s):=\Bigl(\bigl((\mathsf{ite})\,(\mathtt{first})\,s\bigr)\,\mathtt{emptylist}\Bigr)\,((\mathtt{cons})\,h)\,c
+\]
+ricostruisce la lista del resto: la lista vuota se il flag è $\mathsf{true}$, la lista $((\mathtt{cons})\,h)\,c$ altrimenti. Allora
+\[
+\mathtt{head}:=\lambda l\,(\mathtt{first})\,(\mathtt{second})\,\bigl(((l)\,\mathrm{Step}_{\mathrm{HT}})\,\mathrm{Base}_{\mathrm{HT}}\bigr),
+\]
+\[
+\mathtt{tail}:=\lambda l\,(\mathtt{second})\,(\mathtt{second})\,\bigl(((l)\,\mathrm{Step}_{\mathrm{HT}})\,\mathrm{Base}_{\mathrm{HT}}\bigr).
+\]
+\end{exam}
+
+\subsubsection{Alberi binari}
+
+Un albero binario ha come costruttori ``radice'' (l'albero con un solo nodo, senza figli), che è una costante, e ``nodo'', che da due alberi (il sottoalbero sinistro e quello destro) e da un elemento (l'etichetta) costruisce un nuovo albero. Come per le liste, si rappresenta un albero come una funzione che dà un passo e una base e ``ripiega'' l'albero:
+\[
+\mathtt{root}:=\lambda g\,\lambda y\,y,
+\qquad
+\mathtt{node}:=\lambda a_1\,\lambda a_2\,\lambda e\,\lambda g\,\lambda y\,(((g)e)((a_1)g)y)((a_2)g)y.
+\]
+Nel grafo dell'albero, quindi, ogni nodo è un'applicazione del passo $g$ all'etichetta $e$ e ai valori calcolati sui due sottoalberi.
+
+% ------------------------------------------------------------
+\subsection{Il teorema di Church-Kleene}
+
+Dal Teorema~\ref{thm:lambda-def} segue che le funzioni ricorsive parziali sono (fortemente) rappresentabili. Vale anche il viceversa, in senso informale.
+
+\begin{rema}
+Per la Tesi di Church, ogni funzione parziale $\mathbb N^k\rightharpoonup\mathbb N$ rappresentabile mediante un $\lambda$-termine è ricorsiva parziale: un $\lambda$-termine descrive un procedimento di calcolo effettivo (la riduzione di testa), che si può simulare con una macchina di Turing. Non ne faremo la dimostrazione formale.
+\end{rema}
+
+\begin{theo}[Church-Kleene]\label{thm:church-kleene}
+Le funzioni parziali da $\mathbb N^k$ in $\mathbb N$ rappresentabili (risp.\ fortemente rappresentabili) con un $\lambda$-termine sono le funzioni ricorsive parziali.
+\end{theo}
+
+% ------------------------------------------------------------
+\subsection{Il secondo teorema di punto fisso}
+
+Fissiamo una enumerazione ricorsiva $\mathbb N\to\Lambda$, $n\mapsto t_n$, che associa a ogni intero un $\lambda$-termine. La funzione inversa, che a ogni $\lambda$-termine associa un intero, si dice \emph{codice}. Indichiamo con $\ulcorner t\urcorner$ l'intero di Church corrispondente al codice di $t$.
+
+La funzione che associa a ogni intero $n$ il codice di $(t_n)\,\underline n$ è ricorsiva da $\mathbb N$ in $\mathbb N$. Per il Teorema~\ref{thm:church-kleene} esiste quindi un $\lambda$-termine $\delta'$ tale che, per ogni $n\in\mathbb N$,
+\[
+(\delta')\,\underline n\ \simeq_\beta\ \ulcorner(t_n)\,\underline n\urcorner.
+\]
+
+\begin{theo}[Secondo teorema di punto fisso]\label{thm:secondo-punto-fisso}
+Per ogni termine $t$ esiste un termine $A$ tale che $A\simeq_\beta(t)\,\ulcorner A\urcorner$.
+\end{theo}
+\begin{proof}
+Sia $t$ un termine e poniamo $B:=\lambda n\,(t)(\delta')\,n$. Per ogni intero $n$ si ha
+\[
+(B)\,\underline n\ \simeq_\beta\ (t)\,\ulcorner(t_n)\,\underline n\urcorner.
+\]
+Ora, se $n$ è il codice di $B$, cioè $t_n=B$ e $\underline n=\ulcorner B\urcorner$, si ha $(t_n)\,\underline n=(B)\,\ulcorner B\urcorner$. Posto allora $A:=(B)\,\ulcorner B\urcorner$, si ha
+\[
+A=(B)\,\ulcorner B\urcorner\ \simeq_\beta\ (t)\,\ulcorner(B)\,\ulcorner B\urcorner\urcorner=(t)\,\ulcorner A\urcorner. \qedhere
+\]
+\end{proof}
+
+Un insieme di termini $X\subseteq\Lambda$ si dice \emph{saturato} (per la $\beta$-equivalenza) se $t\in X$ e $t\simeq_\beta t'$ implicano $t'\in X$. Due insiemi disgiunti $X,Y\subseteq\Lambda$ si dicono \emph{ricorsivamente separabili} se esiste una funzione ricorsiva totale $f$ (sui codici dei termini) a valori in $\{0,1\}$ con $f(t)=0$ per $t\in X$ e $f(t)=1$ per $t\in Y$.
+
+\begin{theo}\label{thm:non-separabili}
+Siano $X$ e $Y$ due insiemi di termini disgiunti, non vuoti e saturati per la $\beta$-equivalenza. Allora $X$ e $Y$ non sono ricorsivamente separabili.
+\end{theo}
+\begin{proof}
+Per assurdo sia $f$ una funzione che li separa. Per il Teorema~\ref{thm:church-kleene} (nel senso di $\lambda$-definibilità) esiste un termine $F$ con $(F)\,\ulcorner t\urcorner\simeq_\beta\underline{f(t)}$ per ogni $t$. Siano $a\in X$ e $b\in Y$ e sia
+\[
+T:=\lambda n\,\bigl(((\mathtt{iszero})\,(F)\,n)\,b\bigr)\,a.
+\]
+Per il Teorema~\ref{thm:secondo-punto-fisso} esiste $A$ con $A\simeq_\beta(T)\,\ulcorner A\urcorner$. Poiché $f$ è totale, $f(A)\in\{0,1\}$.
+\begin{itemize}
+    \item Se $f(A)=0$, allora $(\mathtt{iszero})\,(F)\,\ulcorner A\urcorner\simeq_\beta\mathsf{true}$, quindi $(T)\,\ulcorner A\urcorner\simeq_\beta b$ e $A\simeq_\beta b$. Poiché $b\in Y$ e $Y$ è saturato, $A\in Y$, quindi $f(A)=1$: assurdo.
+    \item Se $f(A)=1$, allora $(T)\,\ulcorner A\urcorner\simeq_\beta a$ e $A\simeq_\beta a$. Poiché $a\in X$ e $X$ è saturato, $A\in X$, quindi $f(A)=0$: assurdo. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{coro}
+L'insieme dei termini normalizzabili (risp.\ risolubili) non è ricorsivo.
+\end{coro}
+\begin{proof}
+Sia $X$ l'insieme dei termini normalizzabili (risp.\ risolubili), e $Y$ il suo complementare. Sono entrambi saturati per $\simeq_\beta$ (per il Corollario~\ref{coro:unicita-forma-normale} e la Proposizione~\ref{prop:beta-equiv-confluenza}, rispettivamente per il Teorema~\ref{thm:risolubilita}), disgiunti e non vuoti (per esempio $\lambda x\,x\in X$ e $\omega\in Y$). Se $X$ fosse ricorsivo, la sua funzione caratteristica (con valori scambiati) separerebbe $X$ e $Y$, contro il teorema precedente. \qedhere
 \end{proof}

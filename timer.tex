@@ -51,12 +51,12 @@ Prima di costruire timer concreti conviene capire due fatti che useremo in tutte
 
 \medskip\noindent\textbf{1. Un timer non legge l'input, ne misura la lunghezza.} Se $\mu$ è un $T$-timer, allora $\mu$ dura esattamente $T(n)+1$ passi su \emph{qualsiasi} parola di lunghezza $n$, in particolare su $1^n$. Quindi, quando in una costruzione una macchina $M$ deve ``eseguire $\mu$ sull'input $w$'', a $M$ basta eseguire $\mu$ su una qualunque parola di lunghezza $|w|$, per esempio su $1^{|w|}$: il numero di passi è lo stesso.
 
-\medskip\noindent\textbf{2. La scansione dell'input (copia al volo).} Il problema è che $1^{|w|}$ non è scritta da nessuna parte: l'unica cosa che abbiamo è $w$ sul nastro $1$, e c'è una sola testina. Se $M$ dovesse prima copiare $w$ (costerebbe $|w|+1$ passi) oppure usare il nastro $1$ per simulare $\mu$ (la testina finirebbe lontano dall'inizio, e al termine di $\mu$ non sarebbe più possibile far partire un'altra macchina dall'inizio senza spendere passi per tornare indietro), i conti dei passi non tornerebbero. Si risolve così. $M$ ha un \emph{lettore} che, ad ogni passo $t=1,2,\dots$, legge la cella $t$ del nastro $1$ spostando la testina di una cella a destra, e scrive un $1$ nella cella $t$ di uno o più nastri ausiliari $V_1,V_2,\dots$ (i \emph{nastri virtuali}), finché non incontra il blank (al passo $n+1$). Ogni nastro virtuale $V_i$ viene usato come nastro di ingresso da una sottomacchina $\mu_i$ simulata da $M$. Questo non costa passi, perché la scrittura su tutti i nastri avviene nello stesso passo del lettore.
+\medskip\noindent\textbf{2. Nastri aggiuntivi per copiare l'input.} Per eseguire $\mu$ su $1^{|w|}$ occorre avere $1^{|w|}$ scritta da qualche parte, ma l'unica cosa che abbiamo è $w$ sul nastro $1$. Copiare prima l'input e poi simulare $\mu$ costerebbe $|w|+1$ passi in più, e i conti dei passi non tornerebbero. Si usano allora dei \emph{nastri aggiuntivi} $I_1,I_2,\dots$ (uno per ogni sottomacchina $\mu_i$ che deve essere simulata), e si fa la copia dell'input \emph{contemporaneamente} alla simulazione: ad ogni passo $t=1,2,\dots$ la testina del nastro $1$ legge la cella $t$ spostandosi di una cella a destra, e nello stesso passo $M$ scrive un $1$ nella cella $t$ di ciascun nastro aggiuntivo, finché non incontra il blank (al passo $n+1$). Ogni $I_i$ viene usato come nastro di ingresso da $\mu_i$, mentre i nastri di lavoro delle varie sottomacchine sono tutti disgiunti. Scrivere su più nastri nello stesso passo non costa nulla in più.
 
-Perché la sottomacchina trova sempre l'input pronto? Al passo $t$ la testina virtuale di $\mu_i$ (che parte dalla cella $1$ e si sposta al più di una cella per passo) si trova su una cella $p\le t$, mentre il lettore si trova sulla cella $t$.
+Perché la sottomacchina trova sempre l'input pronto? Al passo $t$ la testina di $\mu_i$ su $I_i$ (che parte dalla cella $1$ e si sposta al più di una cella per passo) si trova su una cella $p\le t$, mentre la testina del nastro $1$ si trova sulla cella $t$.
 \begin{itemize}
-\item Se $p<t$, la cella $p$ di $V_i$ è già stata scritta: contiene $1$, oppure è un blank se il lettore ha già trovato la fine dell'input.
-\item Se $p=t$, la cella $t$ di $V_i$ viene scritta proprio in quel passo, e il suo contenuto (cioè $1$ se il lettore sta leggendo un simbolo di $w$, blank altrimenti) è lo stesso che il lettore ha appena letto: $M$ lo conosce, e lo ``anticipa'' memorizzandolo negli stati (insieme degli stati prodotto).
+\item Se $p<t$, la cella $p$ di $I_i$ è già stata scritta: contiene $1$, oppure è un blank se è già stata incontrata la fine dell'input.
+\item Se $p=t$, la cella $t$ di $I_i$ viene scritta proprio in quel passo, e il suo contenuto (cioè $1$ se la testina del nastro $1$ sta leggendo un simbolo di $w$, blank altrimenti) è lo stesso che è stato appena letto sul nastro $1$: $M$ lo conosce, e lo ``anticipa'' memorizzandolo negli stati (insieme degli stati prodotto).
 \end{itemize}
 In conclusione $M$ simula $\mu_i$ passo per passo, come se avesse davanti $1^n$, e senza alcun ritardo. Inoltre il nastro $1$ non viene più toccato e ogni sottomacchina ha i suoi nastri: non servono ripuliture né ritorni delle testine.
 
@@ -70,7 +70,7 @@ La macchina a un nastro con tre stati $q_0,q_1,q_F$ e transizioni
 \[
 \mu(q_0,a):=(q_0,a,+1)\ \ (a\in\{0,1\}),\qquad \mu(q_0,\square):=(q_F,\square,+1)
 \]
-legge ad uno ad uno gli $n$ simboli dell'input ($n$ passi) e poi il blank che lo segue (un ulteriore passo, in cui entra nello stato finale): in tutto $n+1=|w|+1$ passi, qualunque sia $w$. Questa è esattamente la macchina del lettore usata nella scansione.
+legge ad uno ad uno gli $n$ simboli dell'input ($n$ passi) e poi il blank che lo segue (un ulteriore passo, in cui entra nello stato finale): in tutto $n+1=|w|+1$ passi, qualunque sia $w$. Questa è esattamente la scansione dell'input usata per copiarlo sui nastri aggiuntivi.
 \end{proof}
 
 \begin{lemm}
@@ -90,14 +90,14 @@ Siano $f_1$ ed $f_2$ due funzioni costruibili in tempo. Allora la funzione somma
 \end{prop}
 
 \begin{proof}
-Siano $\mu_1$ un $f_1$-timer ed $\mu_2$ un $f_2$-timer: durano rispettivamente $f_1(n)+1$ e $f_2(n)+1$ passi. La macchina $M$ che cerchiamo ha il lettore sul nastro $1$, due nastri virtuali $V_1,V_2$ riempiti contemporaneamente dal lettore, i nastri di lavoro di $\mu_1$ (con $V_1$ come nastro di ingresso) e quelli di $\mu_2$ (con $V_2$ come nastro di ingresso), tutti disgiunti. Procede in due fasi.
+Siano $\mu_1$ un $f_1$-timer ed $\mu_2$ un $f_2$-timer: durano rispettivamente $f_1(n)+1$ e $f_2(n)+1$ passi. La macchina $M$ che cerchiamo ha il nastro $1$ con l'input, due nastri aggiuntivi $I_1,I_2$ su cui l'input viene copiato mentre la testina del nastro $1$ lo scandisce, i nastri di lavoro di $\mu_1$ (con $I_1$ come nastro di ingresso) e quelli di $\mu_2$ (con $I_2$ come nastro di ingresso), tutti disgiunti. Procede in due fasi.
 \begin{enumerate}
-\item \textbf{Fase 1.} $M$ simula $\mu_1$ su $V_1$ per i primi $f_1(n)$ passi, cioè tutti tranne l'ultimo.
-\item \textbf{Fase 2.} Il passo numero $f_1(n)+1$ di $M$ è l'ultimo passo di $\mu_1$ (quello che entra nello stato finale) \emph{e contemporaneamente} il primo passo di $\mu_2$: $M$ applica le due transizioni in un solo passo (il primo passo di $\mu_2$ legge la configurazione iniziale, che $M$ conosce per anticipazione). Poi $M$ simula i passi successivi di $\mu_2$ su $V_2$ e si arresta quando $\mu_2$ entra nel suo stato finale.
+\item \textbf{Fase 1.} $M$ simula $\mu_1$ su $I_1$ per i primi $f_1(n)$ passi, cioè tutti tranne l'ultimo.
+\item \textbf{Fase 2.} Il passo numero $f_1(n)+1$ di $M$ è l'ultimo passo di $\mu_1$ (quello che entra nello stato finale) \emph{e contemporaneamente} il primo passo di $\mu_2$: $M$ applica le due transizioni in un solo passo (il primo passo di $\mu_2$ legge la configurazione iniziale, che $M$ conosce per anticipazione). Poi $M$ simula i passi successivi di $\mu_2$ su $I_2$ e si arresta quando $\mu_2$ entra nel suo stato finale.
 \end{enumerate}
 Il passo ``condiviso'' serve proprio a non pagare due volte il $+1$: la durata totale è $(f_1(n)+1)+(f_2(n)+1)-1=f_1(n)+f_2(n)+1$.
 
-Il lettore continua a scandire il nastro $1$ per tutto il tempo. Quando parte $\mu_2$ il nastro $V_2$ contiene la parte di $1^n$ già scritta dal lettore; il passo $s$ di $\mu_2$ è il passo globale $f_1(n)+s\ge s$ di $M$, e la testina virtuale di $\mu_2$ si trova su una cella $p\le s$ già pronta (o che il lettore sta scrivendo in quel passo). Dunque $\mu_2$ lavora come su $1^n$ e dura $f_2(n)+1$ passi.
+La copia dell'input continua per tutto il tempo necessario. Quando parte $\mu_2$ il nastro $I_2$ contiene la parte di $1^n$ già copiata; il passo $s$ di $\mu_2$ è il passo globale $f_1(n)+s\ge s$ di $M$, e la testina di $\mu_2$ si trova su una cella $p\le s$ già pronta (o che viene scritta in quel passo). Dunque $\mu_2$ lavora come su $1^n$ e dura $f_2(n)+1$ passi.
 \end{proof}
 
 \begin{lemm}\label{lem:esp}
@@ -125,15 +125,15 @@ Se le funzioni $T_1$ e $T_2$ sono costruibili in tempo, allora la funzione compo
 \end{prop}
 
 \begin{proof}
-Siano $\mu_1$ un $T_1$-timer e $\mu_2$ un $T_2$-timer. Per l'osservazione sui timer, $\mu_2$ dura $T_2(T_1(n))+1$ passi su una qualsiasi parola di lunghezza $T_1(n)$: basta quindi dargli in ingresso $1^{T_1(n)}$. Il punto è produrre questa parola senza spendere passi in più. Non possiamo prima scriverla (sarebbero circa $T_1(n)$ passi) e poi far partire $\mu_2$: la durata sarebbe la somma delle due. Dobbiamo fare le due cose \emph{contemporaneamente}, e questo è ancora il meccanismo della scansione, in cui però il ruolo del lettore lo fa l'orologio di $\mu_1$.
+Siano $\mu_1$ un $T_1$-timer e $\mu_2$ un $T_2$-timer. Per l'osservazione sui timer, $\mu_2$ dura $T_2(T_1(n))+1$ passi su una qualsiasi parola di lunghezza $T_1(n)$: basta quindi dargli in ingresso $1^{T_1(n)}$. Il punto è produrre questa parola senza spendere passi in più. Non possiamo prima scriverla (sarebbero circa $T_1(n)$ passi) e poi far partire $\mu_2$: la durata sarebbe la somma delle due. Dobbiamo fare le due cose \emph{contemporaneamente}, usando ancora dei nastri aggiuntivi, in cui però a scandire il tempo non è più l'input ma l'orologio di $\mu_1$.
 
 La macchina $M$ ha:
 \begin{itemize}
-\item il lettore sul nastro $1$ e un nastro virtuale $V_1$ su cui $M$ simula $\mu_1$ (come nella scansione);
-\item un nastro $W$, su cui ad ogni passo di $\mu_1$ \emph{che non è l'ultimo} viene scritto un $1$ nella cella successiva (nel passo $t$ viene scritta la cella $t$). Poiché $\mu_1$ dura $T_1(n)+1$ passi, al suo termine $W$ contiene $1^{T_1(n)}$;
+\item il nastro $1$ con l'input e un nastro aggiuntivo $I_1$ su cui l'input viene copiato, usato da $\mu_1$ come nastro di ingresso (come nella scansione);
+\item un nastro aggiuntivo $W$, su cui ad ogni passo di $\mu_1$ \emph{che non è l'ultimo} viene scritto un $1$ nella cella successiva (nel passo $t$ viene scritta la cella $t$). Poiché $\mu_1$ dura $T_1(n)+1$ passi, al suo termine $W$ contiene $1^{T_1(n)}$;
 \item i nastri di lavoro di $\mu_2$, che usa $W$ come nastro di ingresso.
 \end{itemize}
-Al passo $t$ la testina virtuale di $\mu_2$ su $W$ è su una cella $p\le t$. Se $p<t$ la cella è già stata scritta (oppure è davvero vuota, se $p>T_1(n)$). Se $p=t$, la cella $t$ viene scritta proprio nel passo $t$ se il passo che $\mu_1$ sta eseguendo non è il suo ultimo, cioè se non porta nello stato finale (e $M$ lo sa, perché lo calcola nello stesso passo); altrimenti il blank è un vero blank. In ogni caso $M$ conosce il simbolo letto da $\mu_2$ (``anticipazione'', come nella scansione), e quindi simula $\mu_2$ passo per passo come se avesse in ingresso $1^{T_1(n)}$. $M$ si arresta quando $\mu_2$ entra nel suo stato finale, cioè dopo esattamente $T_2(T_1(n))+1$ passi. (Se $\mu_2$ si ferma prima che $\mu_1$ abbia terminato, la parte restante di $\mu_1$ non serve più.)
+Al passo $t$ la testina di $\mu_2$ su $W$ è su una cella $p\le t$. Se $p<t$ la cella è già stata scritta (oppure è davvero vuota, se $p>T_1(n)$). Se $p=t$, la cella $t$ viene scritta proprio nel passo $t$ se il passo che $\mu_1$ sta eseguendo non è il suo ultimo, cioè se non porta nello stato finale (e $M$ lo sa, perché lo calcola nello stesso passo); altrimenti il blank è un vero blank. In ogni caso $M$ conosce il simbolo letto da $\mu_2$ (``anticipazione'', come nella scansione), e quindi simula $\mu_2$ passo per passo come se avesse in ingresso $1^{T_1(n)}$. $M$ si arresta quando $\mu_2$ entra nel suo stato finale, cioè dopo esattamente $T_2(T_1(n))+1$ passi. (Se $\mu_2$ si ferma prima che $\mu_1$ abbia terminato, la parte restante di $\mu_1$ non serve più.)
 \end{proof}
 
 \begin{prop}\label{prop:prodotto}
@@ -147,17 +147,70 @@ Se le funzioni $f_1$ ed $f_2$ sono costruibili in tempo, lo è anche il prodotto
 % ma il suo contenuto iniziale e` noto alla macchina (dipende solo da n), quindi non serve ripristinarlo.
 % Cosi' l'esecuzione all'indietro dura esattamente quanto quella in avanti.
 \begin{proof}
-Siano $\mu_1$ e $\mu_2$ un $f_1$-timer e un $f_2$-timer. L'idea è di eseguire $\mu_1$ ``a rallentatore'': ogni suo passo (tranne l'ultimo) viene eseguito in coincidenza con l'ultimo passo di una \emph{fase} di $f_2(n)$ passi, nella quale la macchina $M$ fa girare $\mu_2$. Le $f_1(n)$ fasi richiedono $f_1(n)\cdot f_2(n)$ passi, e il passo in più che serve per arrivare a $f_1(n)f_2(n)+1$ è l'ultimo passo di $\mu_1$. $M$ ha due nastri virtuali $V_1,V_2$ riempiti dal lettore, come nella scansione, e usa $V_1$ per $\mu_1$ e $V_2$ per $\mu_2$.
+Siano $\mu_1$ e $\mu_2$ un $f_1$-timer e un $f_2$-timer. L'idea è di eseguire $\mu_1$ ``a rallentatore'': ogni suo passo (tranne l'ultimo) viene eseguito in coincidenza con l'ultimo passo di una \emph{fase} di $f_2(n)$ passi, nella quale la macchina $M$ fa girare $\mu_2$. Le $f_1(n)$ fasi richiedono $f_1(n)\cdot f_2(n)$ passi, e il passo in più che serve per arrivare a $f_1(n)f_2(n)+1$ è l'ultimo passo di $\mu_1$. $M$ ha due nastri aggiuntivi $I_1,I_2$ su cui l'input viene copiato mentre viene scandito, come nella scansione, e usa $I_1$ per $\mu_1$ e $I_2$ per $\mu_2$.
 
 Se già il primo passo di $\mu_2$ entra nello stato finale (cioè $f_2(n)=0$, e $M$ lo sa perché dipende solo dal primo simbolo letto), $M$ entra subito nel suo stato finale: dura $1=g(n)+1$ passi. Altrimenti $f_2(n)\ge1$ e ogni fase è fatta di $f_2(n)$ passi, che sono i passi di $\mu_2$ tranne l'ultimo.
 
-Il problema è che al termine di una fase i nastri di $\mu_2$ sono sporchi e le testine sono in posizioni arbitrarie, mentre una nuova fase ha bisogno di una configurazione iniziale pulita, e il ripristino non può costare passi. Lo risolviamo alternando due tipi di fasi:
+Il problema è che al termine di una fase i nastri di $\mu_2$ sono sporchi e le testine sono in posizioni arbitrarie, mentre una nuova fase ha bisogno di una configurazione iniziale pulita, e il ripristino non può costare passi. Lo risolviamo alternando due tipi di fasi, con l'aiuto di un nastro aggiuntivo di \emph{registro}:
 \begin{itemize}
-\item le fasi \emph{in avanti} (la prima, la terza, \dots) sono esecuzioni di $\mu_2$ su $V_2$ che, oltre a simulare $\mu_2$, scrivono su un nastro ausiliario di \emph{storia} un record per ogni passo (la transizione eseguita e i simboli sovrascritti). Durano $f_2(n)$ passi;
-\item le fasi \emph{all'indietro} (la seconda, la quarta, \dots) sono l'esecuzione della stessa computazione al contrario: la testina del nastro di storia scorre i record dall'ultimo al primo e ad ogni passo annulla un passo di $\mu_2$ (le testine tornano indietro e i simboli sovrascritti vengono rimessi). Come ogni passo in avanti si annulla con un passo all'indietro, anche queste fasi durano $f_2(n)$ passi.
+\item le fasi \emph{in avanti} (la prima, la terza, \dots) sono esecuzioni di $\mu_2$ su $I_2$ che, oltre a simulare $\mu_2$, scrivono sul nastro di registro un record per ogni passo (la transizione eseguita e i simboli sovrascritti). Durano $f_2(n)$ passi;
+\item le fasi \emph{all'indietro} (la seconda, la quarta, \dots) sono l'esecuzione della stessa computazione al contrario: la testina del nastro di registro scorre i record dall'ultimo al primo e ad ogni passo annulla un passo di $\mu_2$ (le testine tornano indietro e i simboli sovrascritti vengono rimessi). Come ogni passo in avanti si annulla con un passo all'indietro, anche queste fasi durano $f_2(n)$ passi.
 \end{itemize}
-Al termine di una fase all'indietro tutti i nastri di $\mu_2$ e la testina su $V_2$ sono tornati nella configurazione iniziale, e può partire una nuova fase in avanti. Nell'ultimo passo della fase numero $i$, $M$ esegue contemporaneamente il passo numero $i$ di $\mu_1$ su $V_1$ (la sua testina virtuale è su una cella $p\le i\le i\cdot f_2(n)$, quindi sempre già scritta dal lettore). Dopo le $f_1(n)$ fasi sono stati eseguiti $f_1(n)$ passi di $\mu_1$, e $M$ esegue un ultimo passo, il passo numero $f_1(n)+1$ di $\mu_1$, che entra nello stato finale. In totale $f_1(n)\cdot f_2(n)+1$ passi.
+Al termine di una fase all'indietro tutti i nastri di $\mu_2$ e la testina su $I_2$ sono tornati nella configurazione iniziale, e può partire una nuova fase in avanti. Nell'ultimo passo della fase numero $i$, $M$ esegue contemporaneamente il passo numero $i$ di $\mu_1$ su $I_1$ (la sua testina è su una cella $p\le i\le i\cdot f_2(n)$, quindi sempre già scritta dalla copia dell'input). Dopo le $f_1(n)$ fasi sono stati eseguiti $f_1(n)$ passi di $\mu_1$, e $M$ esegue un ultimo passo, il passo numero $f_1(n)+1$ di $\mu_1$, che entra nello stato finale. In totale $f_1(n)\cdot f_2(n)+1$ passi.
 \end{proof}
+
+% ----------------------------------------------------------------------
+\subsubsection*{Esempi}
+
+Vediamo su input piccoli come lavorano le macchine costruite nelle dimostrazioni precedenti. In tutti gli esempi contiamo i passi globali di $M$.
+
+\begin{exam}[somma]
+Siano $f_1(n)=n$ (identità) ed $f_2(n)=2$ (costante), e prendiamo $w=010$, quindi $n=3$. Il timer $\mu_1$ dura $4$ passi, il timer $\mu_2$ ne dura $3$. La macchina $M$ della proposizione~\ref{prop:somma} si comporta così:
+\[
+\begin{array}{c|c|c|c}
+\text{passo di }M & \text{nastro }1\text{ (copia su }I_1,I_2) & \mu_1\text{ su }I_1 & \mu_2\text{ su }I_2\\\hline
+1 & \text{legge }0\text{, scrive }1\,1 & \text{passo }1 & \text{---}\\
+2 & \text{legge }1\text{, scrive }1\,1 & \text{passo }2 & \text{---}\\
+3 & \text{legge }0\text{, scrive }1\,1 & \text{passo }3 & \text{---}\\
+4 & \text{legge }\square & \text{passo }4\ (\to q_F) & \text{passo }1\\
+5 & \text{---} & \text{---} & \text{passo }2\\
+6 & \text{---} & \text{---} & \text{passo }3\ (\to q_F)
+\end{array}
+\]
+Al passo $4$ il nastro $I_2$ contiene già $111$, e $\mu_2$ parte dalla sua prima cella. Il passo $4$ è l'ultimo di $\mu_1$ ed anche il primo di $\mu_2$, e $M$ si arresta dopo $6=3+2+1=f_1(3)+f_2(3)+1$ passi.
+\end{exam}
+
+\begin{exam}[composizione]
+Siano $T_1(n)=n$ e $T_2(m)=m$ (entrambe identità), e prendiamo $w=01$, quindi $n=2$. Il timer $\mu_1$ dura $3$ passi, e $\mu_2$ deve durare $T_2(T_1(2))+1=3$ passi su $W$. Il nastro $W$ si riempie un $1$ per passo, tranne all'ultimo passo di $\mu_1$:
+\[
+\begin{array}{c|c|c|c}
+\text{passo di }M & \mu_1\text{ su }I_1 & W & \mu_2\text{ su }W\\\hline
+1 & \text{legge }1\ (\text{da }w_1) & 1 & \text{legge }1\ (\text{anticipato})\\
+2 & \text{legge }1\ (\text{da }w_2) & 11 & \text{legge }1\ (\text{anticipato})\\
+3 & \text{legge }\square\to q_F\ (\text{ultimo}) & 11 & \text{legge }\square\to q_F
+\end{array}
+\]
+Ai passi $1$ e $2$ la cella letta da $\mu_2$ viene scritta proprio in quel passo, e $M$ ne conosce il contenuto perché sa che il passo di $\mu_1$ non è l'ultimo. Al passo $3$ il passo di $\mu_1$ è l'ultimo, quindi la cella $3$ di $W$ resta vuota e $\mu_2$ legge davvero un blank ed entra in $q_F$. Il totale è $3=T_2(T_1(2))+1$ passi.
+\end{exam}
+
+\begin{exam}[prodotto]
+Siano $f_1(n)=n$ ed $f_2(n)=2$, e prendiamo $w=01$, quindi $n=2$. Allora $g(2)=2\cdot 2=4$ e la macchina $M$ della proposizione~\ref{prop:prodotto} deve durare $5$ passi. Ci sono $f_1(2)=2$ fasi da $f_2(2)=2$ passi ciascuna, e $\mu_2$ è la costante $2$ (le sue transizioni sono $q_0\to q_1\to q_2\to q_F$):
+\[
+\begin{array}{c|c|c|c}
+\text{passo di }M & \text{fase} & \mu_2\text{ su }I_2 & \mu_1\text{ su }I_1\\\hline
+1 & 1\ (\text{avanti}) & q_0\to q_1,\ \text{registra} & \text{---}\\
+2 & 1\ (\text{avanti}) & q_1\to q_2,\ \text{registra} & \text{passo }1\\
+3 & 2\ (\text{indietro}) & \text{annulla }q_1\to q_2 & \text{---}\\
+4 & 2\ (\text{indietro}) & \text{annulla }q_0\to q_1 & \text{passo }2\\
+5 & \text{finale} & \text{---} & \text{passo }3\ (\to q_F)
+\end{array}
+\]
+Nella fase $1$ la macchina $\mu_2$ esegue i suoi primi due passi (tutti tranne l'ultimo) e li registra. Nella fase $2$ la stessa computazione viene annullata, e $\mu_2$ è di nuovo nella configurazione iniziale. Se $f_1(2)$ fosse stato $3$, la fase $3$ sarebbe ripartita in avanti. L'ultimo passo di ciascuna fase fa avanzare di un passo $\mu_1$, che dura $3$ passi e viene portato a termine con un passo finale: in totale $2\cdot2+1=5$ passi.
+\end{exam}
+
+\begin{exam}[esponenziale]
+Prendiamo $w=01$, quindi $n=2$. La macchina del lemma~\ref{lem:esp} esegue il ciclo $C_0$ (un passo: legge la cella $1$ e scrive $1$ su $A$, che diventa $1$) e il ciclo $C_1$ (due passi: legge la cella $2$ e percorre $A$ in avanti e all'indietro, scrivendo un $1$ ad ogni passo su $B$, che diventa $11$). Al passo $4$ legge la cella $3$ del nastro $1$, che è un blank: il ciclo $C_2$ non viene eseguito, e dopo un ultimo passo che entra nello stato finale la macchina si arresta. In tutto $1+2+2=5=2^2+1$ passi.
+\end{exam}
 
 L'argomento precedente può essere modificato per mostrare che anche l'esponenziale di due funzioni costruibili in tempo è ancora costruibile in tempo; non lo faremo. Per i nostri scopi basterà sapere che le funzioni di complessità più comuni sono costruibili in tempo, o maggiorabili con funzioni costruibili in tempo (proposizione~\ref{prop:timer-calcolabili}), la qual cosa si deduce dalle proprietà di chiusura che abbiamo appena mostrato: ad esempio, le costanti, l'identità, i polinomi a coefficienti naturali nella variabile $n$ (somma e prodotto), e $2^n$.
 \subsection{La gerarchia in tempo}

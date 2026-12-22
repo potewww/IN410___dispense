@@ -1,4 +1,3 @@
-
 \begin{ex}
 Codifichiamo le stringhe binarie nel $\lambda$-calcolo. Per una stringa binaria $(b_{n-1}\dots b_0)_2$, che rappresenta un numero $x$, poniamo
 \[
@@ -179,7 +178,7 @@ Siano $\mathsf{true}:=\lambda x\,\lambda y\,x$ e $\mathsf{false}:=\lambda x\,\la
 
 \newpage 
 
-\begin{ex}
+\begin{ex}\label{ex:church-arit}
 Una coppia $\langle a,b\rangle$ è codificata dal termine
 $\langle a,b\rangle:=\lambda p((p)a)b$, mentre il numerale di Church $\underline{n}$ è
 $\underline{n}:=\lambda f\lambda z(f)^n z$, dove, per ogni coppia di termini $u,T$,
@@ -202,7 +201,7 @@ Trovare dei $\lambda$-termini che rappresentino:
 \begin{sol}
 Useremo che $(u)^i(u)^jT=(u)^{i+j}T$ per ogni $u,T$ e $i,j$ (per induzione su $i$); in particolare $(u)^{k+1}T=(u)^k(u)T$.
 \begin{enumerate}
-\item Poniamo
+\item\label{sol:church-succ} Poniamo
 \[
 \mathtt{succ}:=\lambda s\lambda g\lambda w((s)g)(g)w
 \]
@@ -217,7 +216,7 @@ Infatti, per ogni $n\geq0$,
 &=\lambda g\lambda w(g)^{n+1}w=\underline{n+1}
 \end{align*}
 
-\item Poniamo
+\item\label{sol:church-proiez} Poniamo
 \[
 \mathtt{True}:=\lambda x\lambda y\,x,\qquad
 \mathtt{False}:=\lambda x\lambda y\,y
@@ -232,7 +231,7 @@ Rappresentano le proiezioni sulla prima e sulla seconda componente. Infatti, per
 \end{align*}
 e in modo analogo $(\langle a,b\rangle)\,\mathtt{False}\twoheadrightarrow_\beta b$.
 
-\item Partiamo dalla coppia $\langle0,0\rangle$ e vogliamo costruire le coppie
+\item\label{sol:church-pred} Partiamo dalla coppia $\langle0,0\rangle$ e vogliamo costruire le coppie
 $\langle1,0\rangle$, poi $\langle2,1\rangle$, poi $\langle3,2\rangle$ e così via,
 con la strategia
 \[
@@ -288,7 +287,7 @@ e quindi poniamo
 &\to_\beta\underline{0}
 \end{align*}
 
-\item Vale che $(\underline{n})\,\underline{m}=\underline{m^n}$ (a meno di $\twoheadrightarrow_\beta$, per $n\geq1$). Infatti, posto $\underline{m}=\lambda g\lambda y(g)^my$, si ha
+\item\label{sol:church-pow} Vale che $(\underline{n})\,\underline{m}=\underline{m^n}$ (a meno di $\twoheadrightarrow_\beta$, per $n\geq1$). Infatti, posto $\underline{m}=\lambda g\lambda y(g)^my$, si ha
 \begin{align*}
 (\lambda f\lambda x(f)^nx)\,\underline{m}
 &\to_\beta\lambda x(\underline{m})^nx\\
@@ -316,7 +315,7 @@ perché $(u)\,t\to_\beta(x)^{m^k}t$ per ogni $t$, e quindi, per induzione su $m$
 \]
 (Per $n=0$ si ottiene $\lambda x\,x$, che è $\eta$-equivalente a $\underline{1}$ ma non $\beta$-equivalente.)
 
-\item Cerchiamo $\mathtt{exp}$ tale che $(\mathtt{exp})\,\underline{n}\twoheadrightarrow_\beta\underline{2^n}$. Quindi
+\item\label{sol:church-exp} Cerchiamo $\mathtt{exp}$ tale che $(\mathtt{exp})\,\underline{n}\twoheadrightarrow_\beta\underline{2^n}$. Quindi
 \[
 \mathtt{exp}=\lambda s(s)\underline{2}
 \]
@@ -328,7 +327,7 @@ Abbiamo
 &\to_\beta\underline{2^n}
 \end{align*}
 
-\item Per ogni termine $M$,
+\item\label{sol:church-falsetrue} Per ogni termine $M$,
 \[
 (\mathtt{False})\,M=(\lambda x\lambda y\,y)\,M\to_\beta\lambda y\,y=\mathtt{Id}
 \]
@@ -336,7 +335,7 @@ Abbiamo
 (\mathtt{True})\,M=(\lambda x\lambda y\,x)\,M\to_\beta\lambda y\,M=C_M
 \]
 
-\item Poniamo
+\item\label{sol:church-iszero} Poniamo
 \[
 \mathtt{iszero}:=\lambda n((n)\lambda x\,\mathtt{False})\mathtt{True}
 \]
@@ -355,7 +354,7 @@ Se $n=0$ si ottiene $\mathtt{True}$. Se $n\neq0$,
 \end{align*}
 perché $(\lambda x\,\mathtt{False})\,t\to_\beta\mathtt{False}$ per ogni $t$.
 
-\item Sia $\underline{k}=\lambda f\lambda z(f)^kz$; allora $\underline{2k}=\lambda f\lambda z(f)^k(f)^kz$.
+\item\label{sol:church-m2} Sia $\underline{k}=\lambda f\lambda z(f)^kz$; allora $\underline{2k}=\lambda f\lambda z(f)^k(f)^kz$.
 Cerchiamo $\mathtt{M}_2$ tale che $(\mathtt{M}_2)\,\underline{k}\twoheadrightarrow_\beta\underline{2k}$.
 Se
 \[
@@ -378,7 +377,7 @@ Nel caso generale, posto $h:=\lambda a(g)(g)a$, si ha $(h)^kz\twoheadrightarrow_
 &\twoheadrightarrow_\beta\lambda g\lambda z(g)^k(g)^kz=\underline{2k}
 \end{align*}
 
-\item Usiamo le proiezioni del punto 2 per estrarre i due fattori dalla coppia e componiamo i numerali: poniamo
+\item\label{sol:church-mult} Usiamo le proiezioni del punto 2 per estrarre i due fattori dalla coppia e componiamo i numerali: poniamo
 \[
 \mathtt{mult}:=\lambda p\lambda f((p)\mathtt{True})((p)\mathtt{False})f
 \]
@@ -617,3 +616,165 @@ f(x)^2+1 & \text{se } x \text{ è pari},\\
 \]
 ha un $\lambda$-termine.
 \end{ex}
+
+\newpage
+
+\begin{ex}
+Sia $K_\infty$ un punto fisso chiuso del $\lambda$-termine $K=\lambda x\,\lambda y\,x$, cioè un termine $t_0$ tale che $(K)\,t_0\simeq_\beta t_0$. Dimostrare che:
+\ 
+\begin{enumerate}
+    \item per ogni termine $u$ si ha $(K_\infty)\,u\simeq_\beta K_\infty$;
+    \item $K_\infty$ non è un termine risolubile;
+    \item non esiste una relazione di equivalenza $\sim$ non banale che contiene la $\beta$-equivalenza, tale che $I\sim K_\infty$ e che passa al contesto;
+    \item esiste una relazione di equivalenza $\sim$ non banale che contiene la $\beta$-equivalenza, tale che $u\sim K_\infty$ per ogni termine $u$ non risolubile, e che inoltre passa al contesto.
+\end{enumerate}
+\end{ex}
+
+\newpage
+
+\begin{ex}
+Disegnare l'albero sintattico e l'albero di Böhm (se esiste) per i seguenti $\lambda$-termini:
+\ 
+\begin{enumerate}
+    \item $(c)\bigl((\lambda x\,\lambda y\,(y)y\,x)\,\lambda z\,z\bigr)v$;
+    \item $\lambda x\,\lambda y\,(m)(\lambda z\,z)\,y\,z$;
+    \item $(r)\,\lambda y\,(y)\,x\,r$;
+    \item $(\lambda x\,(y)\,x)\,\lambda p\,q$.
+\end{enumerate}
+\end{ex}
+
+\newpage
+
+\begin{ex}
+Utilizzando la definizione di $\alpha$-equivalenza, mostrare che
+\[
+\lambda x\,(p)\,\lambda z\,(p)\,z\ \equiv_\alpha\ \lambda x\,(p)\,\lambda q\,(p)\,q.
+\]
+\end{ex}
+
+\newpage
+
+\begin{ex}
+Si usi la codifica $(b_{n-1}\dots b_0)_2$ delle sequenze binarie dell'esercizio sulle stringhe binarie, e il termine $\mathtt{push}$ che rappresenta la funzione $\mathrm{push}(b,s):=(b\,b_{n-1}\dots b_0)_2$, con $b$ un booleano e $s=(b_{n-1}\dots b_0)_2$.
+\ 
+\begin{enumerate}
+    \item Fornire un $\lambda$-termine $\mathtt{pop}$ che rappresenta fortemente la funzione $\mathrm{pop}$ di un argomento, definita da $\mathrm{pop}(\mathrm{push}(b,s)):=b$ e indefinita se applicata alla sequenza vuota.
+    \item Si consideri la sostituzione di bit $1\mapsto10$, $0\mapsto01$. Utilizzando l'esercizio sulle stringhe binarie, costruire un $\lambda$-termine $\mathtt{morse}$ che, applicato a una sequenza binaria $s$, fornisce la sequenza di lunghezza doppia ottenuta applicando la sostituzione a ogni bit di $s$. Per esempio $01110\mapsto0110101001$.
+    \item Definire un $\lambda$-termine che rappresenta la funzione $f$ definita sui numeri naturali da $f(n):=\mathtt{morse}^n\bigl((0)_2\bigr)$.
+\end{enumerate}
+\end{ex}
+
+\newpage
+
+\begin{ex}
+Una lista $[a_1,\dots,a_n]$ è codificata con i termini $\mathtt{emptylist}:=\lambda k\,\lambda x\,x$ e $\mathtt{cons}:=\lambda a\,\lambda l\,\lambda g\,\lambda y\,((g)a)((l)g)y$ (si verifichi che $((\mathtt{cons})\,\underline 2)\,\mathtt{emptylist}$ rappresenta la lista $[\underline 2]$). Programmare nel $\lambda$-calcolo:
+\ 
+\begin{enumerate}
+    \item il termine che calcola la lunghezza della lista;
+    \item il termine che calcola la lista rovesciata (\emph{reverse});
+    \item il termine che, presa una lista, restituisce la lista degli elementi che si trovano in posizione pari.
+\end{enumerate}
+\end{ex}
+
+\newpage
+
+\begin{ex}\label{ex:half-even-numodd}
+Ricordando la definizione dei numerali di Church $\underline n=\lambda f\,\lambda x\,(f)^nx$, dare i $\lambda$-termini che rappresentano le seguenti funzioni:
+\ 
+\begin{enumerate}
+    \item la divisione per $2$, $\mathtt{half}(n)=\lfloor n/2\rfloor$;
+    \item la funzione che stabilisce se un intero è pari:
+    \[
+    \mathtt{even}(n)=
+    \begin{cases}
+    \mathsf{true} & \text{se } n \text{ è pari},\\
+    \mathsf{false} & \text{altrimenti};
+    \end{cases}
+    \]
+    \item utilizzando le funzioni successore $\mathtt{succ}$, $\mathtt{half}$ e $\mathtt{even}$ definite sugli interi di Church, programmare il $\lambda$-termine che stabilisce se la rappresentazione binaria di un intero contiene un numero pari o dispari di uno (sia utilizzando l'operatore di punto fisso $Y$, sia senza fare ricorso al costrutto della ricorsione o all'operatore di punto fisso).
+\end{enumerate}
+\end{ex}
+
+\begin{sol}
+\ 
+\begin{enumerate}
+    \item Ci ispiriamo alla costruzione fatta per il predecessore, solo che questa volta iteriamo, tramite $\underline n$, una funzione $\Psi$ con il seguente comportamento: legge una coppia $\langle i,j\rangle$ e, se la seconda componente $j$ è diversa da zero, restituisce la coppia $\langle i-1,j-2\rangle$; altrimenti, se $j=0$, non fa niente e restituisce direttamente $\langle i,0\rangle$. Una tale funzione si definisce facilmente a partire dal test $\mathtt{iszero}$, che si valuta in $\mathsf{true}$ se $n$ è uguale a zero e in $\mathsf{false}$ se $n$ è diverso da zero. Poniamo
+    \[
+    \Phi:=\lambda p\,\lambda z\,((z)(\mathtt{pred})(p)\,\mathsf{true})(\mathtt{pred})(\mathtt{pred})(p)\,\mathsf{false},
+    \qquad
+    \Psi:=\lambda p\,\bigl(((\mathtt{iszero})\,(p)\,\mathsf{false})\,p\bigr)(\Phi)\,p.
+    \]
+    Per un dato numerale di Church $\underline n$ abbiamo, ponendo $t_0:=\langle\underline n,\underline n\rangle=\lambda z\,((z)\underline n)\underline n$:
+    \begin{align*}
+    ((\underline n)\,\Psi)\,t_0
+    &\to_\beta(\Psi)^n\,t_0\\
+    &=(\Psi)^{n-1}(\Psi)\,t_0\\
+    &=(\Psi)^{n-1}\bigl(((\mathtt{iszero})\,(t_0)\,\mathsf{false})\,t_0\bigr)(\Phi)\,t_0\\
+    &\twoheadrightarrow_\beta(\Psi)^{n-1}\bigl(((\mathsf{false})\,t_0)\,(\Phi)\,t_0\bigr)\\
+    &\twoheadrightarrow_\beta(\Psi)^{n-1}(\Phi)\,t_0\\
+    &\twoheadrightarrow_\beta(\Psi)^{n-1}\langle\underline{n-1},\underline{n-2}\rangle\\
+    &\ \ \vdots\\
+    &\twoheadrightarrow_\beta(\Psi)^{n-k}\langle\underline{n-k},\underline{n-2k}\rangle\qquad(k\le\lfloor n/2\rfloor).
+    \end{align*}
+    Per $k=\lfloor n/2\rfloor$ la seconda componente è $\underline 0$ se $n$ è pari, ed è $\underline 1$ se $n$ è dispari. Nel primo caso
+    \[
+    (\Psi)^{n/2}\langle\underline{n/2},\underline 0\rangle
+    =(\Psi)^{n/2-1}(\Psi)\langle\underline{n/2},\underline 0\rangle
+    \twoheadrightarrow_\beta(\Psi)^{n/2-1}\langle\underline{n/2},\underline 0\rangle
+    \twoheadrightarrow_\beta\cdots\twoheadrightarrow_\beta\langle\underline{n/2},\underline 0\rangle,
+    \]
+    dove si usa che $(\Psi)\langle\underline i,\underline 0\rangle\twoheadrightarrow_\beta\langle\underline i,\underline 0\rangle$. Nel secondo caso un ulteriore passo dà $(\Psi)\langle\underline{(n+1)/2},\underline 1\rangle\twoheadrightarrow_\beta\langle\underline{(n-1)/2},\underline 0\rangle$, e poi la coppia non cambia più. In entrambi i casi il risultato è la coppia $\langle\underline{\lfloor n/2\rfloor},\underline 0\rangle$, da cui si estrae la prima componente. Per cui
+    \[
+    \mathtt{half}:=\lambda n\,\bigl(((n)\,\Psi)\,\lambda z\,((z)\,n)\,n\bigr)\,\mathsf{true}.
+    \]
+
+    \item Consideriamo la funzione booleana $\mathsf{not}:=\lambda x\,((x)\,\mathsf{false})\,\mathsf{true}$. Allora la funzione richiesta si ottiene iterando proprio la funzione $\mathsf{not}$:
+    \[
+    \mathtt{even}:=\lambda n\,((n)\,\mathsf{not})\,\mathsf{true}.
+    \]
+    Se $n=0$,
+    \begin{align*}
+    (\mathtt{even})\,\underline 0
+    &=(\lambda n\,((n)\,\mathsf{not})\,\mathsf{true})\,\underline 0\\
+    &\to_\beta((\underline 0)\,\mathsf{not})\,\mathsf{true}\\
+    &=((\lambda f\,\lambda x\,x)\,\mathsf{not})\,\mathsf{true}\\
+    &\to_\beta(\lambda x\,x)\,\mathsf{true}\to_\beta\mathsf{true}.
+    \end{align*}
+    Altrimenti, se $n\ne0$,
+    \begin{align*}
+    (\mathtt{even})\,\underline n
+    &=(\lambda n\,((n)\,\mathsf{not})\,\mathsf{true})\,\underline n\\
+    &\to_\beta((\lambda f\,\lambda x\,(f)^nx)\,\mathsf{not})\,\mathsf{true}\\
+    &\twoheadrightarrow_\beta(\mathsf{not})^n\,\mathsf{true}\\
+    &=(\mathsf{not})^{n-1}(\mathsf{not})\,\mathsf{true}\\
+    &\twoheadrightarrow_\beta(\mathsf{not})^{n-1}\,\mathsf{false}\\
+    &\twoheadrightarrow_\beta(\mathsf{not})^{n-2}\,\mathsf{true}\\
+    &\ \ \vdots
+    \end{align*}
+    e così via, alternando $\mathsf{true}$ e $\mathsf{false}$: il risultato è $\mathsf{true}$ se $n$ è pari e $\mathsf{false}$ se $n$ è dispari.
+
+    \item \emph{Senza punto fisso.} Ripetiamo una costruzione analoga a quella fatta per $\mathtt{half}$: in questo caso la funzione $\Psi_\#$ prende una coppia $\langle i,j\rangle$ e, se $j$ è pari, dà come risultato $\langle i,j/2\rangle$; se invece $j$ è dispari, il risultato è $\langle i+1,\lfloor j/2\rfloor\rfloor$. Dunque, come nei casi precedenti, basta iterare $\Psi_\#$ per $n$ volte a partire dalla coppia $\langle\underline 0,\underline n\rangle$. Più precisamente consideriamo
+    \[
+    \Psi_\#:=\lambda p\,\bigl(((\mathtt{even})\,(p)\,\mathsf{false})\,(\Phi_2)\,p\bigr)(\Phi_1)\,p,
+    \]
+    dove
+    \[
+    \Phi_1:=\lambda p\,\lambda z\,((z)(\mathtt{succ})(p)\,\mathsf{true})(\mathtt{half})(p)\,\mathsf{false}
+    \quad\text{e}\quad
+    \Phi_2:=\lambda p\,\lambda z\,((z)(p)\,\mathsf{true})(\mathtt{half})(p)\,\mathsf{false}.
+    \]
+    Dopo $k$ passi la seconda componente è $\lfloor n/2^k\rfloor$ e la prima è il numero di uni tra gli ultimi $k$ bit di $n$; poiché $n$ ha al più $n$ cifre binarie, dopo $n$ passi la seconda componente è $0$ e la prima è il numero di uni di $n$ (e una volta arrivati a $j=0$ la coppia non cambia più, perché $\Phi_2\langle i,0\rangle\twoheadrightarrow_\beta\langle i,0\rangle$). La funzione cercata, che calcola il numero di uni nella rappresentazione binaria di $n$, è allora
+    \[
+    \mathtt{ones}:=\lambda n\,\bigl(((n)\,\Psi_\#)\,\lambda z\,((z)\,\underline 0)\,n\bigr)\,\mathsf{true},
+    \]
+    e quindi $\mathtt{numodd}:=\lambda n\,(\mathsf{not})\,(\mathtt{even})\,(\mathtt{ones})\,n$ vale $\mathsf{true}$ se il numero di uni è dispari e $\mathsf{false}$ se è pari.
+
+    \emph{Con il punto fisso.} Indichiamo con $Y$ il combinatore di Curry, e sia
+    \[
+    \mathtt{ones}':=(Y)\,\lambda r\,\lambda n\,\Bigl(\bigl((\mathsf{ite})\,(\mathtt{iszero})\,n\bigr)\,\underline 0\Bigr)\Bigl(\bigl(((\mathsf{ite})\,(\mathtt{even})\,n)\,(r)(\mathtt{half})\,n\bigr)\,(\mathtt{succ})(r)(\mathtt{half})\,n\Bigr).
+    \]
+    Allora $(\mathtt{ones}')\,\underline n\simeq_\beta\underline 0$ se $n=0$, $(\mathtt{ones}')\,\underline n\simeq_\beta(\mathtt{ones}')\,\mathtt{half}(n)$ se $n$ è pari e non nullo, e $(\mathtt{ones}')\,\underline n\simeq_\beta(\mathtt{succ})\,(\mathtt{ones}')\,\mathtt{half}(n)$ se $n$ è dispari.
+\end{enumerate}
+\end{sol}
+
+\newpage
