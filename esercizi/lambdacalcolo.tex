@@ -778,3 +778,195 @@ Ricordando la definizione dei numerali di Church $\underline n=\lambda f\,\lambd
 \end{sol}
 
 \newpage
+
+In ciascun grafo si segnino la radice, le porte funzione e argomento di ogni $@$ e le porte corpo e parametro di ogni $\lambda$. Nella rilettura si assegni a ogni astrazione un nome fresco e si risalga al legante di ogni occorrenza lungo il suo arco.
+
+\begin{ex}[Traduzione e portata]
+Tradurre $\lambda f\,\lambda x\,(f)(f)x$. Indicare quante occorrenze arrivano ai due parametri e stabilire se il grafo ammette una riduzione.
+\end{ex}
+
+\begin{sol}
+Ci sono due astrazioni e due applicazioni. Le porte funzione delle due applicazioni si collegano ai rami di un ventaglio la cui uscita va al parametro $f$. Il parametro $x$ è usato una sola volta. Il corpo esterno ha per argomento il risultato dell'applicazione interna. Nessuna porta funzione è connessa a un'astrazione e il grafo è normale. Rileggendo prima il corpo interno si ottiene $(f)x$, da cui il corpo esterno $(f)(f)x$.
+
+Il grafo, dopo i passi assioma-taglio, è il seguente.
+\[
+\begin{tikzpicture}[sg, scale=0.85, transform shape]
+\node[state] (T) at (0,8.4) {$T$};
+\node[sglam] (Lf) at (0,7.2) {$\lambda_f$};
+\node[sglam] (Lx) at (0.8,6) {$\lambda_x$};
+\node[sgax] (r) at (1.4,4.9) {};
+\node[sgapp] (A) at (1.4,3.8) {$@$};
+\node[sgax] (m) at (2.2,2.9) {};
+\node[sgapp] (B) at (2.2,1.9) {$@$};
+\sgfan{X}{3.6}{1}
+\node[sgax] (x) at (3.6,2.9) {};
+\sgfan{F}{0.6}{0.4}
+\draw[->] (Lf) -- (T);
+\draw[->] (Lx) -- (Lf.south east);
+\draw[->] (r) -- (Lx.south east);
+\draw[->] (r) -- (A);
+\draw[->] (A.south west) -- (F-tl);
+\draw[->] (m) -- (A.south east);
+\draw[->] (m) -- (B);
+\draw[->] (B.south west) -- (F-tr);
+\draw[->] (x) -- (B.south east);
+\draw[->] (x) -- (X-t);
+\draw[->, rounded corners=8pt] (X-b) -- (3.6,0.3) -- (4.4,0.3) -- (4.4,5.2) -- (Lx.south west);
+\draw[->, rounded corners=8pt] (F-b) -- (0.6,-0.4) -- (-1.4,-0.4) -- (-1.4,6.6) -- (Lf.south west);
+\end{tikzpicture}
+\]
+\end{sol}
+\newpage
+
+\begin{ex}[Annichilazione e assioma-taglio]
+Sia $y$ una variabile libera. Tradurre $(\lambda x\,\lambda z\,x)y$, eseguire la riduzione grafica e rileggere il risultato. Ripetere per $(\lambda x\,\lambda y\,x)y$.
+\end{ex}
+
+\begin{sol}
+Il taglio principale unisce l'applicazione esterna a $\lambda x$. L'annichilazione collega la radice al corpo $\lambda z\,x$ e l'arco dell'argomento al parametro $x$. Il raccordo assioma-taglio porta l'arco di $y$ all'occorrenza nel corpo. Il parametro $z$ ha interfaccia vuota e la rilettura dà $\lambda z\,y$. Nel secondo caso, la $y$ dell'argomento continua a essere libera. Si sceglie un nome fresco, per esempio $z$, per rileggere l'astrazione interna. Il risultato è di nuovo $\lambda z\,y$ a meno di $\alpha$-equivalenza.
+
+Il grafo iniziale e il grafo ridotto sono i seguenti.
+\[
+\begin{tikzpicture}[sg, scale=0.8, transform shape]
+\node[state] (T) at (0,7) {$T$};
+\node[sgax] (r) at (0,6) {};
+\node[sgapp] (A) at (0,5) {$@$};
+\node[sgcut] (c) at (-1.4,4.2) {};
+\node[sglam] (Lx) at (-1.4,3.2) {$\lambda$};
+\node[sglam] (Lz) at (-0.7,2) {$\lambda$};
+\sgfan{Z}{-1.4}{0.8}
+\node[sgax] (x) at (0,0.9) {};
+\sgfan{X}{0}{-0.3}
+\node[sgax] (y) at (1.6,4) {};
+\sgfan{Y}{1.6}{2.8}
+\node[state] (y0) at (1.6,1.6) {$y$};
+\draw[->] (r) -- (T);
+\draw[->] (r) -- (A);
+\draw[->] (A.south west) -- (c);
+\draw[->] (Lx) -- (c);
+\draw[->] (Lz) -- (Lx.south east);
+\draw[->] (Z-b) -- (-1.4,0.3) -- (-1.9,0.3) -- (-1.9,1.6) -- (Lz.south west);
+\draw[->] (x) -- (Lz.south east);
+\draw[->] (x) -- (X-t);
+\draw[->, rounded corners=8pt] (X-b) -- (0,-1) -- (-2.6,-1) -- (-2.6,2.8) -- (Lx.south west);
+\draw[->] (y) -- (A.south east);
+\draw[->] (y) -- (Y-t);
+\draw[->] (Y-b) -- (y0);
+\node[sglbl] at (-1.4,1.3) {$\nabla_0$};
+\node at (3.2,3) {$\Longrightarrow$};
+\node[state] (T2) at (5.4,6) {$T$};
+\node[sglam] (L2) at (5.4,4.8) {$\lambda$};
+\sgfan{Z2}{4.6}{3.4}
+\node[sgax] (a) at (6.1,3.9) {};
+\sgfan{X2}{6.1}{2.6}
+\sgfan{Y2}{6.1}{1.4}
+\node[state] (y2) at (6.1,0.2) {$y$};
+\draw[->] (L2) -- (T2);
+\draw[->] (Z2-b) -- (4.6,3) -- (4.2,3) -- (4.2,4.2) -- (L2.south west);
+\draw[->] (a) -- (L2.south east);
+\draw[->, very thick] (a) -- (X2-t);
+\draw[->, very thick] (X2-b) -- (Y2-t);
+\draw[->] (Y2-b) -- (y2);
+\end{tikzpicture}
+\]
+\end{sol}
+\newpage
+
+\begin{ex}[Condivisione e rilettura]
+Si ponga $I=\lambda z\,z$ e $D=\lambda x\,(x)x$. Rappresentare $(D)I$ e $(I)D$. Tracciare l'annichilazione iniziale nei due casi e stabilire dove occorre propagare il ventaglio.
+\end{ex}
+
+\begin{sol}
+In $(D)I$, il collegamento argomento-parametro porta $I$ al ventaglio del parametro $x$. Il ventaglio inoltra l'identità alle due posizioni tramite le interazioni locali. La rilettura dopo la contrazione esterna è $(I)I$, che ha forma normale $I$. In $(I)D$ il parametro dell'identità ha una sola occorrenza. Il raccordo dopo l'annichilazione porta $D$ alla radice. Il ventaglio di $D$ resta collegato ai due usi di $x$ nella forma normale.
+
+L'annichilazione iniziale nei due casi dà i grafi seguenti: a sinistra $(D)I$, dove $\nabla_2$ va propagato attraverso $I$; a destra $(I)D$, dove è $\nabla_1$ a dover attraversare $D$. Le riduzioni complete sono svolte nella sezione sui grafi di condivisione.
+\[
+\begin{tikzpicture}[sg, scale=0.75, transform shape]
+\node[state] (T) at (0,6.6) {$T$};
+\node[sgax] (r) at (0,5.6) {};
+\node[sgapp] (B) at (0,4.6) {$@$};
+\node[sgax] (x2) at (0.9,3.4) {};
+\node[sgax] (x1) at (-0.9,3.4) {};
+\node[sgcut] (c2) at (-0.9,4) {};
+\sgfan{F}{0}{2}
+\node[sgcut, very thick] (c) at (1.7,2.6) {};
+\node[sglam] (I) at (2.6,3.8) {$\lambda$};
+\node[sgax] (z) at (3.2,2.8) {};
+\sgfan{G}{3.2}{1.6}
+\draw[->] (r) -- (T);
+\draw[->] (r) -- (B);
+\draw[->] (B.south west) -- (c2);
+\draw[->] (x1) -- (c2);
+\draw[->] (x1) -- (F-tl);
+\draw[->] (x2) -- (B.south east);
+\draw[->] (x2) -- (F-tr);
+\draw[->, very thick, rounded corners=8pt] (F-b) -- (0,1.2) -- (1.7,1.2) -- (c);
+\draw[->, very thick] (I) -- (c);
+\draw[->] (z) -- (I.south east);
+\draw[->] (z) -- (G-t);
+\draw[->, rounded corners=8pt] (G-b) -- (3.2,0.9) -- (2.3,0.9) -- (2.3,3.4) -- (I.south west);
+% (I)D
+\node[state] (T2) at (6.4,6.6) {$T$};
+\node[sgax] (s) at (6.4,5.6) {};
+\sgfan{U}{6.4}{4.4}
+\node[sgcut, very thick] (k) at (7.4,3.8) {};
+\node[sglam] (D) at (8.6,4.4) {$\lambda$};
+\node[sgax] (q) at (9.2,3.5) {};
+\node[sgapp] (E) at (9.2,2.5) {$@$};
+\node[sgcut] (k2) at (8.2,1.8) {};
+\node[sgax] (y1) at (8.2,1) {};
+\node[sgax] (y2) at (10.2,1.6) {};
+\sgfan{H}{9.2}{0}
+\draw[->] (s) -- (T2);
+\draw[->, very thick] (s) -- (U-t);
+\draw[->, very thick] (U-b) -- (k);
+\draw[->, very thick] (D) -- (k);
+\draw[->] (q) -- (D.south east);
+\draw[->] (q) -- (E);
+\draw[->] (E.south west) -- (k2);
+\draw[->] (y1) -- (k2);
+\draw[->] (y1) -- (H-tl);
+\draw[->] (y2) -- (E.south east);
+\draw[->] (y2) -- (H-tr);
+\draw[->, rounded corners=8pt] (H-b) -- (9.2,-0.7) -- (7.6,-0.7) -- (7.6,3.2) -- (D.south west);
+\end{tikzpicture}
+\]
+\end{sol}
+\newpage
+
+\begin{ex}[Stessa forma normale, lavoro diverso]
+Con $R=(\lambda z\,z)y$, ridurre $(D)R$ prima contraendo il redesso esterno e poi provando l'ordine opposto. Quali occorrenze sono condivisibili?
+\end{ex}
+
+\begin{sol}
+Contraendo prima l'esterno si ottengono $(R)R$, $(y)R$ e infine $(y)y$. Le copie di $R$ sono residui dello stesso redesso. Riducendo prima $R$, si ottengono $(D)y$ e quindi $(y)y$. Nel grafo si può conservare un'unica rappresentazione di $R$ al confine del ventaglio. Si contano separatamente contrazioni testuali e passi di riscrittura locale del grafo.
+
+Dopo l'annichilazione del redesso esterno, $R$ è rappresentato una sola volta, sopra il ventaglio di $x$:
+\[
+\begin{tikzpicture}[sg, scale=0.8, transform shape]
+\node[state] (T) at (0,6) {$T$};
+\node[sgax] (r) at (0,5) {};
+\node[sgapp] (B) at (0,4) {$@$};
+\node[sgax] (x1) at (-0.9,2.8) {};
+\node[sgax] (x2) at (0.9,2.8) {};
+\node[sgcut] (c2) at (-0.9,3.4) {};
+\sgfan{F}{0}{1.4}
+\node[sgcut] (c) at (1.6,0.4) {};
+\node[sgbox] (R) at (3.4,0.4) {$G^\circ(R)$};
+\draw[->] (r) -- (T);
+\draw[->] (r) -- (B);
+\draw[->] (B.south west) -- (c2);
+\draw[->] (x1) -- (c2);
+\draw[->] (x1) -- (F-tl);
+\draw[->] (x2) -- (B.south east);
+\draw[->] (x2) -- (F-tr);
+\draw[->, rounded corners=8pt] (F-b) -- (0,0.4) -- (c);
+\draw[->] (R) -- (c);
+\sgfan{Y}{3.4}{-0.9}
+\node[state] (y) at (3.4,-2.1) {$y$};
+\draw[->] (R) -- (Y-t);
+\draw[->] (Y-b) -- (y);
+\end{tikzpicture}
+\]
+\end{sol}
+\newpage
