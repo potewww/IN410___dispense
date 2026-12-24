@@ -584,18 +584,18 @@ u'\equiv_\alpha v\sbl{t'_1/x_1,\dots,t'_k/x_k}.
 \begin{proof}[Dimostrazione della Proposizione~\ref{prop:beta-chiusura-rho0}]\label{pf:beta-chiusura-rho0}
 Indichiamo con $\rho_0'$ la chiusura transitiva di $\rho_0$.
 
-\emph{$\rho_0'\subseteq\beta$.} Basta mostrare $\rho_0\subseteq\beta$. Sia $u\,\rho_0\,u'$, con $u\equiv_\alpha v\sbl{\Sx}$ e $u'\equiv_\alpha v\sbl{\Sxp}$, dove ogni $t_i$ è un redesso che si contrae in $t'_i$. Allora $t_i\,\beta_0\,t'_i$, e quindi $t_i\,\beta\,t'_i$. La relazione $\beta$ passa al contesto (Proposizione~\ref{prop:beta-contesto}), e il Lemma~\ref{lem:contesto-sost} (con $\rho=\beta$) dà
+\emph{$\rho_0'\subseteq\beta$.} Basta mostrare $\rho_0\subseteq\beta$. Sia $u\,\rho_0\,u'$, con $u\equiv_\alpha v\sbl{\Sx}$ e $u'\equiv_\alpha v\sbl{\Sxp}$, dove ogni $t_i$ è un redesso che si contrae in $t'_i$. Allora $t_i\,\beta_0\,t'_i$, e quindi $t_i\ \to_\beta\ t'_i$. La relazione $\beta$ passa al contesto (Proposizione~\ref{prop:beta-contesto}), e il Lemma~\ref{lem:contesto-sost} (con $\rho=\beta$) dà
 \[
-v\sbl{\Sx}\ \beta\ v\sbl{\Sxp},
+v\sbl{\Sx}\ \to_\beta\ v\sbl{\Sxp},
 \]
-cioè $u\,\beta\,u'$ (ricordiamo che i termini $\alpha$-equivalenti sono identificati).
+cioè $u\ \to_\beta\ u'$ (ricordiamo che i termini $\alpha$-equivalenti sono identificati).
 
 \emph{$\beta\subseteq\rho_0'$.} La relazione $\rho_0'$ è transitiva. È anche riflessiva: ogni $u$ si scrive $u=v$ con $k=0$, quindi $u\,\rho_0\,u$. Poiché $\beta$ è la più piccola relazione riflessiva e transitiva che contiene $\beta_0$, basta mostrare che $\beta_0\subseteq\rho_0'$. Sia $t\,\beta_0\,t'$, ottenuto contraendo un redesso $r$ di $t$ nel suo contratto $r'$. Sia $z$ una variabile che non compare in $t$ e sia $v$ il termine ottenuto da $t$ sostituendo $z$ all'occorrenza di $r$ che viene contratta. Allora $t=v\sbl{r/z}$, perché la sostituzione semplice rimette $r$ esattamente al suo posto, senza rinominare nulla, e $t'\equiv_\alpha v\sbl{r'/z}$, perché $t'$ è $t$ con quell'occorrenza sostituita da $r'$. Dunque $t\,\rho_0\,t'$. \qedhere
 \end{proof}
 
 % ------------------------------------------------------------
 \begin{enunciato}{Proposizione}{prop:beta-sost}{}
-Se $t\,\beta\,t'$ e $u\,\beta\,u'$, allora $u\sbq{t/x}\,\beta\,u'\sbq{t'/x}$.
+Se $t\ \to_\beta\ t'$ e $u\ \to_\beta\ u'$, allora $u\sbq{t/x}\ \to_\beta\ u'\sbq{t'/x}$.
 \end{enunciato}
 
 \begin{proof}[Dimostrazione della Proposizione~\ref{prop:beta-sost}]\label{pf:beta-sost}
@@ -751,9 +751,9 @@ Di conseguenza $((\mathtt{le})\,\underline m)\,\underline n\simeq_\beta\underlin
 \end{enunciato}
 
 \begin{proof}[Dimostrazione del Lemma~\ref{lem:le}]\label{pf:le}
-Poniamo $U:=\lambda d\,\underline 1$, $V:=\lambda d\,\underline 0$ e, per ogni termine $W$, $A^0W:=W$ e $A^{k+1}W:=(A)\,A^kW$. Poiché $(\underline k)A\ \beta\ \lambda x\,(A)^kx$, si ha $((\underline k)A)W\ \beta\ A^kW$. Per ogni termine $X$ vale inoltre
+Poniamo $U:=\lambda d\,\underline 1$, $V:=\lambda d\,\underline 0$ e, per ogni termine $W$, $A^0W:=W$ e $A^{k+1}W:=(A)\,A^kW$. Poiché $(\underline k)A\ \to_\beta\ \lambda x\,(A)^kx$, si ha $((\underline k)A)W\ \to_\beta\ A^kW$. Per ogni termine $X$ vale inoltre
 \[
-(A)X\ \beta\ \lambda g\,(g)X,
+(A)X\ \to_\beta\ \lambda g\,(g)X,
 \]
 quindi, per ogni $k\ge1$ e ogni termine $Y$,
 \[
@@ -761,10 +761,10 @@ quindi, per ogni $k\ge1$ e ogni termine $Y$,
 \]
 Il termine dell'enunciato è $(A^mU)(A^nV)$ (a meno di $\beta$). Mostriamo per induzione su $\min(m,n)$ che $(A^mU)(A^nV)$ è $\simeq_\beta\underline 1$ se $m\le n$ e $\simeq_\beta\underline 0$ se $m>n$.
 \begin{itemize}
-    \item Se $m=0$: $(U)(A^nV)=(\lambda d\,\underline 1)(A^nV)\ \beta\ \underline 1$ (la variabile $d$ non compare nel corpo), ed è il caso $m\le n$.
+    \item Se $m=0$: $(U)(A^nV)=(\lambda d\,\underline 1)(A^nV)\ \to_\beta\ \underline 1$ (la variabile $d$ non compare nel corpo), ed è il caso $m\le n$.
     \item Se $n=0$ e $m\ge1$: per la (1) con $Y=V$,
     \[
-    (A^mU)\,V\ \simeq_\beta\ (V)\,A^{m-1}U=(\lambda d\,\underline 0)\,A^{m-1}U\ \beta\ \underline 0,
+    (A^mU)\,V\ \simeq_\beta\ (V)\,A^{m-1}U=(\lambda d\,\underline 0)\,A^{m-1}U\ \to_\beta\ \underline 0,
     \]
     ed è il caso $m>n$.
     \item Se $m,n\ge1$: per la (1), prima con $W=U$ e $Y=A^nV$ e poi con $W=V$ e $Y=A^{m-1}U$,
@@ -773,28 +773,28 @@ Il termine dell'enunciato è $(A^mU)(A^nV)$ (a meno di $\beta$). Mostriamo per i
     \]
     Per ipotesi induttiva (il minimo è diminuito di $1$), l'ultimo termine vale $\underline 1$ se $m-1\le n-1$ e $\underline 0$ se $m-1>n-1$, cioè se $m\le n$ e se $m>n$ rispettivamente.
 \end{itemize}
-Infine $((\mathtt{le})\,\underline m)\,\underline n\ \beta\ (((\underline m)A)U)((\underline n)A)V$, da cui l'ultima affermazione. \qedhere
+Infine $((\mathtt{le})\,\underline m)\,\underline n\ \to_\beta\ (((\underline m)A)U)((\underline n)A)V$, da cui l'ultima affermazione. \qedhere
 \end{proof}
 
 % ------------------------------------------------------------
 \begin{enunciato}{Lemma}{lem:testa-booleani}{}
-Siano $b,t_0,t_1$ termini. Se $b\simeq_\beta\mathsf{true}$ allora $((b)t_0)t_1\succ_\tau^{*}t_0$, e se $b\simeq_\beta\mathsf{false}$ allora $((b)t_0)t_1\succ_\tau^{*}t_1$.
+Siano $b,t_0,t_1$ termini. Se $b\simeq_\beta\mathtt{true}$ allora $((b)t_0)t_1\succ_\tau^{*}t_0$, e se $b\simeq_\beta\mathtt{false}$ allora $((b)t_0)t_1\succ_\tau^{*}t_1$.
 \end{enunciato}
 
 \begin{proof}[Dimostrazione del Lemma~\ref{lem:testa-booleani}]\label{pf:testa-booleani}
-Trattiamo il caso $b\simeq_\beta\mathsf{true}=\lambda x\,\lambda y\,x$; il caso di $\mathsf{false}=\lambda x\,\lambda y\,y$ è identico, con $t_1$ al posto di $t_0$, e più semplice (si veda la fine).
+Trattiamo il caso $b\simeq_\beta\mathtt{true}=\lambda x\,\lambda y\,x$; il caso di $\mathtt{false}=\lambda x\,\lambda y\,y$ è identico, con $t_1$ al posto di $t_0$, e più semplice (si veda la fine).
 
-\emph{Preparazione.} Per la Proposizione~\ref{prop:beta-equiv-confluenza} esiste $s$ con $b\ \beta\ s$ e $\mathsf{true}\ \beta\ s$; poiché $\mathsf{true}$ è normale, $s\equiv_\alpha\mathsf{true}$, e quindi $b\ \beta\ \mathsf{true}$. In particolare $b$ ha una forma normale di testa, e per il Teorema~\ref{thm:risolubilita} la sua sequenza di riduzione di testa è finita:
+\emph{Preparazione.} Per la Proposizione~\ref{prop:beta-equiv-confluenza} esiste $s$ con $b\ \to_\beta\ s$ e $\mathtt{true}\ \to_\beta\ s$; poiché $\mathtt{true}$ è normale, $s\equiv_\alpha\mathtt{true}$, e quindi $b\ \to_\beta\ \mathtt{true}$. In particolare $b$ ha una forma normale di testa, e per il Teorema~\ref{thm:risolubilita} la sua sequenza di riduzione di testa è finita:
 \[
 b=b_0\succ_\tau b_1\succ_\tau\dots\succ_\tau b_n=c,
 \]
-con $c$ in forma normale di testa. Poiché $b\ \beta\ c$ e $b\ \beta\ \mathsf{true}$, la Proposizione~\ref{prop:risolubili}(4) dà $c\equiv_\alpha\lambda x\,\lambda y\,x$, cioè $c$ ha esattamente due $\lambda$ in testa e, essendo $\mathsf{true}$ senza argomenti, $c=\lambda x\,\lambda y\,x$ a meno di $\equiv_\alpha$.
+con $c$ in forma normale di testa. Poiché $b\ \to_\beta\ c$ e $b\ \to_\beta\ \mathtt{true}$, la Proposizione~\ref{prop:risolubili}(4) dà $c\equiv_\alpha\lambda x\,\lambda y\,x$, cioè $c$ ha esattamente due $\lambda$ in testa e, essendo $\mathtt{true}$ senza argomenti, $c=\lambda x\,\lambda y\,x$ a meno di $\equiv_\alpha$.
 
-La riduzione di testa non tocca le $\lambda$ iniziali, che restano quelle di $b$: i termini $b_i$ hanno quindi, davanti, le stesse $\lambda$ (con le stesse variabili) di $b$, a cui se ne possono aggiungere altre. Se $b$ ha $m$ $\lambda$ iniziali, si ha $m\le2$. Se $m\ge1$, scriviamo $b_i=\lambda x\,e_i$ (con $m=1$) oppure $b_i=\lambda x\,\lambda y\,e_i$ (con $m=2$), dove $x,y$ sono le variabili delle prime due $\lambda$. Poiché $c\equiv_\alpha\mathsf{true}$, la prima $\lambda$ di $c$ lega un'occorrenza nel suo corpo, cioè $x$ è libera nel corpo di $c$, e quindi (le variabili libere non aumentano per riduzione) in ogni $e_i$.
+La riduzione di testa non tocca le $\lambda$ iniziali, che restano quelle di $b$: i termini $b_i$ hanno quindi, davanti, le stesse $\lambda$ (con le stesse variabili) di $b$, a cui se ne possono aggiungere altre. Se $b$ ha $m$ $\lambda$ iniziali, si ha $m\le2$. Se $m\ge1$, scriviamo $b_i=\lambda x\,e_i$ (con $m=1$) oppure $b_i=\lambda x\,\lambda y\,e_i$ (con $m=2$), dove $x,y$ sono le variabili delle prime due $\lambda$. Poiché $c\equiv_\alpha\mathtt{true}$, la prima $\lambda$ di $c$ lega un'occorrenza nel suo corpo, cioè $x$ è libera nel corpo di $c$, e quindi (le variabili libere non aumentano per riduzione) in ogni $e_i$.
 
 \emph{Induzione su $n$}, per ogni scelta di $t_0,t_1$.
 
-\emph{Caso $n=0$.} Allora $b\equiv_\alpha\mathsf{true}$ e, rinominando le variabili legate in modo che $x,y$ non siano libere in $t_0,t_1$,
+\emph{Caso $n=0$.} Allora $b\equiv_\alpha\mathtt{true}$ e, rinominando le variabili legate in modo che $x,y$ non siano libere in $t_0,t_1$,
 \[
 ((\lambda x\,\lambda y\,x)t_0)t_1\ \succ_\tau\ (\lambda y\,t_0)\,t_1\ \succ_\tau\ t_0.
 \]
@@ -815,5 +815,5 @@ La riduzione di testa non tocca le $\lambda$ iniziali, che restano quelle di $b$
 \end{itemize}
 In tutti i casi $t_0$ compare nella sequenza di riduzione di testa di $((b)t_0)t_1$.
 
-\emph{Caso $b\simeq_\beta\mathsf{false}$.} Si procede allo stesso modo, con $c\equiv_\alpha\lambda x\,\lambda y\,y$ e con la tesi $t_1$. Nel caso $n=0$, $((\lambda x\,\lambda y\,y)t_0)t_1\succ_\tau(\lambda y\,y)\,t_1\succ_\tau t_1$. Nel passo induttivo non serve più l'osservazione su $x$ libera in $e'$: $t_1$ non può coincidere con $Q_0$ né con $Q_1$, che hanno la forma $(X)t_1$ e sono quindi più lunghi di $t_1$. \qedhere
+\emph{Caso $b\simeq_\beta\mathtt{false}$.} Si procede allo stesso modo, con $c\equiv_\alpha\lambda x\,\lambda y\,y$ e con la tesi $t_1$. Nel caso $n=0$, $((\lambda x\,\lambda y\,y)t_0)t_1\succ_\tau(\lambda y\,y)\,t_1\succ_\tau t_1$. Nel passo induttivo non serve più l'osservazione su $x$ libera in $e'$: $t_1$ non può coincidere con $Q_0$ né con $Q_1$, che hanno la forma $(X)t_1$ e sono quindi più lunghi di $t_1$. \qedhere
 \end{proof}

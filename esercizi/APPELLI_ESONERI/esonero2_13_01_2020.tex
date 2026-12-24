@@ -1,0 +1,669 @@
+\begin{ex}\
+\ 
+\begin{enumerate}
+\item (3 punti) Se $t_1$ e $t_2$ sono $\lambda$-termini che rappresentano rispettivamente le funzioni $f_1$ ed $f_2$, dare un $\lambda$-termine $t$ che rappresenti la funzione definita per casi
+\[
+f(x,y)=\begin{cases}f_1(y)&\text{se $x$ è il booleano vero}\\ f_2(y)&\text{se $x$ è il booleano falso.}\end{cases}
+\]
+\item (2 punti) Mostrare che per ogni $\lambda$-termine $F$ esiste un termine $X$ per cui $(F)X\simeq_\beta X$.
+\item (5 punti) Mostrare che per ogni coppia di $\lambda$-termini $F_1$ ed $F_2$ esistono $X_1$ e $X_2$ per cui $X_1\simeq_\beta((F_1)X_1)X_2$ e $X_2\simeq_\beta((F_2)X_1)X_2$.
+\end{enumerate}
+\end{ex}
+
+\begin{sol}\
+\ 
+\begin{enumerate}
+\item Poniamo
+\[
+t:=\lambda x\,\lambda y\,\bigl(((\mathtt{ite})x)(t_1)y\bigr)(t_2)y .
+\]
+Sia $n\in\mathbb N$. Allora
+\begin{align*}
+((t)\mathtt{true})\underline n
+&\twoheadrightarrow_\beta \bigl(((\mathtt{ite})\mathtt{true})(t_1)\underline n\bigr)(t_2)\underline n\\
+&\twoheadrightarrow_\beta \bigl((\mathtt{true})(t_1)\underline n\bigr)(t_2)\underline n\\
+&\twoheadrightarrow_\beta (t_1)\underline n,
+\end{align*}
+e analogamente
+\begin{align*}
+((t)\mathtt{false})\underline n
+&\twoheadrightarrow_\beta \bigl(((\mathtt{ite})\mathtt{false})(t_1)\underline n\bigr)(t_2)\underline n\\
+&\twoheadrightarrow_\beta \bigl((\mathtt{false})(t_1)\underline n\bigr)(t_2)\underline n\\
+&\twoheadrightarrow_\beta (t_2)\underline n.
+\end{align*}
+Poiché $t_i$ rappresenta $f_i$, il termine $t$ rappresenta $f$.
+
+\item Cerchiamo $X$ della forma $X=(W)W$, con $W=\lambda z\,u$ per un opportuno $\lambda$-termine $u$, dove $z\notin\mathrm{FV}(F)$. Si ha
+\[
+X=(\lambda z\,u)W\to_\beta u\sbq{W/z}.
+\]
+Vogliamo che $u\sbq{W/z}\simeq_\beta(F)X=(F)(W)W$: basta porre $u=(F)(z)z$. Infatti
+\[
+X=(W)W=\bigl(\lambda z\,(F)(z)z\bigr)W\to_\beta(F)(W)W=(F)X.
+\]
+
+\item Dobbiamo risolvere il sistema
+\[
+\begin{cases}X_1\simeq_\beta((F_1)X_1)X_2\\ X_2\simeq_\beta((F_2)X_1)X_2.\end{cases}
+\]
+Cerchiamo $X_1=(W)W$ e risolviamo la prima equazione, considerando per il momento $X_2$ come dato. Se $W=\lambda z\,u$, allora $X_1\to_\beta u\sbq{W/z}$, e imponendo
+\[
+u\sbq{W/z}=((F_1)X_1)X_2=((F_1)(W)W)X_2
+\]
+otteniamo $u=((F_1)(z)z)X_2$. La soluzione $X_1$ dipende quindi da $X_2$. Per rendere esplicita la dipendenza, per una variabile $a$ poniamo
+\[
+W_a:=\lambda z\,\bigl((F_1)(z)z\bigr)(a)a .
+\] Risolviamo ora la seconda equazione cercando $X_2=(V)V$ con $V=\lambda a\,v$: imponiamo
+\[
+v\sbq{V/a}=((F_2)X_1)X_2,
+\]
+dove $X_2=(V)V$ e $X_1=(W_a)W_a$ calcolato in $a=V$. Basta quindi porre
+\[
+v=\bigl((F_2)(W_a)W_a\bigr)(a)a .
+\]
+In conclusione, con
+\begin{gather*}
+V:=\lambda a\,\bigl((F_2)(W_a)W_a\bigr)(a)a,\qquad X_2:=(V)V,\\
+W:=\lambda z\,\bigl((F_1)(z)z\bigr)X_2,\qquad X_1:=(W)W,
+\end{gather*}
+si ha $W=W_a\sbq{V/a}$ e dunque
+\begin{align*}
+X_1&=(W)W\to_\beta\bigl((F_1)(W)W\bigr)X_2=((F_1)X_1)X_2,\\
+X_2&=(V)V\to_\beta\bigl((F_2)(W)W\bigr)(V)V=((F_2)X_1)X_2.
+\end{align*}
+\end{enumerate}
+\end{sol}
+
+\newpage
+
+\begin{ex}\
+Sia $t$ il $\lambda$-termine $t=\lambda f\,(f)\lambda x\,(f)\lambda y\,x$.
+\ 
+\begin{enumerate}
+\item (2 punti) Mostrare che $(t)I\simeq_\beta\mathtt{true}$, dove $I=\lambda z\,z$.
+\item (2 punti) Rappresentare $(t)I$ come grafo di condivisione (con archi orientati, livelli e lift).
+\item (5 punti) Ridurre il grafo alla forma normale.
+\item (2 punti) Mostrare la procedura di rilettura del $\lambda$-termine a partire dal grafo ottenuto.
+\end{enumerate}
+\end{ex}
+
+\begin{sol}\
+\ 
+\begin{enumerate}
+\item Si ha
+\begin{align*}
+(t)I=\bigl(\lambda f\,(f)\lambda x\,(f)\lambda y\,x\bigr)I
+&\to_\beta (I)\lambda x\,(I)\lambda y\,x\\
+&\to_\beta (I)\lambda x\,\lambda y\,x\\
+&\to_\beta \lambda x\,\lambda y\,x=\mathtt{true}.
+\end{align*}
+
+\item Nel grafo la profondità (in rosso) aumenta di $1$ entrando in un argomento; i lift sono in blu. L'argomento $I$ e l'astrazione $\lambda_x$ stanno a profondità $1$, l'astrazione $\lambda_y$ a profondità $2$. Il ventaglio di $f$ è $\nabla_2$ (profondità $0$, lift $0$ e $1$), quello di $x$ è $\nabla_1$ (profondità $1$, lift $1$), quello di $y$ è $\nabla_0$ (profondità $2$), quello di $z$ è $\nabla_1$ (profondità $1$, lift $0$).
+\[
+\begin{tikzpicture}[sg, scale=0.68, transform shape]
+\node[state] (T) at (0,9) {$T$};
+\node[sgax] (r0) at (0,8) {};
+\node[sgapp] (A) at (0,7) {$@$};
+\node[sgcut] (c0) at (-1.5,6.2) {};
+\node[sglam] (Lf) at (-1.5,5.2) {$\lambda_{f}$};
+\node[sgax] (r1) at (-0.7,4.3) {};
+\node[sgd] at (0.5,7) {$0$};
+\node[sgd] at (-0.9,5.2) {$0$};
+\node[sgapp] (Ab) at (-0.7,3.4) {$@$};
+\node[sgcut] (c1) at (-1.8,2.7) {};
+\node[sgax] (f1) at (-1.8,1.9) {};
+\node[sglam] (Lx) at (0.4,2.4) {$\lambda_{x}$};
+\node[sgax] (r2) at (1,1.6) {};
+\node[sgapp] (Ac) at (1,0.8) {$@$};
+\node[sgcut] (c2) at (0,0.1) {};
+\node[sgax] (f2) at (0,-0.7) {};
+\node[sglam] (Ly) at (2,-0.1) {$\lambda_{y}$};
+\node[sgax] (x) at (2.6,-1.1) {};
+\sgfan{Y}{1.4}{-1.2}
+\sgfan{X}{2.6}{-2.4}
+\node[sgd] at (-0.2,3.4) {$0$};
+\node[sgd] at (0.9,2.5) {$1$};
+\node[sgd] at (1.5,0.8) {$1$};
+\node[sgd] at (2.5,-0.1) {$2$};
+\node[sgd] at (1.9,-1.1) {$2$};
+\node[sgd] at (3.1,-2.4) {$1$};
+\node[sgl] at (3.0,-1.8) {$1$};
+\sgfan{F}{-1}{-2.2}
+\node[sgd] at (-0.5,-2.2) {$0$};
+\node[sgl] at (-1.75,-1.8) {$0$};
+\node[sgl] at (-0.25,-1.8) {$1$};
+\node[sglam] (Lz) at (2.8,5.2) {$\lambda_{z}$};
+\node[sgax] (z) at (3.5,4.2) {};
+\sgfan{Z}{3.5}{3}
+\node[sgd] at (3.3,5.3) {$1$};
+\node[sgd] at (4.0,3) {$1$};
+\node[sgl] at (3.8,3.5) {$0$};
+\draw[->] (r0) -- (T);
+\draw[->] (r0) -- (A);
+\draw[->] (A.south west) -- (c0);
+\draw[->] (Lf) -- (c0);
+\draw[->] (r1) -- (Lf.south east);
+\draw[->] (r1) -- (Ab);
+\draw[->] (Lz) -- (A.south east);
+\draw[->, rounded corners=8pt] (F-b) -- (-1,-2.8) -- (-3,-2.8) -- (-3,4.8) -- (Lf.south west);
+\draw[->] (Ab.south west) -- (c1);
+\draw[->] (f1) -- (c1);
+\draw[->] (Lx) -- (Ab.south east);
+\draw[->] (r2) -- (Lx.south east);
+\draw[->] (r2) -- (Ac);
+\draw[->] (Ac.south west) -- (c2);
+\draw[->] (f2) -- (c2);
+\draw[->] (Ly) -- (Ac.south east);
+\draw[->] (x) -- (Ly.south east);
+\draw[->] (x) -- (X-t);
+\draw[->, rounded corners=8pt] (Y-b) -- (1.4,-1.7) -- (0.9,-1.7) -- (0.9,-0.6) -- (Ly.south west);
+\draw[->, rounded corners=8pt] (X-b) -- (2.6,-3) -- (4.3,-3) -- (4.3,2) -- (Lx.south west);
+\draw[->, rounded corners=8pt] (f1) -- (-1.8,-1.4) -- (F-tl);
+\draw[->, rounded corners=8pt] (f2) -- (0,-1.4) -- (F-tr);
+\draw[->] (z) -- (Lz.south east);
+\draw[->] (z) -- (Z-t);
+\draw[->, rounded corners=8pt] (Z-b) -- (3.5,2.4) -- (2,2.4) -- (2,4.8) -- (Lz.south west);
+\end{tikzpicture}
+\]
+
+\item Riduciamo il grafo; in ogni disegno ciò che è nuovo è in grassetto. I passi assioma-taglio prodotti da una regola vengono eseguiti subito.
+
+\emph{Passo 1: annichilazione tra $@$ e $\lambda_f$, poi assioma-taglio.} La radice viene collegata al corpo di $\lambda_f$ e l'argomento $I$ va in taglio con $\nabla_2$.
+\[
+\begin{tikzpicture}[sg, scale=0.68, transform shape]
+\node[state] (T) at (-0.7,5.6) {$T$};
+\node[sgax, very thick] (r1) at (-0.7,4.4) {};
+\node[sgcut, very thick] (ca) at (1.5,6.4) {};
+\node[sgapp] (Ab) at (-0.7,3.4) {$@$};
+\node[sgcut] (c1) at (-1.8,2.7) {};
+\node[sgax] (f1) at (-1.8,1.9) {};
+\node[sglam] (Lx) at (0.4,2.4) {$\lambda_{x}$};
+\node[sgax] (r2) at (1,1.6) {};
+\node[sgapp] (Ac) at (1,0.8) {$@$};
+\node[sgcut] (c2) at (0,0.1) {};
+\node[sgax] (f2) at (0,-0.7) {};
+\node[sglam] (Ly) at (2,-0.1) {$\lambda_{y}$};
+\node[sgax] (x) at (2.6,-1.1) {};
+\sgfan{Y}{1.4}{-1.2}
+\sgfan{X}{2.6}{-2.4}
+\node[sgd] at (-0.2,3.4) {$0$};
+\node[sgd] at (0.9,2.5) {$1$};
+\node[sgd] at (1.5,0.8) {$1$};
+\node[sgd] at (2.5,-0.1) {$2$};
+\node[sgd] at (1.9,-1.1) {$2$};
+\node[sgd] at (3.1,-2.4) {$1$};
+\node[sgl] at (3.0,-1.8) {$1$};
+\sgfan{F}{-1}{-2.2}
+\node[sgd] at (-0.5,-2.2) {$0$};
+\node[sgl] at (-1.75,-1.8) {$0$};
+\node[sgl] at (-0.25,-1.8) {$1$};
+\node[sglam] (Lz) at (2.8,5.2) {$\lambda_{z}$};
+\node[sgax] (z) at (3.5,4.2) {};
+\sgfan{Z}{3.5}{3}
+\node[sgd] at (3.3,5.3) {$1$};
+\node[sgd] at (4.0,3) {$1$};
+\node[sgl] at (3.8,3.5) {$0$};
+\draw[->, very thick] (r1) -- (T);
+\draw[->, very thick] (r1) -- (Ab);
+\draw[->, very thick] (Lz) -- (ca);
+\draw[->, very thick, rounded corners=8pt] (F-b) -- (-1,-2.8) -- (-3,-2.8) -- (-3,6.4) -- (ca);
+\draw[->] (Ab.south west) -- (c1);
+\draw[->] (f1) -- (c1);
+\draw[->] (Lx) -- (Ab.south east);
+\draw[->] (r2) -- (Lx.south east);
+\draw[->] (r2) -- (Ac);
+\draw[->] (Ac.south west) -- (c2);
+\draw[->] (f2) -- (c2);
+\draw[->] (Ly) -- (Ac.south east);
+\draw[->] (x) -- (Ly.south east);
+\draw[->] (x) -- (X-t);
+\draw[->, rounded corners=8pt] (Y-b) -- (1.4,-1.7) -- (0.9,-1.7) -- (0.9,-0.6) -- (Ly.south west);
+\draw[->, rounded corners=8pt] (X-b) -- (2.6,-3) -- (4.3,-3) -- (4.3,2) -- (Lx.south west);
+\draw[->, rounded corners=8pt] (f1) -- (-1.8,-1.4) -- (F-tl);
+\draw[->, rounded corners=8pt] (f2) -- (0,-1.4) -- (F-tr);
+\draw[->] (z) -- (Lz.south east);
+\draw[->] (z) -- (Z-t);
+\draw[->, rounded corners=8pt] (Z-b) -- (3.5,2.4) -- (2,2.4) -- (2,4.8) -- (Lz.south west);
+\end{tikzpicture}
+\]
+
+\emph{Passo 2: commutazione tra $\nabla_2$ e $\lambda_z$.} Si ottengono due copie di $\lambda_z$, di profondità $1+0-1=0$ e $1+1-1=1$, e due copie di $\nabla_2$. Il ventaglio $\nabla_1$ di $z$ resta in taglio con la copia di $\nabla_2$ sul parametro.
+\[
+\begin{tikzpicture}[sg, scale=0.68, transform shape]
+\node[state] (T) at (-0.7,5.6) {$T$};
+\node[sgax] (r1) at (-0.7,4.4) {};
+\node[sgapp] (Ab) at (-0.7,3.4) {$@$};
+\node[sgcut] (c1) at (-1.8,2.7) {};
+\node[sglam] (Lx) at (0.4,2.4) {$\lambda_{x}$};
+\node[sgax] (r2) at (1,1.6) {};
+\node[sgapp] (Ac) at (1,0.8) {$@$};
+\node[sgcut] (c2) at (0,0.1) {};
+\node[sglam] (Ly) at (2,-0.1) {$\lambda_{y}$};
+\node[sgax] (x) at (2.6,-1.1) {};
+\sgfan{Y}{1.4}{-1.2}
+\sgfan{X}{2.6}{-2.4}
+\node[sgd] at (-0.2,3.4) {$0$};
+\node[sgd] at (0.9,2.5) {$1$};
+\node[sgd] at (1.5,0.8) {$1$};
+\node[sgd] at (2.5,-0.1) {$2$};
+\node[sgd] at (1.9,-1.1) {$2$};
+\node[sgd] at (3.1,-2.4) {$1$};
+\node[sgl] at (3.0,-1.8) {$1$};
+\node[sglam, very thick] (I1) at (-4.6,3.6) {$\lambda_{z}$};
+\node[sglam, very thick] (I2) at (-4.6,0.9) {$\lambda_{z}$};
+\node[sgax, very thick] (o1p) at (-6.4,2.4) {};
+\node[sgax, very thick] (o1b) at (-3.2,1.9) {};
+\node[sgax, very thick] (o2p) at (-6,-0.2) {};
+\node[sgax, very thick] (o2b) at (-3.4,-0.2) {};
+\sgfan{Z}{-3.6}{-3.2}
+\node[sgcut, very thick] (d) at (-4.8,-4.3) {};
+\node[sgd] at (-4.0,3.7) {$0$};
+\node[sgd] at (-4.0,1.0) {$1$};
+\node[sgd] at (-3.1,-3.2) {$1$};
+\node[sgl] at (-3.3,-2.6) {$0$};
+\sgfan[very thick]{Fp}{-6}{-1.8}
+\sgfan[very thick]{Fb}{-3.6}{-1.8}
+\node[sgl] at (-6.55,-1.2) {$0$};
+\node[sgl] at (-5.45,-1.2) {$1$};
+\node[sgl] at (-4.15,-1.2) {$0$};
+\node[sgl] at (-3.05,-1.2) {$1$};
+\node[sgd] at (-6.55,-1.9) {$0$};
+\node[sgd] at (-3.05,-1.9) {$0$};
+\draw[->] (r1) -- (T);
+\draw[->] (r1) -- (Ab);
+\draw[->] (Ab.south west) -- (c1);
+\draw[->] (Lx) -- (Ab.south east);
+\draw[->] (r2) -- (Lx.south east);
+\draw[->] (r2) -- (Ac);
+\draw[->] (Ac.south west) -- (c2);
+\draw[->] (Ly) -- (Ac.south east);
+\draw[->] (x) -- (Ly.south east);
+\draw[->] (x) -- (X-t);
+\draw[->, rounded corners=8pt] (Y-b) -- (1.4,-1.7) -- (0.9,-1.7) -- (0.9,-0.6) -- (Ly.south west);
+\draw[->, rounded corners=8pt] (X-b) -- (2.6,-3) -- (4.3,-3) -- (4.3,2) -- (Lx.south west);
+\draw[->, very thick] (I1) -- (c1);
+\draw[->, very thick] (I2) -- (c2);
+\draw[->, very thick] (o1p) -- (I1.south west);
+\draw[->, very thick] (o1b) -- (I1.south east);
+\draw[->, very thick] (o2p) -- (I2.south west);
+\draw[->, very thick] (o2b) -- (I2.south east);
+\draw[->, very thick] (o1p) -- (Fp-tl);
+\draw[->, very thick] (o2p) -- (Fp-tr);
+\draw[->, very thick] (o1b) -- (Fb-tl);
+\draw[->, very thick] (o2b) -- (Fb-tr);
+\draw[->, very thick] (Fb-b) -- (Z-t);
+\draw[->, very thick, rounded corners=8pt] (Fp-b) -- (-6,-3.6) -- (d);
+\draw[->, very thick, rounded corners=8pt] (Z-b) -- (-3.6,-3.6) -- (d);
+\end{tikzpicture}
+\]
+
+\emph{Passo 3: due annichilazioni tra $@$ e $\lambda_z$.} Le due copie di $I$ scompaiono.
+\[
+\begin{tikzpicture}[sg, scale=0.68, transform shape]
+\node[state] (T) at (-0.7,4.8) {$T$};
+\node[sgax, very thick] (a) at (-0.7,3.7) {};
+\node[sglam] (Lx) at (1,2.5) {$\lambda_{x}$};
+\node[sgax, very thick] (b) at (0.2,1.3) {};
+\sgfan{Fp}{-3}{-0.4}
+\sgfan{Fb}{-0.7}{-0.4}
+\sgfan{Z}{-0.7}{-1.9}
+\node[sgcut] (d) at (-1.9,-3) {};
+\node[sgd] at (1.5,2.5) {$1$};
+\node[sgd] at (-3.5,-0.4) {$0$};
+\node[sgd] at (-0.2,-0.4) {$0$};
+\node[sgd] at (-0.2,-1.9) {$1$};
+\node[sgl] at (-3.55,0.2) {$0$};
+\node[sgl] at (-2.45,0.2) {$1$};
+\node[sgl] at (-1.25,0.2) {$0$};
+\node[sgl] at (-0.15,0.2) {$1$};
+\node[sgl] at (-0.45,-1.3) {$0$};
+\node[sgax] (x) at (2.6,-0.8) {};
+\sgfan{Y}{1.4}{-0.9}
+\sgfan{X}{2.6}{-2.1}
+\node[sglam] (Ly) at (2,0.3) {$\lambda_{y}$};
+\node[sgd] at (2.5,0.3) {$2$};
+\node[sgd] at (1.9,-0.8) {$2$};
+\node[sgd] at (3.1,-2.1) {$1$};
+\node[sgl] at (3.0,-1.5) {$1$};
+\draw[->, very thick] (a) -- (T);
+\draw[->, very thick, rounded corners=8pt] (a) -- (-1.4,1) -- (Fb-tl);
+\draw[->, very thick] (b) -- (Lx.south east);
+\draw[->, very thick] (b) -- (Fb-tr);
+\draw[->, very thick, rounded corners=8pt] (Lx) -- (1,3.2) -- (-3.4,3.2) -- (Fp-tl);
+\draw[->, very thick, rounded corners=8pt] (Ly) -- (2,1) -- (-2.4,1) -- (Fp-tr);
+\draw[->, rounded corners=8pt] (Fp-b) -- (-3,-2) -- (d);
+\draw[->] (Fb-b) -- (Z-t);
+\draw[->, rounded corners=8pt] (Z-b) -- (-0.7,-2.4) -- (d);
+\draw[->, rounded corners=8pt] (X-b) -- (2.6,-2.7) -- (4,-2.7) -- (4,2) -- (Lx.south west);
+\draw[->] (x) -- (Ly.south east);
+\draw[->] (x) -- (X-t);
+\draw[->, rounded corners=8pt] (Y-b) -- (1.4,-1.4) -- (0.9,-1.4) -- (0.9,-0.2) -- (Ly.south west);
+\end{tikzpicture}
+\]
+
+\emph{Passo 4: commutazione tra $\nabla_2$ (profondità $0$) e $\nabla_1$ (profondità $1$).} Il ventaglio $\nabla_1$ viene copiato due volte, con profondità $0$ e $1$.
+\[
+\begin{tikzpicture}[sg, scale=0.68, transform shape]
+\node[state] (T) at (0,6) {$T$};
+\node[sgax] (a) at (0,5) {};
+\node[sgcut] (k1) at (0,2.3) {};
+\node[sgcut] (k2) at (2.5,-1.8) {};
+\sgfan[very thick]{Za}{0}{3.4}
+\sgfan[very thick]{Zb}{2.5}{-0.8}
+\node[sgax, very thick] (o1) at (-1.4,4.2) {};
+\node[sgax, very thick] (o2) at (0.4,-0.2) {};
+\sgfan[very thick]{Fq}{-1.4}{-1.8}
+\sgfan{Fb}{-2.8}{-1.8}
+\node[sgcut, very thick] (d) at (-2.1,-3) {};
+\node[sgax] (b) at (0.9,0.3) {};
+\node[sgd] at (0.5,3.4) {$0$};
+\node[sgd] at (3.0,-0.8) {$1$};
+\node[sgd] at (-0.9,-1.9) {$0$};
+\node[sgd] at (-3.3,-1.9) {$0$};
+\node[sgl] at (0.3,3.9) {$0$};
+\node[sgl] at (2.8,-0.3) {$0$};
+\node[sgl] at (-1.85,-1.25) {$0$};
+\node[sgl] at (-0.95,-1.25) {$1$};
+\node[sgl] at (-3.2,-1.25) {$0$};
+\node[sgl] at (-2.35,-1.25) {$1$};
+\node[sglam] (Lx) at (0,1.2) {$\lambda_{x}$};
+\node[sgd] at (0.5,1.2) {$1$};
+\node[sglam] (Ly) at (2.5,-3) {$\lambda_{y}$};
+\node[sgax] (x) at (3.3,-4) {};
+\sgfan{Y}{1.7}{-4.2}
+\sgfan{X}{3.3}{-5.2}
+\node[sgd] at (3.0,-3) {$2$};
+\node[sgd] at (2.2,-4.1) {$2$};
+\node[sgd] at (3.8,-5.2) {$1$};
+\node[sgl] at (3.7,-4.6) {$1$};
+\draw[->] (a) -- (T);
+\draw[->] (Lx) -- (k1);
+\draw[->] (Ly) -- (k2);
+\draw[->, very thick] (Za-b) -- (k1);
+\draw[->, very thick] (Zb-b) -- (k2);
+\draw[->, very thick] (o1) -- (Za-t);
+\draw[->, very thick, rounded corners=8pt] (o1) -- (-1.4,0) -- (Fq-tl);
+\draw[->, very thick] (o2) -- (Zb-t);
+\draw[->, very thick] (o2) -- (Fq-tr);
+\draw[->, very thick] (Fq-b) -- (d);
+\draw[->, very thick] (Fb-b) -- (d);
+\draw[->, rounded corners=8pt] (a) -- (-2.9,4) -- (Fb-tl);
+\draw[->] (b) -- (Lx.south east);
+\draw[->, rounded corners=8pt] (b) -- (-0.2,-0.9) -- (-2.68,-0.9) -- (Fb-tr);
+\draw[->, rounded corners=8pt] (X-b) -- (3.3,-5.9) -- (-3.6,-5.9) -- (-3.6,0.6) -- (Lx.south west);
+\draw[->] (x) -- (Ly.south east);
+\draw[->] (x) -- (X-t);
+\draw[->, rounded corners=8pt] (Y-b) -- (1.7,-4.7) -- (1.1,-4.7) -- (1.1,-3.5) -- (Ly.south west);
+\end{tikzpicture}
+\]
+
+\emph{Passo 5: annichilazione dei due $\nabla_2$ di profondità $0$.}
+\[
+\begin{tikzpicture}[sg, scale=0.68, transform shape]
+\node[state] (T) at (0,6) {$T$};
+\node[sgax, very thick] (a) at (0,5) {};
+\node[sgcut] (k1) at (0,2.3) {};
+\node[sgcut] (k2) at (2.5,-1.8) {};
+\sgfan{Za}{0}{3.4}
+\sgfan{Zb}{2.5}{-0.6}
+\node[sgax, very thick] (b) at (1.4,0.2) {};
+\node[sgd] at (0.5,3.4) {$0$};
+\node[sgd] at (3.0,-0.6) {$1$};
+\node[sgl] at (0.3,3.9) {$0$};
+\node[sgl] at (2.8,-0.1) {$0$};
+\node[sglam] (Lx) at (0,1.2) {$\lambda_{x}$};
+\node[sgd] at (0.5,1.2) {$1$};
+\node[sglam] (Ly) at (2.5,-3) {$\lambda_{y}$};
+\node[sgax] (x) at (3.3,-4) {};
+\sgfan{Y}{1.7}{-4.2}
+\sgfan{X}{3.3}{-5.2}
+\node[sgd] at (3.0,-3) {$2$};
+\node[sgd] at (2.2,-4.1) {$2$};
+\node[sgd] at (3.8,-5.2) {$1$};
+\node[sgl] at (3.7,-4.6) {$1$};
+\draw[->, very thick] (a) -- (T);
+\draw[->] (Lx) -- (k1);
+\draw[->] (Ly) -- (k2);
+\draw[->] (Za-b) -- (k1);
+\draw[->] (Zb-b) -- (k2);
+\draw[->, very thick] (a) -- (Za-t);
+\draw[->, very thick] (b) -- (Lx.south east);
+\draw[->, very thick] (b) -- (Zb-t);
+\draw[->, rounded corners=8pt] (X-b) -- (3.3,-5.9) -- (-3.6,-5.9) -- (-3.6,0.6) -- (Lx.south west);
+\draw[->] (x) -- (Ly.south east);
+\draw[->] (x) -- (X-t);
+\draw[->, rounded corners=8pt] (Y-b) -- (1.7,-4.7) -- (1.1,-4.7) -- (1.1,-3.5) -- (Ly.south west);
+\end{tikzpicture}
+\]
+
+\emph{Passo 6: commutazioni di $\nabla_1$ con $\lambda_x$ e con $\lambda_y$.} La copia di $\lambda_x$ ha profondità $0$, quella di $\lambda_y$ profondità $1$.
+\[
+\begin{tikzpicture}[sg, scale=0.68, transform shape]
+\node[state] (T) at (0,5.4) {$T$};
+\node[sglam, very thick] (La) at (0,4.2) {$\lambda_{x}$};
+\node[sgax, very thick] (op) at (-1.3,3.3) {};
+\node[sgax, very thick] (ob) at (1.3,3.3) {};
+\sgfan[very thick]{P}{-2}{1.8}
+\sgfan[very thick]{B}{2}{1.8}
+\sgfan{X}{-4}{1.8}
+\node[sgcut, very thick] (e1) at (-3,0.4) {};
+\node[sglam, very thick] (Lb) at (2,-0.8) {$\lambda_{y}$};
+\node[sgcut, very thick] (e2) at (2,0.5) {};
+\node[sgax, very thick] (oq) at (0.9,-1.8) {};
+\node[sgax, very thick] (or) at (3.1,-1.8) {};
+\sgfan[very thick]{Q}{0.4}{-3.1}
+\sgfan[very thick]{R}{3.4}{-3.1}
+\sgfan{Y}{-1.6}{-3.1}
+\node[sgcut, very thick] (e3) at (-0.6,-4.1) {};
+\node[sgd] at (0.6,4.2) {$0$};
+\node[sgd] at (-1.5,1.8) {$0$};
+\node[sgd] at (2.5,1.8) {$0$};
+\node[sgd] at (-4.5,1.8) {$1$};
+\node[sgd] at (2.6,-0.8) {$1$};
+\node[sgd] at (0.9,-3.1) {$1$};
+\node[sgd] at (3.9,-3.1) {$1$};
+\node[sgd] at (-2.1,-3.1) {$2$};
+\node[sgl] at (-2.35,2.25) {$0$};
+\node[sgl] at (2.35,2.25) {$0$};
+\node[sgl] at (0,-2.7) {$0$};
+\node[sgl] at (3.8,-2.65) {$0$};
+\node[sgl] at (-4.3,2.4) {$1$};
+\draw[->, very thick] (La) -- (T);
+\draw[->, very thick] (op) -- (La.south west);
+\draw[->, very thick] (ob) -- (La.south east);
+\draw[->, very thick] (op) -- (P-t);
+\draw[->, very thick] (ob) -- (B-t);
+\draw[->, very thick] (X-b) -- (e1);
+\draw[->, very thick] (P-b) -- (e1);
+\draw[->, very thick] (B-b) -- (e2);
+\draw[->, very thick] (Lb) -- (e2);
+\draw[->, very thick] (oq) -- (Lb.south west);
+\draw[->, very thick] (or) -- (Lb.south east);
+\draw[->, very thick] (oq) -- (Q-t);
+\draw[->, very thick] (or) -- (R-t);
+\draw[->, very thick] (Y-b) -- (e3);
+\draw[->, very thick] (Q-b) -- (e3);
+\draw[->, very thick, rounded corners=8pt] (R-b) -- (3.4,-4.9) -- (-5.2,-4.9) -- (-5.2,2.7) -- (X-t);
+\end{tikzpicture}
+\]
+
+\emph{Passo 7: tre commutazioni.} La prima è tra i ventagli sul parametro di $\lambda_x$. La seconda è tra il ventaglio sul corpo di $\lambda_x$ e $\lambda_y$, la cui copia scende a profondità $0$. La terza è tra un ventaglio e il nodo $\nabla_0$, che viene infine portato sul parametro di $\lambda_y$.
+\[
+\begin{tikzpicture}[sg, scale=0.75, transform shape]
+\node[state] (T) at (0,5.6) {$T$};
+\node[sglam] (La) at (0,4.4) {$\lambda_{x}$};
+\sgfan[very thick]{Xa}{-1.6}{2.8}
+\node[sglam, very thick] (Lc) at (1.2,3) {$\lambda_{y}$};
+\sgfan[very thick]{Ya}{0}{1.6}
+\node[sgax, very thick] (ot) at (2.2,1.9) {};
+\sgfan[very thick]{Bb}{2.8}{0.7}
+\sgfan{R}{2.8}{-0.6}
+\node[sgax, very thick] (o) at (-3,3.9) {};
+\sgfan[very thick]{Pa}{-3}{0.7}
+\node[sgcut, very thick] (g) at (0,-1.8) {};
+\node[sgd] at (0.6,4.4) {$0$};
+\node[sgd] at (1.8,3) {$0$};
+\node[sgd] at (-2.1,2.8) {$0$};
+\node[sgd] at (0.5,1.6) {$0$};
+\node[sgd] at (3.3,0.7) {$0$};
+\node[sgd] at (3.3,-0.6) {$1$};
+\node[sgd] at (-3.5,0.7) {$0$};
+\node[sgl] at (-1.3,3.35) {$1$};
+\node[sgl] at (3.1,1.25) {$0$};
+\node[sgl] at (3.1,-0.05) {$0$};
+\node[sgl] at (-3.3,1.3) {$0$};
+\draw[->] (La) -- (T);
+\draw[->, very thick, rounded corners=8pt] (Xa-b) -- (-1.6,2.2) -- (-0.8,2.2) -- (-0.8,3.9) -- (La.south west);
+\draw[->, very thick] (Lc) -- (La.south east);
+\draw[->, very thick, rounded corners=8pt] (Ya-b) -- (0,1) -- (0.6,1) -- (0.6,2.5) -- (Lc.south west);
+\draw[->, very thick] (ot) -- (Lc.south east);
+\draw[->, very thick] (ot) -- (Bb-t);
+\draw[->, very thick] (Bb-b) -- (R-t);
+\draw[->, very thick] (o) -- (Xa-t);
+\draw[->, very thick] (o) -- (Pa-t);
+\draw[->, very thick, rounded corners=8pt] (R-b) -- (2.8,-1.8) -- (g);
+\draw[->, very thick, rounded corners=8pt] (Pa-b) -- (-3,-1.8) -- (g);
+\end{tikzpicture}
+\]
+
+\emph{Passo 8: commutazione tra due ventagli di profondità $0$ e $1$.}
+\[
+\begin{tikzpicture}[sg, scale=0.75, transform shape]
+\node[state] (T) at (0,5.6) {$T$};
+\node[sglam] (La) at (0,4.4) {$\lambda_{x}$};
+\sgfan{Xa}{-1.6}{2.8}
+\node[sglam] (Lc) at (1.2,3) {$\lambda_{y}$};
+\sgfan{Ya}{0}{1.6}
+\node[sgd] at (0.6,4.4) {$0$};
+\node[sgd] at (1.8,3) {$0$};
+\node[sgd] at (0.5,1.6) {$0$};
+\node[sgd] at (-2.1,2.8) {$0$};
+\node[sgl] at (-1.3,3.35) {$1$};
+\node[sgax] (ot) at (2.2,1.9) {};
+\sgfan{Bb}{2.8}{0.5}
+\node[sgax, very thick] (o) at (-0.9,0.4) {};
+\sgfan[very thick]{Ra}{-2.6}{-0.5}
+\sgfan[very thick]{Pb}{0.6}{-0.5}
+\node[sgcut, very thick] (g) at (1.7,-1.6) {};
+\node[sgd] at (3.3,0.5) {$0$};
+\node[sgd] at (-2.1,-0.5) {$0$};
+\node[sgd] at (1.1,-0.5) {$0$};
+\node[sgl] at (3.1,1.05) {$0$};
+\node[sgl] at (-2.9,0.05) {$0$};
+\node[sgl] at (0.3,0.05) {$0$};
+\draw[->] (La) -- (T);
+\draw[->, rounded corners=8pt] (Xa-b) -- (-1.6,2.2) -- (-0.8,2.2) -- (-0.8,3.9) -- (La.south west);
+\draw[->] (Lc) -- (La.south east);
+\draw[->, rounded corners=8pt] (Ya-b) -- (0,1) -- (0.6,1) -- (0.6,2.5) -- (Lc.south west);
+\draw[->] (ot) -- (Lc.south east);
+\draw[->] (ot) -- (Bb-t);
+\draw[->, very thick] (o) -- (Ra-t);
+\draw[->, very thick] (o) -- (Pb-t);
+\draw[->, very thick, rounded corners=8pt] (Ra-b) -- (-2.6,-1.2) -- (-3.8,-1.2) -- (-3.8,3.7) -- (-1.6,3.7) -- (Xa-t);
+\draw[->, very thick, rounded corners=8pt] (Bb-b) -- (2.8,-1.6) -- (g);
+\draw[->, very thick, rounded corners=8pt] (Pb-b) -- (0.6,-1.6) -- (g);
+\end{tikzpicture}
+\]
+
+\emph{Passo 9: annichilazione dei due $\nabla_1$ di profondità $0$.}
+\[
+\begin{tikzpicture}[sg, scale=0.75, transform shape]
+\node[state] (T) at (0,5.6) {$T$};
+\node[sglam] (La) at (0,4.4) {$\lambda_{x}$};
+\sgfan{Xa}{-1.6}{2.8}
+\node[sglam] (Lc) at (1.2,3) {$\lambda_{y}$};
+\sgfan{Ya}{0}{1.6}
+\node[sgd] at (0.6,4.4) {$0$};
+\node[sgd] at (1.8,3) {$0$};
+\node[sgd] at (0.5,1.6) {$0$};
+\node[sgd] at (-2.1,2.8) {$0$};
+\node[sgl] at (-1.3,3.35) {$1$};
+\node[sgax, very thick] (ot) at (2.2,1.9) {};
+\sgfan{Ra}{2.8}{0.5}
+\node[sgd] at (3.3,0.5) {$0$};
+\node[sgl] at (3.1,1.05) {$0$};
+\draw[->] (La) -- (T);
+\draw[->, rounded corners=8pt] (Xa-b) -- (-1.6,2.2) -- (-0.8,2.2) -- (-0.8,3.9) -- (La.south west);
+\draw[->] (Lc) -- (La.south east);
+\draw[->, rounded corners=8pt] (Ya-b) -- (0,1) -- (0.6,1) -- (0.6,2.5) -- (Lc.south west);
+\draw[->, very thick] (ot) -- (Lc.south east);
+\draw[->, very thick] (ot) -- (Ra-t);
+\draw[->, rounded corners=8pt] (Ra-b) -- (2.8,-0.4) -- (-3,-0.4) -- (-3,3.7) -- (-1.6,3.7) -- (Xa-t);
+\end{tikzpicture}
+\]
+Non ci sono più tagli, quindi il grafo è in forma normale. Restano due ventagli unari in serie sull'arco della variabile $x$.
+
+\item Dalla radice si entra nella prima astrazione, a cui si assegna il nome $x$; dal suo corpo si entra nella seconda, a cui si assegna il nome $y$. Il corpo di quest'ultima, attraverso l'assioma, porta ai due ventagli:
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|p{0.52\linewidth}|c|l}
+ & \textbf{Spostamento} & \textbf{Pila} & \textbf{Stringa}\\\hline
+1 & dalla radice alla porta \texttt{root} di $\lambda_x$ & $\varnothing$ & $\lambda x$\\
+2 & da \texttt{body} alla porta \texttt{root} di $\lambda_y$ & $\varnothing$ & $\lambda x\,\lambda y$\\
+3 & da \texttt{body}, attraverso l'assioma, al primo $\nabla_1$ & $(1)$ & $\lambda x\,\lambda y$\\
+4 & dalla sua uscita al secondo $\nabla_1$ & $(1,1)$ & $\lambda x\,\lambda y$\\
+5 & dall'uscita di questo a \texttt{par} di $\lambda_x$ & $(1,1)$ & $\lambda x\,\lambda y\,x$\\
+6 & ritorno: la pila si svuota e si risale alla radice & $\varnothing$ & $\lambda x\,\lambda y\,x$
+\end{tabular}
+\end{center}
+Si ottiene $\lambda x\,\lambda y\,x=\mathtt{true}$, in accordo con il punto 1.
+\end{enumerate}
+\end{sol}
+
+\newpage
+
+\begin{ex}\
+\ 
+\begin{enumerate}
+\item Data una funzione $f\colon\mathbb N\to\mathbb N$, ricordare cosa si intende che $f$ è costruibile in tempo.
+\item (3 punti) Costruire una macchina di Turing $\mu$ che su ogni parola $w$ di lunghezza $n$ sia un $n^2$-timer, cioè si arresti in esattamente $n^2+1$ passi.
+\item (5 punti) Derivare dalla macchina precedente un $f$-timer, con $f=\Theta(n\sqrt n)$ (suggerimento: $0+1+4+\dots+m^2=m(m+1)(2m+1)/6$).
+\item (facoltativo) Precisare la $f$ del punto precedente.
+\item (2 punti) Mostrare che per qualsiasi $k\ge1$ la funzione $n^k\lfloor\sqrt n\rfloor$ è costruibile in tempo.
+\end{enumerate}
+\end{ex}
+
+\begin{sol}\
+\ 
+\begin{enumerate}
+\item Un $f$-timer è una macchina di Turing di alfabeto $A\supseteq\{0,1\}$ che, per ogni $w\in\{0,1\}^*$, a partire da $w$ termina in esattamente $f(|w|)+1$ passi. La funzione $f$ si dice costruibile in tempo se esiste un $f$-timer.
+
+\item Usiamo l'uguaglianza $n^2=\sum_{i=1}^n(2i-1)$. La macchina ha due nastri: il nastro di ingresso e un nastro di lavoro $B$. Alla lettura dell'$i$-esimo simbolo di $w$ spende $2i-1$ passi, percorrendo su $B$ un segmento $\triangleright 1^{i-1}$ all'indietro e poi in avanti, e allungandolo di una cella. Scriviamo le transizioni nella forma $(q,(a,b))\mapsto(q',(a',b'),(d_1,d_2))$, con $a\in\{0,1\}$:
+\begin{align*}
+(q_0,(a,\square))&\mapsto(q_D,(a,\triangleright),(+1,+1)) & (q_0,(\square,\square))&\mapsto(q_F,(\square,\square),(0,0))\\
+(q_D,(a,\square))&\mapsto(q_S,(a,1),(+1,-1)) & (q_D,(\square,\square))&\mapsto(q_F,(\square,\square),(0,0))\\
+(q_S,(x,1))&\mapsto(q_S,(x,1),(0,-1)) & (q_S,(x,\triangleright))&\mapsto(q_D,(x,\triangleright),(0,+1))\\
+(q_D,(x,1))&\mapsto(q_D,(x,1),(0,+1))
+\end{align*}
+dove $x\in\{0,1,\square\}$. Il primo blocco dura $1$ passo. Per $i\ge2$ il blocco $i$-esimo è formato da: un passo di estensione, $i-2$ passi verso sinistra, un passo su $\triangleright$ e $i-1$ passi verso destra, in totale $2i-1$. Dopo gli $n$ blocchi la macchina legge il blank dell'ingresso con la testina di $B$ sulla prima cella vuota ed entra in $q_F$. I passi sono quindi $n^2+1$.
+
+\item Poniamo $m:=\lfloor\sqrt n\rfloor$. La somma $\sum_{k=1}^m k^2$ da sola non è costruibile in tempo: per $n=8$ vale $5$, e un timer farebbe $6$ passi, senza poter leggere oltre la sesta cella; farebbe allora $6$ passi anche su $1^9$, mentre per $n=9$ la somma vale $14$. Occorre quindi contare anche la lettura dell'input.
+
+\emph{Fase 1 (calcolo di $m$).} La macchina scandisce l'input eseguendo contemporaneamente, su un nastro $B$, i blocchi del punto 2, di durata $1,3,5,\dots$: poiché il $j$-esimo blocco termina dopo $j^2$ passi, ogni volta che un blocco termina scrive un $1$ su un nastro $C$ (il primo marcato, $\hat1$). Dopo gli $n$ simboli, $C$ contiene $m$ simboli. La macchina riporta la testina di $C$ sulla prima cella: in tutto $n+m$ passi.
+
+\emph{Fase 2 (somma dei quadrati).} Per $k=m,m-1,\dots,1$ la macchina esegue $\mu$ usando come ingresso la parola di lunghezza $k$ scritta su $C$. Il nastro di lavoro di $\mu$ non viene ripulito: ogni esecuzione comincia un nuovo segmento, a destra del precedente. Per $k\ge2$ si fanno i $k^2$ passi dei blocchi di $\mu$; poi la testina di $C$, che si trova sulla cella $k+1$, torna sulla prima cella in $k$ passi, cancellando l'ultimo $1$. Per $k=1$ si fanno il solo blocco di $\mu$ e il passo finale, che entra in $q_F$.
+
+I passi totali sono
+\[
+n+m+\sum_{k=2}^m(k^2+k)+2=n+\frac{m(m+1)(2m+1)}6+\frac{m(m+3)}2,
+\]
+per $n\ge1$; per $n=0$ la macchina fa un solo passo.
+
+\item La macchina precedente è un $f$-timer con $f(0)=0$ e, per $n\ge1$,
+\[
+f(n)=n+\frac{m(m+1)(2m+1)}6+\frac{m(m+3)}2-1,\qquad m=\lfloor\sqrt n\rfloor .
+\]
+Il termine dominante è $m^3/3$, quindi $f(n)\sim\frac13 n\sqrt n$.
+
+\item La funzione $\lfloor\sqrt n\rfloor$ non è costruibile in tempo (è non costante e minore di $n$ per $n\ge2$), quindi non si può usare direttamente la chiusura per prodotto, e per $k=0$ l'enunciato è falso.
+
+\emph{Caso $k=1$.} Nella fase 1 la macchina copia l'input su un nastro $A$, marcandone la prima cella, e calcola $m$ come nel punto 3, marcando la seconda cella di $C$. Il passo $n+1$ legge il blank dell'input. Se $m\le1$ la macchina si arresta: i passi sono $n+1=nm+1$. Se $m\ge2$, esegue $m-1$ passate di $n$ passi ciascuna sul nastro $A$, alternando il verso (all'inizio della prima marca l'ultima cella), e alla fine di ogni passata sposta a sinistra di una cella la testina di $C$. Si arresta alla fine della passata in cui legge la seconda cella di $C$. I passi sono
+\[
+(n+1)+n(m-1)=nm+1.
+\]
+Dunque $n\lfloor\sqrt n\rfloor$ è costruibile in tempo.
+
+\emph{Caso $k\ge2$.} Si ha $n^k\lfloor\sqrt n\rfloor=n^{k-1}\cdot\bigl(n\lfloor\sqrt n\rfloor\bigr)$. La funzione $n^{k-1}$ è costruibile in tempo (Lemma~\ref{lem:id} e Proposizione~\ref{prop:prodotto}), e si conclude applicando ancora la Proposizione~\ref{prop:prodotto}.
+\end{enumerate}
+\end{sol}
