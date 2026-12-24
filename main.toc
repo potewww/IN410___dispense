@@ -1,0 +1,136 @@
+\babel@toc {italian}{}\relax 
+\babel@toc {italian}{}\relax 
+\contentsline {section}{\numberline {1}Introduzione}{5}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Alfabeti e parole}{5}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Algoritmo e decidibilita'}{5}{subsection.1.2}%
+\contentsline {section}{\numberline {2}Automi a stati finiti}{8}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Definizione di automa a stati finiti.}{8}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Definizione di algoritmo associato ad un automa}{8}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Rappresentazione grafica degli automi}{11}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Automi come grafi}{11}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Matrici di adiacenza per grafi di automi finiti}{12}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Formula dell'esecuzione}{13}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Linguaggi regolari}{17}{section.4}%
+\contentsline {section}{\numberline {5}Automi non deterministici}{19}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Automi NDFA}{19}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Automi $\epsilon $-NDFA}{23}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Chiusura per concatenazione e star di Kleene}{27}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Espressioni regolari}{32}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Sintassi ed interpretazione}{32}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Automi non deterministici generalizzati}{34}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Da automa ad espressione regolare (e viceversa)}{36}{subsection.6.3}%
+\contentsline {section}{\numberline {7}Macchina di Turing}{44}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Configurazione e algoritmo associato}{44}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Decidibilità per macchina di Turing}{47}{subsection.7.2}%
+\contentsline {section}{\numberline {8}Teoria della complessità}{50}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Classi di complessità}{50}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Look-up Table}{54}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Relazioni tra le classi DTIME e DSPACE}{57}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Pumping lemma}{58}{subsection.8.4}%
+\contentsline {section}{\numberline {9}Macchine a seminastro e multinastro}{63}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Simulazione di algoritmi}{63}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Macchine a seminastro}{64}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Macchine multinastro}{68}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}Equivalenza tra macchine a multinastro e macchine a nastro singolo}{71}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9.5}Cambiamenti di alfabeto}{75}{subsection.9.5}%
+\contentsline {subsection}{\numberline {9.6}Teorema di Speed-up}{82}{subsection.9.6}%
+\contentsline {subsection}{\numberline {9.7}Macchine Speciali}{86}{subsection.9.7}%
+\contentsline {subsection}{\numberline {9.8}Rappresentazione degli interi}{88}{subsection.9.8}%
+\contentsline {section}{\numberline {10}Funzioni ricorsive}{91}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Funzioni Turing-computabili}{91}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Funzioni per ricorsione}{95}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}Espressioni ricorsive e interpretazioni}{97}{subsection.10.3}%
+\contentsline {subsection}{\numberline {10.4}Turing calcolabilità delle funzioni base}{98}{subsection.10.4}%
+\contentsline {subsection}{\numberline {10.5}Equivalenza tra Turing calcolabilità e ricorsività}{100}{subsection.10.5}%
+\contentsline {subsection}{\numberline {10.6}Ricorsività delle funzioni Turing calcolabili}{107}{subsection.10.6}%
+\contentsline {subsection}{\numberline {10.7}Tesi di Church e funzione di Ackermann}{113}{subsection.10.7}%
+\contentsline {subsection}{\numberline {10.8}Insiemi non decidibili e macchina universale}{114}{subsection.10.8}%
+\contentsline {section}{\numberline {11}Funzioni costruibili in tempo}{119}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Funzioni costruibili in tempo}{119}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}La gerarchia in tempo}{125}{subsection.11.2}%
+\contentsline {subsection}{\numberline {11.3}Considerazioni conclusive sulla gerarchia in tempo}{127}{subsection.11.3}%
+\contentsline {subsection}{\numberline {11.4}Proiezioni e testimoni}{127}{subsection.11.4}%
+\contentsline {section}{\numberline {12}Lambda calcolo}{130}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Perché questa notazione}{130}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}I $\lambda $-termini}{130}{subsection.12.2}%
+\contentsline {subsection}{\numberline {12.3}Variabili libere e legate}{131}{subsection.12.3}%
+\contentsline {subsection}{\numberline {12.4}Sostituzione semplice}{132}{subsection.12.4}%
+\contentsline {subsection}{\numberline {12.5}$\alpha $-equivalenza}{135}{subsection.12.5}%
+\contentsline {subsection}{\numberline {12.6}Sostituzione}{137}{subsection.12.6}%
+\contentsline {subsection}{\numberline {12.7}$\beta $-riduzione}{139}{subsection.12.7}%
+\contentsline {subsection}{\numberline {12.8}Confluenza}{142}{subsection.12.8}%
+\contentsline {subsection}{\numberline {12.9}Riduzione di testa}{145}{subsection.12.9}%
+\contentsline {subsection}{\numberline {12.10}Termini risolubili}{146}{subsection.12.10}%
+\contentsline {subsection}{\numberline {12.11}Equivalenza di testa}{151}{subsection.12.11}%
+\contentsline {subsection}{\numberline {12.12}Alberi di Böhm}{151}{subsection.12.12}%
+\contentsline {subsection}{\numberline {12.13}Rappresentazione di altri tipi di dato}{152}{subsection.12.13}%
+\contentsline {subsubsection}{\numberline {12.13.1}Booleani}{152}{subsubsection.12.13.1}%
+\contentsline {subsubsection}{\numberline {12.13.2}Interi di Church}{153}{subsubsection.12.13.2}%
+\contentsline {subsubsection}{\numberline {12.13.3}Funzioni rappresentabili}{153}{subsubsection.12.13.3}%
+\contentsline {subsection}{\numberline {12.14}Funzioni di base}{154}{subsection.12.14}%
+\contentsline {subsection}{\numberline {12.15}Il teorema di $\lambda $-definibilità}{156}{subsection.12.15}%
+\contentsline {subsection}{\numberline {12.16}Composizione seriale-parallela}{157}{subsection.12.16}%
+\contentsline {subsection}{\numberline {12.17}Punti fissi}{160}{subsection.12.17}%
+\contentsline {subsection}{\numberline {12.18}Minimalizzazione}{161}{subsection.12.18}%
+\contentsline {subsection}{\numberline {12.19}Dimostrazione del teorema di $\lambda $-definibilità}{163}{subsection.12.19}%
+\contentsline {subsection}{\numberline {12.20}Liste e alberi}{163}{subsection.12.20}%
+\contentsline {subsubsection}{\numberline {12.20.1}Liste}{163}{subsubsection.12.20.1}%
+\contentsline {subsubsection}{\numberline {12.20.2}Alberi binari}{165}{subsubsection.12.20.2}%
+\contentsline {subsection}{\numberline {12.21}Il teorema di Church-Kleene}{165}{subsection.12.21}%
+\contentsline {section}{\numberline {13}Grafi di condivisione}{166}{section.13}%
+\contentsline {subsection}{\numberline {13.1}L'idea}{166}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}Nodi e grafi}{166}{subsection.13.2}%
+\contentsline {subsection}{\numberline {13.3}Dall'albero sintattico al grafo}{168}{subsection.13.3}%
+\contentsline {paragraph}{Come si passa dall'albero sintattico al grafo di condivisione.}{168}{section*.54}%
+\contentsline {subsection}{\numberline {13.4}La definizione formale di $G(t)$}{170}{subsection.13.4}%
+\contentsline {subsection}{\numberline {13.5}Profondità e lift}{171}{subsection.13.5}%
+\contentsline {subsection}{\numberline {13.6}Regole di riscrittura}{174}{subsection.13.6}%
+\contentsline {subsubsection}{\numberline {13.6.1}Coppie attive e nodi duali}{174}{subsubsection.13.6.1}%
+\contentsline {subsubsection}{\numberline {13.6.2}Assioma-taglio}{175}{subsubsection.13.6.2}%
+\contentsline {subsubsection}{\numberline {13.6.3}Annichilazione}{176}{subsubsection.13.6.3}%
+\contentsline {subsubsection}{\numberline {13.6.4}Commutazione}{177}{subsubsection.13.6.4}%
+\contentsline {paragraph}{Commutazione tra due ventagli: profondità e lift.}{180}{section*.66}%
+\contentsline {paragraph}{Riepilogo su profondità e lift.}{184}{section*.68}%
+\contentsline {subsubsection}{\numberline {13.6.5}Ordine dei passi}{184}{subsubsection.13.6.5}%
+\contentsline {subsection}{\numberline {13.7}Esempi di riduzione}{184}{subsection.13.7}%
+\contentsline {subsection}{\numberline {13.8}Rilettura}{193}{subsection.13.8}%
+\contentsline {paragraph}{Stato della visita.}{194}{section*.70}%
+\contentsline {section}{\numberline {A}Dimostrazioni dei lemmi e delle proposizioni sul $\lambda $-calcolo}{196}{appendix.Alph1}%
+\contentsline {section}{\numberline {B}Prerequisiti}{212}{appendix.Alph2}%
+\contentsline {subsection}{\numberline {B.1}Definizioni Preliminari}{212}{subsection.Alph2.1}%
+\contentsline {subsection}{\numberline {B.2}Grafi e Matrici di Adiacenza}{212}{subsection.Alph2.2}%
+\contentsline {subsection}{\numberline {B.3}Grafi Etichettati}{213}{subsection.Alph2.3}%
+\contentsline {subsection}{\numberline {B.4}Semianelli e Serie Formali}{213}{subsection.Alph2.4}%
+\contentsline {subsection}{\numberline {B.5}Matrici su Semianelli}{215}{subsection.Alph2.5}%
+\contentsline {subsection}{\numberline {B.6}Monoidi, Serie Formali e Algebre di Kleene}{216}{subsection.Alph2.6}%
+\contentsline {subsubsection}{\numberline {B.6.1}Monoidi}{216}{subsubsection.Alph2.6.1}%
+\contentsline {subsubsection}{\numberline {B.6.2}Serie formali}{216}{subsubsection.Alph2.6.2}%
+\contentsline {subsubsection}{\numberline {B.6.3}Algebra di Kleene}{218}{subsubsection.Alph2.6.3}%
+\contentsline {section}{\numberline {C}Wolfram}{219}{appendix.Alph3}%
+\contentsline {subsection}{\numberline {C.1}Introduzione}{219}{subsection.Alph3.1}%
+\contentsline {subsection}{\numberline {C.2}Entropia}{222}{subsection.Alph3.2}%
+\contentsline {subsection}{\numberline {C.3}Libreria TM-lib}{224}{subsection.Alph3.3}%
+\contentsline {subsection}{\numberline {C.4}Automi}{225}{subsection.Alph3.4}%
+\contentsline {section}{\numberline {D}Esercizi}{227}{appendix.Alph4}%
+\contentsline {subsection}{\numberline {D.1}Automi ed espressioni}{227}{subsection.Alph4.1}%
+\contentsline {subsection}{\numberline {D.2}Macchine di Turing}{252}{subsection.Alph4.2}%
+\contentsline {subsection}{\numberline {D.3}Pumping lemma}{267}{subsection.Alph4.3}%
+\contentsline {subsection}{\numberline {D.4}Funzioni ricorsive}{271}{subsection.Alph4.4}%
+\contentsline {subsection}{\numberline {D.5}Lambda calcolo}{281}{subsection.Alph4.5}%
+\contentsline {section}{\numberline {E}Esoneri ed esami}{307}{appendix.Alph5}%
+\contentsline {subsection}{\numberline {E.1}Esonero 1 - 13/11/2024}{307}{subsection.Alph5.1}%
+\contentsline {subsection}{\numberline {E.2}Esonero 1 - 10/11/2023}{313}{subsection.Alph5.2}%
+\contentsline {subsection}{\numberline {E.3}Esonero 1 - 08/11/2022}{317}{subsection.Alph5.3}%
+\contentsline {subsection}{\numberline {E.4}Esonero 1 - 10/11/2021}{327}{subsection.Alph5.4}%
+\contentsline {subsection}{\numberline {E.5}Esonero 1 - 11/11/2019}{334}{subsection.Alph5.5}%
+\contentsline {subsection}{\numberline {E.6}Esonero 1 - 08/11/2018}{339}{subsection.Alph5.6}%
+\contentsline {subsection}{\numberline {E.7}Esonero 1 - 13/04/2017}{344}{subsection.Alph5.7}%
+\contentsline {subsection}{\numberline {E.8}Esonero 1 - 10/11/2017}{350}{subsection.Alph5.8}%
+\contentsline {subsection}{\numberline {E.9}Esonero 1 - 30/10/2012}{355}{subsection.Alph5.9}%
+\contentsline {subsection}{\numberline {E.10}Esonero 1 - 10/11/2008}{360}{subsection.Alph5.10}%
+\contentsline {subsection}{\numberline {E.11}Esonero 1 - 08/11/2006}{364}{subsection.Alph5.11}%
+\contentsline {subsection}{\numberline {E.12}Esonero 1 - 04/11/2005}{371}{subsection.Alph5.12}%
+\contentsline {subsection}{\numberline {E.13}Esonero 2 - 1/01/2023}{376}{subsection.Alph5.13}%
+\contentsline {subsection}{\numberline {E.14}Esonero 2 - 10/01/2023}{388}{subsection.Alph5.14}%
+\contentsline {subsection}{\numberline {E.15}Lavoro individuale 1 - Consegna 30/10/2012}{395}{subsection.Alph5.15}%
+\contentsline {subsection}{\numberline {E.16}Lavoro individuale 1 - Consegna 05/11/2009}{403}{subsection.Alph5.16}%
