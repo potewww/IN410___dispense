@@ -1248,6 +1248,8 @@ Il termine $\mathtt{succ}$ non è l'unico che rappresenta il successore: anche $
 
 
 % ------------------------------------------------------------
+
+
 \subsection{Il teorema di $\lambda$-definibilità}
 
 Vogliamo mostrare che il $\lambda$-calcolo è un modello di calcolo completo, cioè che ogni funzione calcolabile si può scrivere con un $\lambda$-termine. Ricordiamo la Definizione~\ref{def:rappresenta}: un termine $\Phi$ rappresenta (risp.\ rappresenta fortemente) $\phi$ se $(\dots((\Phi)\underline{n_1})\dots)\underline{n_k}$ è $\beta$-equivalente a $\underline{\phi(n_1,\dots,n_k)}$ quando $\phi$ è definita, e non è normalizzabile (risp.\ non è risolubile) quando $\phi$ non è definita.
@@ -1411,6 +1413,8 @@ Per l'invarianza della risolubilità, $\Xi$ rappresenta fortemente $h$. \qedhere
 \end{proof}
 
 % ------------------------------------------------------------
+
+
 \subsection{Punti fissi}
 
 Per rappresentare la minimalizzazione serve la ricorsione, che nel $\lambda$-calcolo si ottiene con i punti fissi. Cominciamo da un esempio di calcolo che non termina.
@@ -1676,49 +1680,3 @@ Le funzioni parziali da $\mathbb N^k$ in $\mathbb N$ rappresentabili (risp.\ for
 \end{theo}
 
 % ------------------------------------------------------------
-\subsection{Il secondo teorema di punto fisso}
-
-Fissiamo una enumerazione ricorsiva $\mathbb N\to\Lambda$, $n\mapsto t_n$, che associa a ogni intero un $\lambda$-termine. La funzione inversa, che a ogni $\lambda$-termine associa un intero, si dice \emph{codice}. Indichiamo con $\ulcorner t\urcorner$ l'intero di Church corrispondente al codice di $t$.
-
-La funzione che associa a ogni intero $n$ il codice di $(t_n)\,\underline n$ è ricorsiva da $\mathbb N$ in $\mathbb N$. Per il Teorema~\ref{thm:church-kleene} esiste quindi un $\lambda$-termine $\delta'$ tale che, per ogni $n\in\mathbb N$,
-\[
-(\delta')\,\underline n\ \simeq_\beta\ \ulcorner(t_n)\,\underline n\urcorner.
-\]
-
-\begin{theo}[Secondo teorema di punto fisso]\label{thm:secondo-punto-fisso}
-Per ogni termine $t$ esiste un termine $A$ tale che $A\simeq_\beta(t)\,\ulcorner A\urcorner$.
-\end{theo}
-\begin{proof}
-Sia $t$ un termine e poniamo $B:=\lambda n\,(t)(\delta')\,n$. Per ogni intero $n$ si ha
-\[
-(B)\,\underline n\ \simeq_\beta\ (t)\,\ulcorner(t_n)\,\underline n\urcorner.
-\]
-Ora, se $n$ è il codice di $B$, cioè $t_n=B$ e $\underline n=\ulcorner B\urcorner$, si ha $(t_n)\,\underline n=(B)\,\ulcorner B\urcorner$. Posto allora $A:=(B)\,\ulcorner B\urcorner$, si ha
-\[
-A=(B)\,\ulcorner B\urcorner\ \simeq_\beta\ (t)\,\ulcorner(B)\,\ulcorner B\urcorner\urcorner=(t)\,\ulcorner A\urcorner. \qedhere
-\]
-\end{proof}
-
-Un insieme di termini $X\subseteq\Lambda$ si dice \emph{saturato} (per la $\beta$-equivalenza) se $t\in X$ e $t\simeq_\beta t'$ implicano $t'\in X$. Due insiemi disgiunti $X,Y\subseteq\Lambda$ si dicono \emph{ricorsivamente separabili} se esiste una funzione ricorsiva totale $f$ (sui codici dei termini) a valori in $\{0,1\}$ con $f(t)=0$ per $t\in X$ e $f(t)=1$ per $t\in Y$.
-
-\begin{theo}\label{thm:non-separabili}
-Siano $X$ e $Y$ due insiemi di termini disgiunti, non vuoti e saturati per la $\beta$-equivalenza. Allora $X$ e $Y$ non sono ricorsivamente separabili.
-\end{theo}
-\begin{proof}
-Per assurdo sia $f$ una funzione che li separa. Per il Teorema~\ref{thm:church-kleene} (nel senso di $\lambda$-definibilità) esiste un termine $F$ con $(F)\,\ulcorner t\urcorner\simeq_\beta\underline{f(t)}$ per ogni $t$. Siano $a\in X$ e $b\in Y$ e sia
-\[
-T:=\lambda n\,\bigl(((\mathtt{iszero})\,(F)\,n)\,b\bigr)\,a.
-\]
-Per il Teorema~\ref{thm:secondo-punto-fisso} esiste $A$ con $A\simeq_\beta(T)\,\ulcorner A\urcorner$. Poiché $f$ è totale, $f(A)\in\{0,1\}$.
-\begin{itemize}
-    \item Se $f(A)=0$, allora $(\mathtt{iszero})\,(F)\,\ulcorner A\urcorner\simeq_\beta\mathsf{true}$, quindi $(T)\,\ulcorner A\urcorner\simeq_\beta b$ e $A\simeq_\beta b$. Poiché $b\in Y$ e $Y$ è saturato, $A\in Y$, quindi $f(A)=1$: assurdo.
-    \item Se $f(A)=1$, allora $(T)\,\ulcorner A\urcorner\simeq_\beta a$ e $A\simeq_\beta a$. Poiché $a\in X$ e $X$ è saturato, $A\in X$, quindi $f(A)=0$: assurdo. \qedhere
-\end{itemize}
-\end{proof}
-
-\begin{coro}
-L'insieme dei termini normalizzabili (risp.\ risolubili) non è ricorsivo.
-\end{coro}
-\begin{proof}
-Sia $X$ l'insieme dei termini normalizzabili (risp.\ risolubili), e $Y$ il suo complementare. Sono entrambi saturati per $\simeq_\beta$ (per il Corollario~\ref{coro:unicita-forma-normale} e la Proposizione~\ref{prop:beta-equiv-confluenza}, rispettivamente per il Teorema~\ref{thm:risolubilita}), disgiunti e non vuoti (per esempio $\lambda x\,x\in X$ e $\omega\in Y$). Se $X$ fosse ricorsivo, la sua funzione caratteristica (con valori scambiati) separerebbe $X$ e $Y$, contro il teorema precedente. \qedhere
-\end{proof}
