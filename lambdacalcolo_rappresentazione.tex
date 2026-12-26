@@ -64,6 +64,7 @@ Ad esempio
 \]
 Le proiezioni sono definite nella Proposizione~\ref{prop:base}(\ref{pb:coppia}).
 
+
 \subsubsection{Liste}
 
 Come il numerale $\underline n$ itera $n$ volte un passo a partire da una base (Osservazione~\ref{rem:iterazione}), così possiamo rappresentare altri tipi di dato induttivi scegliendo un termine per ogni costruttore.
@@ -73,9 +74,13 @@ Negli esempi che seguono usiamo i termini della Proposizione~\ref{prop:base}. I 
 \[
 \mathtt{emptylist}:=\lambda k\,\lambda x\,x,
 \qquad
-\mathtt{cons}:=\lambda a\,\lambda l\,\lambda g\,\lambda y\,((g)a)((l)g)y.
+\mathtt{cons}:=\lambda l\,\lambda e\,\lambda g\,\lambda y\,((g)e)((l)g)y.
 \]
-Una lista $[a_1,\dots,a_n]$ si ottiene applicando $\mathtt{cons}$ successivamente ad $a_n,\dots,a_1$ a partire da $\mathtt{emptylist}$ (si ha quindi $\mathtt{emptylist}=\underline 0$ e $((\mathtt{cons})\,a)\,\mathtt{emptylist}=[a]$). Per esempio,
+Si noti che $\mathtt{cons}$ riceve prima la lista $l$ e poi l'elemento $e$ da aggiungere in testa. Una lista $[a_1,\dots,a_n]$ si ottiene aggiungendo successivamente $a_n,\dots,a_1$ a partire da $\mathtt{emptylist}$ (si ha quindi $\mathtt{emptylist}=\underline 0$ e $((\mathtt{cons})\,\mathtt{emptylist})\,a\simeq_\beta[a]$). In generale
+\[
+[a_1,\dots,a_n]=\lambda f\,\lambda x\,((f)a_1)((f)a_2)\cdots((f)a_n)x.
+\]
+Per esempio,
 \[
 [a,b]=\lambda f\,\lambda x\,((f)a)((f)b)x.
 \]
@@ -104,15 +109,15 @@ e in generale $\bigl(([a_1,\dots,a_n])\,\mathrm{Step}\bigr)\,\mathrm{Base}\ \to_
 \begin{exam}[Testa e coda]
 Per la testa e la coda si itera su coppie $\langle\text{testa},\text{coda}\rangle$, ricostruendo a ogni passo la lista. Il passo è
 \[
-\mathrm{Step}_{\mathrm{HT}}:=\lambda e\,\lambda s\,\bigl\langle e,\ ((\mathtt{cons})\,(\pi_{2,1})\,s)\,(\pi_{2,2})\,s\bigr\rangle,
+\mathrm{Step}_{\mathrm{HT}}:=\lambda e\,\lambda s\,\bigl\langle e,\ ((\mathtt{cons})\,(\pi_{2,2})\,s)\,(\pi_{2,1})\,s\bigr\rangle,
 \]
-perché se $s$ è la coppia $\langle\text{testa},\text{coda}\rangle$ del resto della lista, la lista stessa è $((\mathtt{cons})\,(\pi_{2,1})\,s)\,(\pi_{2,2})\,s$, e questa sarà la coda della lista ottenuta aggiungendo $e$. Con base $\mathrm{Base}_{\mathrm{HT}}:=\langle\ast,\mathtt{emptylist}\rangle$ si ottengono
+perché se $s$ è la coppia $\langle\text{testa},\text{coda}\rangle$ del resto della lista, la lista stessa è $((\mathtt{cons})\,(\pi_{2,2})\,s)\,(\pi_{2,1})\,s$, e questa sarà la coda della lista ottenuta aggiungendo $e$. Con base $\mathrm{Base}_{\mathrm{HT}}:=\langle\ast,\mathtt{emptylist}\rangle$ si ottengono
 \[
 \mathtt{head}:=\lambda l\,(\pi_{2,1})\,((l)\,\mathrm{Step}_{\mathrm{HT}})\,\mathrm{Base}_{\mathrm{HT}},
 \qquad
 \mathtt{tail}:=\lambda l\,(\pi_{2,2})\,((l)\,\mathrm{Step}_{\mathrm{HT}})\,\mathrm{Base}_{\mathrm{HT}}.
 \]
-Questa costruzione ha però un problema: la testa della lista vuota dovrebbe essere indefinita, e la coda della lista vuota è la lista vuota. Inoltre, quando il passo viene applicato alla base $\langle\ast,\mathtt{emptylist}\rangle$, ricostruisce la lista $((\mathtt{cons})\,\ast)\,\mathtt{emptylist}$, che ha un elemento in più. Per risolvere il problema si prende come base la tripla ``flag, testa, coda'', con $\omega=(\delta)\delta$ al posto di $\ast$ (così la testa della lista vuota non è risolubile):
+Questa costruzione ha però un problema: la testa della lista vuota dovrebbe essere indefinita, e la coda della lista vuota è la lista vuota. Inoltre, quando il passo viene applicato alla base $\langle\ast,\mathtt{emptylist}\rangle$, ricostruisce la lista $((\mathtt{cons})\,\mathtt{emptylist})\,\ast$, che ha un elemento in più. Per risolvere il problema si prende come base la tripla ``flag, testa, coda'', con $\omega=(\delta)\delta$ al posto di $\ast$ (così la testa della lista vuota non è risolubile):
 \[
 \mathrm{Base}_{\mathrm{HT}}:=\langle\mathtt{true},\omega,\mathtt{emptylist}\rangle,
 \]
@@ -122,7 +127,7 @@ dove il flag vale $\mathtt{true}$ se la lista è vuota. Il passo diventa
 \]
 dove il termine
 \[
-\mathrm{Rb}(s):=\Bigl(\bigl((\mathtt{ite})\,(\pi_{3,1})\,s\bigr)\,\mathtt{emptylist}\Bigr)\,((\mathtt{cons})\,(\pi_{3,2})\,s)\,(\pi_{3,3})\,s
+\mathrm{Rb}(s):=\Bigl(\bigl((\mathtt{ite})\,(\pi_{3,1})\,s\bigr)\,\mathtt{emptylist}\Bigr)\,((\mathtt{cons})\,(\pi_{3,3})\,s)\,(\pi_{3,2})\,s
 \]
 ricostruisce la lista del resto: la lista vuota se il flag è $\mathtt{true}$, la lista ottenuta aggiungendo la testa $(\pi_{3,2})\,s$ alla coda $(\pi_{3,3})\,s$ altrimenti. Allora
 \[
@@ -591,6 +596,7 @@ X_i = (\pi_{k,i})P \;\simeq_\beta\; (\pi_{k,i})\bigl((T)P\bigr) \;\simeq_\beta\;
 
 
 % ------------------------------------------------------------
+
 \subsection{Minimalizzazione}\label{sec:minimalizzazione}
 
 \begin{defi}[Minimalizzazione]
@@ -604,17 +610,23 @@ Per $h:\mathbb N^{p+1}\rightharpoonup\mathbb N$ si pone $(\mu n\{h(\cdot,n)=0\})
 
 Vogliamo un termine $M$ che calcoli $\mu n\{h(n)=0\}$ cercando il primo zero di $h$ a partire da $0$.
 
-\begin{rema}[L'idea di $M$]
-Cerchiamo un termine $M$ tale che $(M)\,\underline n$ calcoli: se $\mathsf{test}(n)$ vale allora $\mathsf{out}(n)$, altrimenti $(M)\,\underline{n+1}$. In forma di equazione,
+\begin{rema}[L'idea della minimalizzazione]
+Per calcolare $\mu n\{h(n)=0\}$ si provano in ordine $n=0,1,2,\dots$ e ci si ferma al primo valore in cui $h$ si annulla. Vogliamo quindi un termine che, arrivato a $n$, faccia questo:
 \[
-(M)\,\underline n=\ \text{se } (\mathsf{test})\,\underline n\ \text{ allora }(\mathsf{out})\,\underline n\ \text{ altrimenti }(M)\,\underline{n+1},
+\text{se } h(n)\neq0 \text{ allora passa a } n+1,\qquad\text{altrimenti restituisci } n.
 \]
-ma $M$ compare nel proprio corpo, e questo non è consentito nella sintassi. Il trucco è lo stesso del punto fisso: si aggiunge un parametro $a$ al posto di $M$ e lo si applica a se stesso,
+Il termine deve poter richiamare se stesso, ma nel $\lambda$-calcolo un termine non può citare il proprio nome nella sua definizione. La ricorsione si ottiene allora con un punto fisso, ed è il compito del termine $\Delta$.
+\end{rema}
+
+\begin{rema}[L'idea di $\Delta$]
+Il termine $\Delta$ è il ``motore'' del ciclo e non dipende da $h$. Riceve un test $\Phi$ e un contatore $\nu$, e si comporta così:
 \[
-m:=\lambda a\,\lambda n\ \text{ se } (\mathsf{test})\,n\ \text{ allora }(\mathsf{out})\,n\ \text{ altrimenti }((a)a)\,(\mathsf{succ})\,n,
-\qquad M:=(m)m.
+((\Delta)\Phi)\,\nu\quad\text{``$=$''}\quad
+\bigl(\underbrace{((\Phi)\nu)}_{\text{test}}\,
+\underbrace{((\Delta)\Phi)(\mathtt{succ})\nu}_{\text{se vero: continua}}\bigr)
+\underbrace{\nu}_{\text{se falso: fermati}}.
 \]
-Allora $(M)\,\underline 0=((m)m)\,\underline 0$ si riduce a ``se $(\mathsf{test})\,\underline 0$ allora $(\mathsf{out})\,\underline 0$ altrimenti $((m)m)\,\underline 1$'', e così via: il termine $(m)m$ si ripresenta a ogni passo. Il lemma seguente è questa costruzione, con la scelta fatta nei termini $\Phi$ e $n$.
+Si usa il fatto che i booleani sono essi stessi dei selettori: $\mathtt{true}$ sceglie il primo argomento e $\mathtt{false}$ il secondo. Non serve quindi un costrutto ``se\dots allora\dots altrimenti''.
 \end{rema}
 
 \begin{lemm}\label{lem:delta}
@@ -629,67 +641,90 @@ Poniamo
 \[
 T:=\lambda d\,\lambda f\,\lambda v\,\bigl(((f)v)\,((d)f)(\mathtt{succ})v\bigr)v,
 \]
-e definiamo $\Delta$ come punto fisso di $T$ con la tecnica del combinatore di Curry: $\Delta:=(D)D$ con $D:=\lambda x\,(T)(x)x$. Allora
+dove la variabile $d$ tiene il posto di $\Delta$. Cerchiamo $\Delta$ come punto fisso di $T$ con la tecnica del combinatore di Curry: $\Delta:=(D)D$ con $D:=\lambda x\,(T)(x)x$. Allora
 \begin{align*}
-((\Delta)\Phi)\,\nu&=\bigl(((D)D)\Phi\bigr)n\\
-&\succ_\tau\bigl(((T)(D)D)\Phi\bigr)n\\
-&\succ_\tau\bigl((\lambda f\,\lambda v\,(((f)v)(((D)D)f)(\mathtt{succ})v)v)\,\Phi\bigr)n\\
-&\succ_\tau\bigl(\lambda v\,(((\Phi)v)(((D)D)\Phi)(\mathtt{succ})v)v\bigr)n\\
+((\Delta)\Phi)\,\nu&=\bigl(((D)D)\Phi\bigr)\nu\\
+&\succ_\tau\bigl(((T)(D)D)\Phi\bigr)\nu\\
+&\succ_\tau\bigl((\lambda f\,\lambda v\,(((f)v)(((D)D)f)(\mathtt{succ})v)v)\,\Phi\bigr)\nu\\
+&\succ_\tau\bigl(\lambda v\,(((\Phi)v)(((D)D)\Phi)(\mathtt{succ})v)v\bigr)\nu\\
 &\succ_\tau\bigl(((\Phi)\nu)(((D)D)\Phi)(\mathtt{succ})\nu\bigr)\nu,
 \end{align*}
 e l'ultimo termine è quello dell'enunciato, perché $\Delta=(D)D$. \qedhere
 \end{proof}
 
-Nel prossimo lemma si usa il fatto che la riduzione di testa di $((b)t_0)t_1$, con $b\simeq_\beta\mathtt{true}$, arriva davvero a $t_0$: l'equivalenza $\beta$ da sola non basta per mostrare che un calcolo che non termina non termina.
+Il prossimo lemma serve nel caso in cui il ciclo non termina. L'equivalenza $\simeq_\beta$ permette di dire che due termini hanno lo stesso ``valore'', ma non basta per dimostrare che un calcolo va avanti all'infinito: occorre sapere che la riduzione \emph{di testa} passa effettivamente per il ramo scelto.
 
 \begin{lemm}\label{lem:testa-booleani}
 Siano $b,t_0,t_1$ termini. Se $b\simeq_\beta\mathtt{true}$ allora $((b)t_0)t_1\succ_\tau^{*}t_0$, e se $b\simeq_\beta\mathtt{false}$ allora $((b)t_0)t_1\succ_\tau^{*}t_1$.
 \end{lemm}
 \vediprova{testa-booleani}
 
-\begin{prop}[Minimalizzazione]\label{prop:minimalizzazione}
-Sia $h:\mathbb N\rightharpoonup\mathbb N$ fortemente rappresentabile con un termine chiuso. Allora $\mu n\{h(n)=0\}$ è fortemente rappresentabile con un termine chiuso.
-\end{prop}
-\begin{proof}
-Sia $H$ un termine chiuso che rappresenta fortemente $h$ e sia
+\begin{theo}[Minimalizzazione]\label{prop:minimalizzazione}
+Sia $h:\mathbb N\rightharpoonup\mathbb N$ una funzione parziale fortemente rappresentata da un termine chiuso $H$. Allora la funzione (costante, eventualmente indefinita) $\mu n\{h(n)=0\}$ è fortemente rappresentata da un termine chiuso $M$. Esplicitamente, se $\Delta$ è il termine del Lemma~\ref{lem:delta}, si può prendere
 \[
-\Psi:=\lambda z\,(((\mathtt{iszero})z)\,\mathtt{false})\,\mathtt{true},
+M:=((\Delta)\Phi_H)\,\underline 0,
+\]
+dove
+\[
+\Phi_H:=\lambda w\,\langle\!\langle\Psi,(H)w\rangle\!\rangle,
 \qquad
-\Phi_H:=\lambda w\,\bigl((((H)w)G)\Psi\bigr)\underline 0=\lambda w\,\langle\!\langle\Psi,(H)w\rangle\!\rangle.
+\Psi:=\lambda z\,(((\mathtt{iszero})z)\,\mathtt{false})\,\mathtt{true}.
 \]
-Per la Proposizione~\ref{prop:base}(\ref{pb:iszero}), $(\Psi)\underline q\simeq_\beta\mathtt{false}$ se $q=0$ e $(\Psi)\underline q\simeq_\beta\mathtt{true}$ se $q\ne0$. Poniamo
-\[
-s_n:=(\Phi_H)\,\widetilde n,\qquad u_n:=((\Delta)\Phi_H)\,\widetilde n,
-\]
-e consideriamo il termine $M:=u_0=((\Delta)\Phi_H)\underline 0$. Mostriamo che $M$ rappresenta fortemente $\mu n\{h(n)=0\}$.
-
-\emph{Comportamento di $s_n$.} Poiché $\widetilde n\simeq_\beta\underline n$, si ha $s_n\simeq_\beta\langle\!\langle\Psi,(H)\underline n\rangle\!\rangle$. Per la rappresentazione forte di $h$:
+In altre parole:
 \begin{itemize}
-    \item se $h(n)=0$, allora $(H)\underline n\simeq_\beta\underline 0$ e, per il Lemma~\ref{lem:app-valori}(2), $s_n\simeq_\beta(\Psi)\underline 0\simeq_\beta\mathtt{false}$;
-    \item se $h(n)=q\ne0$, allora $s_n\simeq_\beta(\Psi)\underline q\simeq_\beta\mathtt{true}$;
-    \item se $h(n)$ non è definita, $(H)\underline n$ non è risolubile e, per il Lemma~\ref{lem:app-valori}(1), $s_n$ non è risolubile.
+    \item se $\mu n\{h(n)=0\}=p$, allora $M\simeq_\beta\underline p$;
+    \item se $\mu n\{h(n)=0\}$ non è definita, allora $M$ non è risolubile.
+\end{itemize}
+\end{theo}
+
+\begin{rema}[I termini che compaiono]
+\begin{itemize}
+    \item $\Psi$ è il test ``$z\neq0$'', cioè la negazione di $\mathtt{iszero}$: $(\Psi)\underline 0\simeq_\beta\mathtt{false}$ e $(\Psi)\underline q\simeq_\beta\mathtt{true}$ se $q\neq0$. La negazione serve perché $\mathtt{true}$ deve significare ``continua''.
+    \item $\Phi_H$ è la condizione del ciclo: dato $w$, calcola $h(w)$ e chiede se è diverso da $0$. La scrittura $\langle\!\langle\Psi,(H)w\rangle\!\rangle$ calcola prima il valore $(H)w$ e poi lo passa a $\Psi$; se il calcolo di $h(w)$ non termina, tutto il termine è non risolubile (Lemma~\ref{lem:app-valori}).
+    \item $\widetilde n=(\mathtt{succ})^n\underline 0$ è il contatore. È $\beta$-equivalente a $\underline n$, ma si usa questa forma perché $\Delta$ costruisce il passo successivo scrivendo $(\mathtt{succ})\nu$ senza calcolarlo: vale esattamente $(\mathtt{succ})\,\widetilde n=\widetilde{n+1}$.
+    \item $s_n:=(\Phi_H)\,\widetilde n$ è l'esito del test al passo $n$.
+    \item $u_n:=((\Delta)\Phi_H)\,\widetilde n$ è il ciclo che sta per esaminare il valore $n$. In particolare $u_0=M$.
+\end{itemize}
+\end{rema}
+
+\begin{proof}
+La dimostrazione è in tre passi: capiamo cosa vale il test $s_n$, come si passa da $u_n$ a $u_{n+1}$, e infine cosa fa $M=u_0$.
+
+\medskip
+\noindent\textbf{Passo 1: il test.} Poiché $\widetilde n\simeq_\beta\underline n$, si ha $s_n\simeq_\beta\langle\!\langle\Psi,(H)\underline n\rangle\!\rangle$. Per la rappresentazione forte di $h$ e il Lemma~\ref{lem:app-valori}:
+\begin{itemize}
+    \item se $h(n)=0$, allora $s_n\simeq_\beta(\Psi)\underline 0\simeq_\beta\mathtt{false}$ (\emph{fermati});
+    \item se $h(n)=q\neq0$, allora $s_n\simeq_\beta(\Psi)\underline q\simeq_\beta\mathtt{true}$ (\emph{continua});
+    \item se $h(n)$ non è definita, allora $(H)\underline n$ non è risolubile, e quindi neanche $s_n$ lo è.
 \end{itemize}
 
-\emph{Comportamento di $u_n$.} Per il Lemma~\ref{lem:delta}, con $\Phi:=\Phi_H$ e $\nu:=\widetilde n$, e poiché $(\mathtt{succ})\,\widetilde n=\widetilde{n+1}$,
+\medskip
+\noindent\textbf{Passo 2: un giro del ciclo.} Il Lemma~\ref{lem:delta}, con $\Phi:=\Phi_H$ e $\nu:=\widetilde n$, dà in almeno un passo di riduzione di testa
 \[
-u_n\ \succ_\tau^{*}\ \bigl((s_n)\,u_{n+1}\bigr)\,\widetilde n\qquad\text{in almeno un passo.}\tag{$*$}
+u_n\ \succ_\tau^{*}\ \bigl((s_n)\,u_{n+1}\bigr)\,\widetilde n.\tag{$*$}
 \]
-Distinguiamo tre casi.
+Di conseguenza:
+\begin{itemize}
+    \item se $s_n\simeq_\beta\mathtt{true}$, allora $u_n\simeq_\beta((\mathtt{true})\,u_{n+1})\,\widetilde n\simeq_\beta u_{n+1}$;
+    \item se $s_n\simeq_\beta\mathtt{false}$, allora $u_n\simeq_\beta((\mathtt{false})\,u_{n+1})\,\widetilde n\simeq_\beta\widetilde n\simeq_\beta\underline n$.
+\end{itemize}
+Nel secondo caso $u_{n+1}$ viene scartato, quindi non importa se il suo calcolo termina.
+
+\medskip
+\noindent\textbf{Passo 3: conclusione.} Si presentano tre casi.
 \begin{enumerate}
-    \item $h(0),\dots,h(p-1)$ sono definite e diverse da $0$, e $h(p)=0$ (cioè $\mu n\{h(n)=0\}=p$). Per $n<p$ si ha $s_n\simeq_\beta\mathtt{true}$, quindi per $(*)$
+    \item \emph{Il ciclo trova uno zero.} Sia $\mu n\{h(n)=0\}=p$. Allora $s_n\simeq_\beta\mathtt{true}$ per $n<p$ e $s_p\simeq_\beta\mathtt{false}$. Per il passo 2
     \[
-    u_n\ \simeq_\beta\ ((\mathtt{true})\,u_{n+1})\,\widetilde n\ \simeq_\beta\ u_{n+1}.
+    M=u_0\simeq_\beta u_1\simeq_\beta\dots\simeq_\beta u_p\simeq_\beta\underline p.
     \]
-    Inoltre $s_p\simeq_\beta\mathtt{false}$, quindi $u_p\simeq_\beta((\mathtt{false})\,u_{p+1})\,\widetilde p\simeq_\beta\widetilde p\simeq_\beta\underline p$. Dunque $M=u_0\simeq_\beta u_p\simeq_\beta\underline p$.
-    \item $h(0),\dots,h(m-1)$ sono definite e diverse da $0$, ma $h(m)$ non è definita. Allora, come sopra, $M=u_0\simeq_\beta u_m$, e per $(*)$ $u_m\simeq_\beta((s_m)\,u_{m+1})\,\widetilde m$. Poiché $s_m$ non è risolubile, non lo è neanche $((s_m)\,u_{m+1})\,\widetilde m$ (Proposizione~\ref{prop:risolubili}(3), due volte), e quindi $M$ non è risolubile. In questo caso $\mu n\{h(n)=0\}$ non è definita.
-    \item $h(n)$ è definita e diversa da $0$ per ogni $n$. Allora $s_n\simeq_\beta\mathtt{true}$ per ogni $n$, e per il Lemma~\ref{lem:testa-booleani} (con $b=s_n$, $t_0=u_{n+1}$ e $t_1=\widetilde n$)
+    \item \emph{Il ciclo si blocca in un test.} Siano $h(0),\dots,h(m-1)$ definite e diverse da $0$, e $h(m)$ non definita. Allora $M=u_0\simeq_\beta u_m\simeq_\beta((s_m)\,u_{m+1})\,\widetilde m$. Poiché $s_m$ non è risolubile, per la Proposizione~\ref{prop:risolubili}(3), applicata due volte, non lo è neanche $((s_m)\,u_{m+1})\,\widetilde m$. Dunque $M$ non è risolubile.
+    \item \emph{Il ciclo gira all'infinito.} Sia $h(n)$ definita e diversa da $0$ per ogni $n$. Allora $s_n\simeq_\beta\mathtt{true}$ per ogni $n$. Per il Lemma~\ref{lem:testa-booleani}, con $b=s_n$, $t_0=u_{n+1}$ e $t_1=\widetilde n$, combinato con $(*)$, si ha
     \[
-    \bigl((s_n)\,u_{n+1}\bigr)\widetilde n\ \succ_\tau^{*}\ u_{n+1}.
+    u_n\ \succ_\tau^{*}\ \bigl((s_n)\,u_{n+1}\bigr)\widetilde n\ \succ_\tau^{*}\ u_{n+1}
     \]
-    Per $(*)$, nella sequenza di riduzione di testa di $u_n$ compare $u_{n+1}$, dopo almeno un passo. Dunque la sequenza di riduzione di testa di $u_0=M$ contiene $u_1,u_2,\dots$ e non termina: per il Teorema~\ref{thm:risolubilita}, $M$ non è risolubile. Anche in questo caso $\mu n\{h(n)=0\}$ non è definita. \qedhere
+    in almeno un passo. La riduzione di testa di $M=u_0$ passa quindi per $u_1,u_2,u_3,\dots$ e non termina: per il Teorema~\ref{thm:risolubilita}, $M$ non è risolubile. \qedhere
 \end{enumerate}
 \end{proof}
-
 \begin{rema}[Minimalizzazione con parametri]
 Sia $h:\mathbb N^{p+1}\rightharpoonup\mathbb N$ fortemente rappresentata da un termine chiuso $H$ (si veda l'osservazione~\ref{rem:min-parametri}). Per ogni scelta di $q_1,\dots,q_p\in\mathbb N$ il termine $H_{q}:=(\dots((H)\underline{q_1})\dots)\underline{q_p}$ rappresenta fortemente la funzione $n\mapsto h(q_1,\dots,q_p,n)$, e la proposizione precedente dà un termine per ciascuna di esse. Questi termini si ottengono tutti dal termine chiuso
 \[
@@ -710,6 +745,7 @@ Se $\Xi$ è il termine dell'osservazione precedente (con $p=1$) costruito a part
 \end{exam}
 
 % ------------------------------------------------------------
+
 \subsection{I teoremi di $\lambda$-definibilità e di Church-Kleene}\label{sec:lambda-teoremi}
 
 Mettiamo ora insieme quanto visto.

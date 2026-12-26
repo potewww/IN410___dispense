@@ -1,9 +1,9 @@
-\begin{ex}
+\begin{ex}\label{ex:stringhe-binarie}
 Codifichiamo le stringhe binarie nel $\lambda$-calcolo. Per una stringa binaria $(b_{n-1}\dots b_0)_2$, che rappresenta un numero $x$, poniamo
 \[
 (x)_2:=\lambda x_0\lambda x_1\lambda z\,\big(\cdots(((z)x_{b_0})x_{b_1})\cdots\big)x_{b_{n-1}} .
 \]
-Siano $\mathsf{true}:=\lambda x\,\lambda y\,x$ e $\mathsf{false}:=\lambda x\,\lambda y\,y$ i booleani di Church, e sia $\langle a,b\rangle:=\lambda p\,((p)a)b$ la coppia.
+Usiamo i booleani $\mathtt{true}$ e $\mathtt{false}$, la coppia $\langle a,b\rangle$ e le proiezioni $\pi_{2,1},\pi_{2,2}$ della Proposizione~\ref{prop:base}; il bit $1$ corrisponde a $\mathtt{true}$ e il bit $0$ a $\mathtt{false}$.
 \begin{enumerate}
     \item Scrivere $(7)_2$.
     \item Sia $C:(b_{n-1}\dots b_0)\mapsto(\overline{b_{n-1}},\dots,\overline{b_0})$ la mappa che complementa la sequenza. Scrivere un $\lambda$-termine $C$ che la rappresenti e verificarlo calcolando $(C)(111)_2$.
@@ -11,11 +11,11 @@ Siano $\mathsf{true}:=\lambda x\,\lambda y\,x$ e $\mathsf{false}:=\lambda x\,\la
     \[
     A\big((b_{n-1}\dots b_0),b\big):=(b\,b_{n-1}\dots b_0).
     \]
-    Verificarlo calcolando $((A)(111)_2)\,\mathsf{true}$.
-    \item Scrivere un $\lambda$-termine $A_0^{\mathrm{LSB}}$ tale che $(A_0^{\mathrm{LSB}})(b_{n-1}\dots b_0)_2\to_\beta^*(b_{n-1}\dots b_0\,0)_2$, cioè che scriva lo zero alla fine della stringa.
+    Verificarlo calcolando $((A)(111)_2)\,\mathtt{true}$.
+    \item Scrivere un $\lambda$-termine $A_0^{\mathrm{LSB}}$ tale che $(A_0^{\mathrm{LSB}})(b_{n-1}\dots b_0)_2\to_\beta(b_{n-1}\dots b_0\,0)_2$, cioè che scriva lo zero alla fine della stringa.
     \item (Join) Scrivere un $\lambda$-termine $J$ che concateni due stringhe:
     \[
-    (J)(b_2b_1b_0)_2\,(c_2c_1c_0)_2\to_\beta^*(b_2b_1b_0c_2c_1c_0)_2 .
+    (J)(b_2b_1b_0)_2\,(c_2c_1c_0)_2\to_\beta(b_2b_1b_0c_2c_1c_0)_2 .
     \]
     Verificarlo su $(100)_2$ e $(11)_2$.
     \item (Iterazione sui bit, per definire $\mathrm{Map}$) Si vuole definire
@@ -27,7 +27,7 @@ Siano $\mathsf{true}:=\lambda x\,\lambda y\,x$ e $\mathsf{false}:=\lambda x\,\la
         \item Calcolare $(\langle u_0,v_0\rangle)\langle u_1,v_1\rangle$ e dedurne $(\langle M,v_0\rangle)\langle M,v_1\rangle$.
         \item Dato un $\lambda$-termine $F$, trovare $M$ tale che
         \[
-        (((M)M)v_1)v_0\to_\beta^*\langle M,((F)v_1)v_0\rangle \qquad\text{per ogni coppia di termini }v_0,v_1 .
+        (((M)M)v_1)v_0\to_\beta\langle M,((F)v_1)v_0\rangle \qquad\text{per ogni coppia di termini }v_0,v_1 .
         \]
         \item Calcolare, per $F:=\lambda x\lambda y\,(x)y$,
         \[
@@ -63,7 +63,7 @@ Siano $\mathsf{true}:=\lambda x\,\lambda y\,x$ e $\mathsf{false}:=\lambda x\,\la
     &\to_\beta \lambda a\lambda b\lambda w\,(((w)a)a)a=_\alpha(000)_2 .
     \end{align*}
     Il redesso $\big(\lambda x_0\lambda x_1\lambda z\,(\dots)\big)b$ è un redesso \emph{pivot}: la variabile $x_0$ non compare nel corpo, quindi la sostituzione $[b/x_0]$ non ha effetto.
-    In generale, $(C)(b_{n-1}\dots b_0)_2\to_\beta^*(\overline{b_{n-1}}\dots\overline{b_0})_2$.
+    In generale, $(C)(b_{n-1}\dots b_0)_2\to_\beta(\overline{b_{n-1}}\dots\overline{b_0})_2$.
 
    \item Per anteporre il bit $0$ (rispettivamente $1$) poniamo
     \[
@@ -74,26 +74,20 @@ Siano $\mathsf{true}:=\lambda x\,\lambda y\,x$ e $\mathsf{false}:=\lambda x\,\la
     Il termine $(((s)a)b)w$ ricostruisce la stringa di $s$ (con $a$ al posto di $x_0$, $b$ al posto di $x_1$ e $w$ al posto di $z$). L'ultimo argomento $a$ (rispettivamente $b$) aggiunge il bit più significativo $0$ (rispettivamente $1$). Ad esempio
     \[
     (A_0)(111)_2\to_\beta\lambda a\lambda b\lambda w\,\Big(\Big(\Big(\big((111)_2\big)a\Big)b\Big)w\Big)a
-    \to_\beta^{3}\lambda a\lambda b\lambda w\,((((w)b)b)b)a=_\alpha(0111)_2 .
+    \to_\beta\lambda a\lambda b\lambda w\,((((w)b)b)b)a=_\alpha(0111)_2 .
     \]
-    Per scegliere tra $A_0$ e $A_1$ usiamo i booleani di Church $\mathsf{true}:=\lambda x\lambda y\,x$ e $\mathsf{false}:=\lambda x\lambda y\,y$: infatti
+    Per scegliere tra $A_0$ e $A_1$ usiamo il condizionale $\mathtt{ite}$ (Proposizione~\ref{prop:base}(\ref{pb:conn})): per il booleano $\mathtt{true}$, cioè il bit $1$, va scelto $A_1$, e per $\mathtt{false}$ va scelto $A_0$. Definiamo allora
     \[
-    \big((\mathsf{true})A_0\big)A_1\to_\beta(\lambda y\,A_0)A_1\to_\beta A_0,
-    \qquad
-    \big((\mathsf{false})A_0\big)A_1\to_\beta^{*}A_1 .
+    A:=\lambda s\,\lambda p\,\big((((\mathtt{ite})p)A_1)A_0\big)s .
     \]
-    Definiamo allora
-    \[
-    A:=\lambda s\,\lambda p\,\big(((p)A_0)A_1\big)s
-    \qquad\Big(\text{equivalentemente } A':=\lambda s\,\lambda p\,\lambda c\,\lambda d\,\lambda e\,\Big(\big(((s)c)d\big)e\Big)\big(((p)c)d\big)\Big).
-    \]
-    Quando il secondo argomento è un booleano $P\in\{\mathsf{true},\mathsf{false}\}$, si ha infatti $((A)s)P\to_\beta^2 (((P)A_0)A_1)s$. Esempio:
+    Quando il secondo argomento è un booleano $P$, si ha $((A)s)P\to_\beta (((P)A_1)A_0)s$. Esempio:
     \begin{align*}
-    ((A)(111)_2)\,\mathsf{true}
-    &=\big((\lambda s\,\lambda p\,(((p)A_0)A_1)s)(111)_2\big)\mathsf{true}\\
-    &\to_\beta^{2}\big(((\mathsf{true})A_0)A_1\big)(111)_2\\
-    &\to_\beta^{2}(A_0)(111)_2\\
-    &\to_\beta^{4}\lambda a\lambda b\lambda w\,((((w)b)b)b)a=_\alpha(0111)_2 .
+    ((A)(111)_2)\,\mathtt{true}
+    &=\big((\lambda s\,\lambda p\,((((\mathtt{ite})p)A_1)A_0)s)(111)_2\big)\mathtt{true}\\
+    &\to_\beta\big((((\mathtt{ite})\,\mathtt{true})A_1)A_0\big)(111)_2\\
+    &\to_\beta(((\mathtt{true})A_1)A_0)(111)_2\\
+    &\to_\beta(A_1)(111)_2\\
+    &\to_\beta\lambda a\lambda b\lambda w\,((((w)b)b)b)b=_\alpha(1111)_2 .
     \end{align*}
 
     \item Per scrivere lo zero in fondo (bit meno significativo) occorre sostituire $z$ con $(z)x_0$ \emph{prima} di leggere i bit già presenti. Poniamo
@@ -112,12 +106,12 @@ Siano $\mathsf{true}:=\lambda x\,\lambda y\,x$ e $\mathsf{false}:=\lambda x\,\la
     Il termine $(((s_2)\alpha)\beta)\gamma$ scrive i bit di $s_2$, che sono i meno significativi. Il risultato è poi passato come $z$ a $s_1$, che aggiunge i propri bit in cima. Verifichiamo su $s_1=(100)_2=\lambda x_0\lambda x_1\lambda z\,(((z)x_0)x_0)x_1$ e $s_2=(11)_2=\lambda x_0\lambda x_1\lambda z\,((z)x_1)x_1$:
     \begin{align*}
     (J)\,s_1\,s_2
-    &\to_\beta^{2}\lambda\alpha\lambda\beta\lambda\gamma\,\big(((s_1)\alpha)\beta\big)\big((((s_2)\alpha)\beta)\gamma\big)\\
-    &\to_\beta^{3}\lambda\alpha\lambda\beta\lambda\gamma\,\big(((s_1)\alpha)\beta\big)\big(((\gamma)\beta)\beta\big)\\
-    &\to_\beta^{2}\lambda\alpha\lambda\beta\lambda\gamma\,\big(\lambda z\,(((z)\alpha)\alpha)\beta\big)\big(((\gamma)\beta)\beta\big)\\
+    &\to_\beta\lambda\alpha\lambda\beta\lambda\gamma\,\big(((s_1)\alpha)\beta\big)\big((((s_2)\alpha)\beta)\gamma\big)\\
+    &\to_\beta\lambda\alpha\lambda\beta\lambda\gamma\,\big(((s_1)\alpha)\beta\big)\big(((\gamma)\beta)\beta\big)\\
+    &\to_\beta\lambda\alpha\lambda\beta\lambda\gamma\,\big(\lambda z\,(((z)\alpha)\alpha)\beta\big)\big(((\gamma)\beta)\beta\big)\\
     &\to_\beta\lambda\alpha\lambda\beta\lambda\gamma\,\big(((((\gamma)\beta)\beta)\alpha)\alpha\big)\beta=_\alpha(10011)_2 .
     \end{align*}
-    Lo stesso ragionamento, per induzione sulla lunghezza di $s_2$, dà $(J)(\sigma)_2(\tau)_2\to_\beta^*(\sigma\tau)_2$ per ogni coppia di stringhe $\sigma,\tau$.
+    Lo stesso ragionamento, per induzione sulla lunghezza di $s_2$, dà $(J)(\sigma)_2(\tau)_2\to_\beta(\sigma\tau)_2$ per ogni coppia di stringhe $\sigma,\tau$.
 
     \item
     \begin{enumerate}
@@ -126,33 +120,33 @@ Siano $\mathsf{true}:=\lambda x\,\lambda y\,x$ e $\mathsf{false}:=\lambda x\,\la
         (\langle u_0,v_0\rangle)\langle u_1,v_1\rangle
         =\big(\lambda p\,((p)u_0)v_0\big)\langle u_1,v_1\rangle
         \to_\beta\big((\langle u_1,v_1\rangle)u_0\big)v_0
-        \to_\beta^{*}(((u_0)u_1)v_1)v_0 .
+        \to_\beta(((u_0)u_1)v_1)v_0 .
         \]
         In particolare, scegliendo $u_0=u_1=M$ (e $v_0$, $v_1$ qualsiasi) si ottiene
         \[
-        (\langle M,v_0\rangle)\langle M,v_1\rangle\to_\beta^{*}(((M)M)v_1)v_0 .
+        (\langle M,v_0\rangle)\langle M,v_1\rangle\to_\beta(((M)M)v_1)v_0 .
         \]
-        Si ricorda inoltre che $(\langle a,b\rangle)\,\mathsf{true}\to_\beta^{*}a$ e $(\langle a,b\rangle)\,\mathsf{false}\to_\beta^{*}b$.
+        Si ricorda inoltre che $(\pi_{2,1})\langle a,b\rangle\to_\beta a$ e $(\pi_{2,2})\langle a,b\rangle\to_\beta b$.
 
-        \item Cerchiamo $M$ tale che $(((M)M)v_1)v_0\to_\beta^*\langle M,((F)v_1)v_0\rangle$. Basta che $M$ abbia la forma
+        \item Cerchiamo $M$ tale che $(((M)M)v_1)v_0\to_\beta\langle M,((F)v_1)v_0\rangle$. Basta che $M$ abbia la forma
         \[
         M:=\lambda m\,\lambda x_1\,\lambda x_0\,\langle m,((F)x_1)x_0\rangle
         =\lambda m\,\lambda x_1\,\lambda x_0\,\lambda p\,((p)m)\big(((F)x_1)x_0\big).
         \]
-        Infatti $(((M)M)v_1)v_0\to_\beta^{3}\langle M,((F)v_1)v_0\rangle$. Dunque
+        Infatti $(((M)M)v_1)v_0\to_\beta\langle M,((F)v_1)v_0\rangle$. Dunque
         \[
-        (\langle M,v_0\rangle)\langle M,v_1\rangle\to_\beta^{*}\langle M,((F)v_1)v_0\rangle ,
+        (\langle M,v_0\rangle)\langle M,v_1\rangle\to_\beta\langle M,((F)v_1)v_0\rangle ,
         \]
         cioè $M$ ``passa attraverso'' la coppia e la seconda componente viene aggiornata da $F$.
 
-        \item Per $F:=\lambda x\lambda y\,(x)y$ si ha $((F)v_1)v_0\to_\beta^*(v_1)v_0$. Il termine $(0011)_2$ è $\lambda x_0\lambda x_1\lambda z\,((((z)x_1)x_1)x_0)x_0$, quindi
+        \item Per $F:=\lambda x\lambda y\,(x)y$ si ha $((F)v_1)v_0\to_\beta(v_1)v_0$. Il termine $(0011)_2$ è $\lambda x_0\lambda x_1\lambda z\,((((z)x_1)x_1)x_0)x_0$, quindi
         \begin{align*}
         &\big(\big((0011)_2\,\langle M,s_0\rangle\big)\langle M,s_1\rangle\big)\langle M,\mathrm{Base}\rangle\\
-        &\to_\beta^{*}\Big(\Big(\Big((\langle M,\mathrm{Base}\rangle)\langle M,s_1\rangle\Big)\langle M,s_1\rangle\Big)\langle M,s_0\rangle\Big)\langle M,s_0\rangle\\
-        &\to_\beta^{*}\Big(\Big((\langle M,(s_1)\mathrm{Base}\rangle)\langle M,s_1\rangle\Big)\langle M,s_0\rangle\Big)\langle M,s_0\rangle\\
-        &\to_\beta^{*}\Big((\langle M,(s_1)(s_1)\mathrm{Base}\rangle)\langle M,s_0\rangle\Big)\langle M,s_0\rangle\\
-        &\to_\beta^{*}(\langle M,(s_0)(s_1)(s_1)\mathrm{Base}\rangle)\langle M,s_0\rangle\\
-        &\to_\beta^{*}\langle M,(s_0)(s_0)(s_1)(s_1)\mathrm{Base}\rangle .
+        &\to_\beta\Big(\Big(\Big((\langle M,\mathrm{Base}\rangle)\langle M,s_1\rangle\Big)\langle M,s_1\rangle\Big)\langle M,s_0\rangle\Big)\langle M,s_0\rangle\\
+        &\to_\beta\Big(\Big((\langle M,(s_1)\mathrm{Base}\rangle)\langle M,s_1\rangle\Big)\langle M,s_0\rangle\Big)\langle M,s_0\rangle\\
+        &\to_\beta\Big((\langle M,(s_1)(s_1)\mathrm{Base}\rangle)\langle M,s_0\rangle\Big)\langle M,s_0\rangle\\
+        &\to_\beta(\langle M,(s_0)(s_1)(s_1)\mathrm{Base}\rangle)\langle M,s_0\rangle\\
+        &\to_\beta\langle M,(s_0)(s_0)(s_1)(s_1)\mathrm{Base}\rangle .
         \end{align*}
         In generale, per ogni stringa $(b_{n-1}\dots b_0)_2$ la seconda componente del risultato è $(s_{b_{n-1}})\cdots(s_{b_0})\mathrm{Base}$ (induzione su $n$, usando (b)).
     \end{enumerate}
@@ -163,43 +157,40 @@ Siano $\mathsf{true}:=\lambda x\,\lambda y\,x$ e $\mathsf{false}:=\lambda x\,\la
     \qquad
     \mathrm{Base}:=\lambda x_0\lambda x_1\lambda z\,(z)x_0=(0)_2 ,
     \]
-    cioè $(\mathrm{Step})\,(\sigma)_2\to_\beta^*(\sigma\,\overline{\sigma})_2$ per i punti (2) e (5). Poiché $(\underline{n})\,\mathrm{Step}\,\mathrm{Base}\to_\beta^*\mathrm{Step}^{\,n}(\mathrm{Base})$, per induzione su $n$:
+    cioè $(\mathrm{Step})\,(\sigma)_2\to_\beta(\sigma\,\overline{\sigma})_2$ per i punti (2) e (5). Poiché $((\underline{n})\,\mathrm{Step})\,\mathrm{Base}\to_\beta(\mathrm{Step})^{n}\,\mathrm{Base}$ (Osservazione~\ref{rem:iterazione}), per induzione su $n$:
     \begin{itemize}
         \item $n=0$: $\mathrm{Base}=(0)_2=(t_0)_2$;
-        \item $n\to n+1$: $\mathrm{Step}\,(t_n)_2\to_\beta^*(t_n\,\overline{t_n})_2=(t_{n+1})_2$.
+        \item $n\to n+1$: $\mathrm{Step}\,(t_n)_2\to_\beta(t_n\,\overline{t_n})_2=(t_{n+1})_2$.
     \end{itemize}
     Dunque il termine cercato è
     \[
     \lambda n\,\big((n)\,\mathrm{Step}\big)\mathrm{Base},
     \]
-    e, ad esempio, $\big(\lambda n\,((n)\,\mathrm{Step})\mathrm{Base}\big)\underline{10}\to_\beta^*(t_{10})_2$.
+    e, ad esempio, $\big(\lambda n\,((n)\,\mathrm{Step})\mathrm{Base}\big)\underline{10}\to_\beta(t_{10})_2$.
 \end{enumerate}
 \end{sol}
 
 \newpage 
 
 \begin{ex}\label{ex:church-arit}
-Una coppia $\langle a,b\rangle$ è codificata dal termine
-$\langle a,b\rangle:=\lambda p((p)a)b$, mentre il numerale di Church $\underline{n}$ è
-$\underline{n}:=\lambda f\lambda z(f)^n z$, dove, per ogni coppia di termini $u,T$,
-$(u)^nT$ è definito per ricorsione su $n$ ponendo
-$(u)^0T:=T$ e $(u)^{n+1}T:=(u)(u)^nT$.
-Trovare dei $\lambda$-termini che rappresentino:
+Una coppia è codificata dal termine $\langle a,b\rangle:=\lambda p\,((p)a)b$, mentre il numerale di Church è $\underline{n}:=\lambda f\,\lambda z\,(f)^n z$. Giustificare le scritture della Proposizione~\ref{prop:base} trovando dei $\lambda$-termini che rappresentino:
+\ 
 \begin{enumerate}
-\item il successore $\mathtt{succ}$, cioè tale che $(\mathtt{succ})\,\underline{n}\twoheadrightarrow_\beta\underline{n+1}$;
-\item le proiezioni sulla prima e sulla seconda componente di una coppia, $\mathtt{True}$ e $\mathtt{False}$;
-\item il predecessore $\mathtt{pred}$, cioè tale che $(\mathtt{pred})\,\underline{n}\twoheadrightarrow_\beta\underline{n-1}$ per $n\geq1$ e $(\mathtt{pred})\,\underline{0}\twoheadrightarrow_\beta\underline{0}$;
-\item la funzione potenza, cioè tale che $(\underline{n})\,\underline{m}\twoheadrightarrow_\beta\underline{m^n}$;
-\item la funzione esponenziale $\mathtt{exp}$, cioè tale che $(\mathtt{exp})\,\underline{n}\twoheadrightarrow_\beta\underline{2^n}$;
-\item come si comportano $\mathtt{False}$ e $\mathtt{True}$ applicati a un termine $M$ qualsiasi, cioè mostrare che $(\mathtt{False})\,M\twoheadrightarrow_\beta\mathtt{Id}$ e $(\mathtt{True})\,M\twoheadrightarrow_\beta C_M$, dove $\mathtt{Id}:=\lambda y\,y$ e $C_M:=\lambda y\,M$;
-\item il test di uguaglianza a zero $\mathtt{iszero}$, cioè tale che $(\mathtt{iszero})\,\underline{0}\twoheadrightarrow_\beta\mathtt{True}$ e $(\mathtt{iszero})\,\underline{n}\twoheadrightarrow_\beta\mathtt{False}$ per $n\neq0$;
-\item il prodotto per $2$, cioè un termine $\mathtt{M}_2$ tale che $(\mathtt{M}_2)\,\underline{k}\twoheadrightarrow_\beta\underline{2k}$;
-\item il prodotto di due interi presi in input come coppia, cioè un termine $\mathtt{mult}$ tale che $(\mathtt{mult})\,\langle\underline{a},\underline{b}\rangle\twoheadrightarrow_\beta\underline{ab}$.
+\item il successore $\mathtt{succ}$, cioè tale che $(\mathtt{succ})\,\underline{n}\to_\beta\underline{n+1}$;
+\item le proiezioni $\pi_{2,1}$ e $\pi_{2,2}$ sulla prima e sulla seconda componente di una coppia;
+\item il predecessore $\mathtt{pred}$, cioè tale che $(\mathtt{pred})\,\underline{n}\to_\beta\underline{n-1}$ per $n\geq1$ e $(\mathtt{pred})\,\underline{0}\to_\beta\underline{0}$;
+\item la funzione potenza, cioè tale che $(\underline{n})\,\underline{m}\to_\beta\underline{m^n}$ per $n\geq1$;
+\item la funzione esponenziale $\mathtt{exp}$, cioè tale che $(\mathtt{exp})\,\underline{n}\simeq_\beta\underline{2^n}$;
+\item come si comportano $\mathtt{false}$ e $\mathtt{true}$ applicati a un termine $M$ qualsiasi, cioè mostrare che $(\mathtt{false})\,M\to_\beta\mathtt{Id}$ e $(\mathtt{true})\,M\to_\beta C_M$, dove $\mathtt{Id}:=\lambda y\,y$ e $C_M:=\lambda y\,M$, con $y$ non libera in $M$;
+\item il test di uguaglianza a zero $\mathtt{iszero}$, cioè tale che $(\mathtt{iszero})\,\underline{0}\to_\beta\mathtt{true}$ e $(\mathtt{iszero})\,\underline{n}\to_\beta\mathtt{false}$ per $n\neq0$;
+\item il prodotto per $2$, cioè un termine $\mathtt{M}_2$ tale che $(\mathtt{M}_2)\,\underline{k}\to_\beta\underline{2k}$;
+\item il prodotto $\mathtt{mult}$, cioè tale che $((\mathtt{mult})\,\underline{a})\,\underline{b}\simeq_\beta\underline{ab}$, e la sua versione $\mathtt{mult}^{*}$ che prende in ingresso la coppia $\langle\underline a,\underline b\rangle$.
 \end{enumerate}
 \end{ex}
 
 \begin{sol}
 Useremo che $(u)^i(u)^jT=(u)^{i+j}T$ per ogni $u,T$ e $i,j$ (per induzione su $i$); in particolare $(u)^{k+1}T=(u)^k(u)T$.
+\ 
 \begin{enumerate}
 \item\label{sol:church-succ} Poniamo
 \[
@@ -218,18 +209,17 @@ Infatti, per ogni $n\geq0$,
 
 \item\label{sol:church-proiez} Poniamo
 \[
-\mathtt{True}:=\lambda x\lambda y\,x,\qquad
-\mathtt{False}:=\lambda x\lambda y\,y
+\pi_{2,1}:=\lambda t\,(t)\,\mathtt P_{2,1},\qquad\pi_{2,2}:=\lambda t\,(t)\,\mathtt P_{2,2},
 \]
-Rappresentano le proiezioni sulla prima e sulla seconda componente. Infatti, per ogni $a,b$,
+dove $\mathtt P_{2,1}=\lambda x\,\lambda y\,x$ e $\mathtt P_{2,2}=\lambda x\,\lambda y\,y$. Infatti, per ogni $a,b$,
 \begin{align*}
-(\langle a,b\rangle)\,\mathtt{True}
-&=(\lambda p((p)a)b)\,\lambda x\lambda y\,x\\
-&\to_\beta((\lambda x\lambda y\,x)a)b\\
+(\pi_{2,1})\,\langle a,b\rangle
+&\to_\beta(\lambda p\,((p)a)b)\,\mathtt P_{2,1}\\
+&\to_\beta((\lambda x\,\lambda y\,x)a)b\\
 &\to_\beta(\lambda y\,a)b\\
 &\to_\beta a
 \end{align*}
-e in modo analogo $(\langle a,b\rangle)\,\mathtt{False}\twoheadrightarrow_\beta b$.
+e in modo analogo $(\pi_{2,2})\,\langle a,b\rangle\to_\beta b$.
 
 \item\label{sol:church-pred} Partiamo dalla coppia $\langle0,0\rangle$ e vogliamo costruire le coppie
 $\langle1,0\rangle$, poi $\langle2,1\rangle$, poi $\langle3,2\rangle$ e così via,
@@ -237,57 +227,56 @@ con la strategia
 \[
 \langle i,j\rangle\mapsto\langle i+1,i\rangle
 \]
-Cerchiamo $\phi\in\Lambda$ tale che
+Cerchiamo $\varphi\in\Lambda$ tale che
 \[
-(\phi)\,\langle a,b\rangle=\langle a+1,a\rangle=\lambda p((p)\underline{a+1})\underline{a}
+(\varphi)\,\langle\underline a,\underline b\rangle\to_\beta\langle\underline{a+1},\underline a\rangle .
 \]
-Poniamo
+Poniamo, come nella Proposizione~\ref{prop:base}(\ref{pb:pred}),
 \[
-\phi:=\lambda s\lambda q((q)(\mathtt{succ})(s)\mathtt{True})(s)\mathtt{True}
+\varphi:=\lambda s\,\bigl\langle(\mathtt{succ})(\pi_{2,1})s,\ (\pi_{2,1})s\bigr\rangle .
 \]
 Allora vale
 \begin{align*}
-(\phi)\,\langle a,b\rangle
-&=(\lambda s\lambda q((q)(\mathtt{succ})(s)\mathtt{True})(s)\mathtt{True})\,\langle a,b\rangle\\
-&\to_\beta\lambda q((q)(\mathtt{succ})(\langle a,b\rangle)\mathtt{True})(\langle a,b\rangle)\mathtt{True}\\
-&\to_\beta\lambda q((q)(\mathtt{succ})\underline{a})\underline{a}\\
-&\to_\beta\lambda q((q)\underline{a+1})\underline{a}=\langle a+1,a\rangle
+(\varphi)\,\langle\underline a,\underline b\rangle
+&\to_\beta\bigl\langle(\mathtt{succ})(\pi_{2,1})\langle\underline a,\underline b\rangle,\ (\pi_{2,1})\langle\underline a,\underline b\rangle\bigr\rangle\\
+&\to_\beta\langle(\mathtt{succ})\,\underline a,\ \underline a\rangle\\
+&\to_\beta\langle\underline{a+1},\underline a\rangle
 \end{align*}
 Osserviamo anche che
 \[
-(\underline{n})\,\phi=(\lambda f\lambda z(f)^nz)\,\phi\to_\beta\lambda z(\phi)^nz
+(\underline{n})\,\varphi=(\lambda f\lambda z(f)^nz)\,\varphi\to_\beta\lambda z(\varphi)^nz
 \]
 e che quindi
 \begin{align*}
-((\underline{n})\,\phi)\,\langle a,b\rangle
-&=((\lambda f\lambda z(f)^nz)\,\phi)\,\langle a,b\rangle\\
-&\to_\beta(\lambda z(\phi)^nz)\,\langle a,b\rangle\\
-&\to_\beta(\phi)^n\langle a,b\rangle\\
-&\to_\beta(\phi)^{n-1}\langle a+1,a\rangle\\
+((\underline{n})\,\varphi)\,\langle a,b\rangle
+&=((\lambda f\lambda z(f)^nz)\,\varphi)\,\langle a,b\rangle\\
+&\to_\beta(\lambda z(\varphi)^nz)\,\langle a,b\rangle\\
+&\to_\beta(\varphi)^n\langle a,b\rangle\\
+&\to_\beta(\varphi)^{n-1}\langle a+1,a\rangle\\
 &\to_\beta\langle a+n,a+n-1\rangle\qquad(n\geq1)
 \end{align*}
 Quindi
 \[
-((\underline{n})\,\phi)\,\langle0,0\rangle\twoheadrightarrow_\beta\langle n,n-1\rangle
+((\underline{n})\,\varphi)\,\langle0,0\rangle\to_\beta\langle n,n-1\rangle
 \]
 Di conseguenza
 \[
-(((\underline{n})\,\phi)\,\langle0,0\rangle)\,\mathtt{False}\twoheadrightarrow_\beta\underline{n-1}
+(\pi_{2,2})((\underline{n})\,\varphi)\,\langle0,0\rangle\to_\beta\underline{n-1}
 \]
 e quindi poniamo
 \[
-\mathtt{pred}:=\lambda n(((n)\phi)\langle0,0\rangle)\mathtt{False}
+\mathtt{pred}:=\lambda n\,(\pi_{2,2})((n)\,\varphi)\,\langle\underline 0,\underline 0\rangle
 \]
-È tale che $(\mathtt{pred})\,\underline{n}\twoheadrightarrow_\beta\underline{n-1}$ se $n\geq1$. Altrimenti
+È tale che $(\mathtt{pred})\,\underline{n}\to_\beta\underline{n-1}$ se $n\geq1$. Altrimenti
 \begin{align*}
 (\mathtt{pred})\,\underline{0}
-&=(((\underline{0})\,\phi)\,\langle0,0\rangle)\,\mathtt{False}\\
-&\to_\beta((\lambda z\,z)\,\langle0,0\rangle)\,\mathtt{False}\\
-&\to_\beta(\langle0,0\rangle)\,\mathtt{False}\\
+&\to_\beta(\pi_{2,2})((\underline{0})\,\varphi)\,\langle0,0\rangle\\
+&\to_\beta(\pi_{2,2})(\lambda z\,z)\,\langle0,0\rangle\\
+&\to_\beta(\pi_{2,2})\,\langle0,0\rangle\\
 &\to_\beta\underline{0}
 \end{align*}
 
-\item\label{sol:church-pow} Vale che $(\underline{n})\,\underline{m}=\underline{m^n}$ (a meno di $\twoheadrightarrow_\beta$, per $n\geq1$). Infatti, posto $\underline{m}=\lambda g\lambda y(g)^my$, si ha
+\item\label{sol:church-pow} Vale che $(\underline{n})\,\underline{m}=\underline{m^n}$ (a meno di $\to_\beta$, per $n\geq1$). Infatti, posto $\underline{m}=\lambda g\lambda y(g)^my$, si ha
 \begin{align*}
 (\lambda f\lambda x(f)^nx)\,\underline{m}
 &\to_\beta\lambda x(\underline{m})^nx\\
@@ -298,64 +287,66 @@ e quindi poniamo
 \end{align*}
 Ogni applicazione di $\underline{m}$ eleva a $m$ l'esponente di $x$. Precisamente, per ogni $k\geq1$,
 \[
-(\underline{m})^kx\twoheadrightarrow_\beta\lambda y(x)^{m^k}y
+(\underline{m})^kx\to_\beta\lambda y(x)^{m^k}y
 \]
 Per $k=1$ è il primo passaggio sopra, $(\underline{m})\,x\to_\beta\lambda y(x)^my$. Se è vero per $k$, posto $u:=\lambda y'(x)^{m^k}y'$ si ha
 \begin{align*}
 (\underline{m})^{k+1}x
 &=(\underline{m})(\underline{m})^kx\\
-&\twoheadrightarrow_\beta(\underline{m})\,u\\
+&\to_\beta(\underline{m})\,u\\
 &=(\lambda g\lambda y(g)^my)\,u\\
 &\to_\beta\lambda y(u)^my\\
-&\twoheadrightarrow_\beta\lambda y(x)^{m^k\cdot m}y=\lambda y(x)^{m^{k+1}}y
+&\to_\beta\lambda y(x)^{m^k\cdot m}y=\lambda y(x)^{m^{k+1}}y
 \end{align*}
-perché $(u)\,t\to_\beta(x)^{m^k}t$ per ogni $t$, e quindi, per induzione su $m$, $(u)^my\twoheadrightarrow_\beta(x)^{m^k\cdot m}y$. Per $k=n$ otteniamo
+perché $(u)\,t\to_\beta(x)^{m^k}t$ per ogni $t$, e quindi, per induzione su $m$, $(u)^my\to_\beta(x)^{m^k\cdot m}y$. Per $k=n$ otteniamo
 \[
-(\underline{n})\,\underline{m}\twoheadrightarrow_\beta\lambda x\lambda y(x)^{m^n}y=\underline{m^n}
+(\underline{n})\,\underline{m}\to_\beta\lambda x\lambda y(x)^{m^n}y=\underline{m^n}
 \]
 (Per $n=0$ si ottiene $\lambda x\,x$, che è $\eta$-equivalente a $\underline{1}$ ma non $\beta$-equivalente.)
 
-\item\label{sol:church-exp} Cerchiamo $\mathtt{exp}$ tale che $(\mathtt{exp})\,\underline{n}\twoheadrightarrow_\beta\underline{2^n}$. Quindi
+\item\label{sol:church-exp} Come nella Proposizione~\ref{prop:base}(\ref{pb:exp}), iteriamo $n$ volte la moltiplicazione per $2$ a partire da $\underline 1$:
 \[
-\mathtt{exp}=\lambda s(s)\underline{2}
+\mathtt{exp}:=\lambda n\,((n)(\mathtt{mult})\,\underline 2)\,\underline 1 ,
 \]
-Abbiamo
-\begin{align*}
-(\mathtt{exp})\,\underline{n}
-&=(\lambda s(s)\underline{2})\,\underline{n}\\
-&\to_\beta(\underline{n})\,\underline{2}\\
-&\to_\beta\underline{2^n}
-\end{align*}
+dove $\mathtt{mult}$ è il termine del punto~\ref{sol:church-mult}. Posto $T:=(\mathtt{mult})\,\underline 2$, per tale punto si ha $(T)\,\underline k\simeq_\beta\underline{2k}$, e
+\[
+(\mathtt{exp})\,\underline{n}\to_\beta((\underline n)\,T)\,\underline 1\to_\beta(T)^n\,\underline 1 .
+\]
+Per induzione su $n$ si ha $(T)^n\,\underline 1\simeq_\beta\underline{2^n}$: per $n=0$ è $\underline 1$, e
+\[
+(T)^{n+1}\,\underline 1=(T)(T)^n\,\underline 1\simeq_\beta(T)\,\underline{2^n}\simeq_\beta\underline{2^{n+1}} .
+\]
+Osserviamo che per $n\ge1$ si ha anche $(\underline n)\,\underline 2\to_\beta\underline{2^n}$ (punto~\ref{sol:church-pow}), ma $\lambda s\,(s)\,\underline 2$ non va bene per $n=0$.
 
 \item\label{sol:church-falsetrue} Per ogni termine $M$,
 \[
-(\mathtt{False})\,M=(\lambda x\lambda y\,y)\,M\to_\beta\lambda y\,y=\mathtt{Id}
+(\mathtt{false})\,M=(\lambda x\lambda y\,y)\,M\to_\beta\lambda y\,y=\mathtt{Id}
 \]
 \[
-(\mathtt{True})\,M=(\lambda x\lambda y\,x)\,M\to_\beta\lambda y\,M=C_M
+(\mathtt{true})\,M=(\lambda x\lambda y\,x)\,M\to_\beta\lambda y\,M=C_M
 \]
 
 \item\label{sol:church-iszero} Poniamo
 \[
-\mathtt{iszero}:=\lambda n((n)\lambda x\,\mathtt{False})\mathtt{True}
+\mathtt{iszero}:=\lambda n((n)\lambda x\,\mathtt{false})\mathtt{true}
 \]
 Allora, ricordando che $\underline{n}=\lambda f\lambda z(f)^nz$,
 \begin{align*}
 (\mathtt{iszero})\,\underline{n}
-&\to_\beta((\underline{n})\lambda x\,\mathtt{False})\mathtt{True}\\
-&\to_\beta(\lambda z(\lambda x\,\mathtt{False})^nz)\,\mathtt{True}\\
-&\to_\beta(\lambda x\,\mathtt{False})^n\mathtt{True}
+&\to_\beta((\underline{n})\lambda x\,\mathtt{false})\mathtt{true}\\
+&\to_\beta(\lambda z(\lambda x\,\mathtt{false})^nz)\,\mathtt{true}\\
+&\to_\beta(\lambda x\,\mathtt{false})^n\mathtt{true}
 \end{align*}
-Se $n=0$ si ottiene $\mathtt{True}$. Se $n\neq0$,
+Se $n=0$ si ottiene $\mathtt{true}$. Se $n\neq0$,
 \begin{align*}
-(\lambda x\,\mathtt{False})^n\mathtt{True}
-&\to_\beta(\lambda x\,\mathtt{False})^{n-1}\mathtt{False}\\
-&\twoheadrightarrow_\beta\mathtt{False}
+(\lambda x\,\mathtt{false})^n\mathtt{true}
+&\to_\beta(\lambda x\,\mathtt{false})^{n-1}\mathtt{false}\\
+&\to_\beta\mathtt{false}
 \end{align*}
-perché $(\lambda x\,\mathtt{False})\,t\to_\beta\mathtt{False}$ per ogni $t$.
+perché $(\lambda x\,\mathtt{false})\,t\to_\beta\mathtt{false}$ per ogni $t$.
 
 \item\label{sol:church-m2} Sia $\underline{k}=\lambda f\lambda z(f)^kz$; allora $\underline{2k}=\lambda f\lambda z(f)^k(f)^kz$.
-Cerchiamo $\mathtt{M}_2$ tale che $(\mathtt{M}_2)\,\underline{k}\twoheadrightarrow_\beta\underline{2k}$.
+Cerchiamo $\mathtt{M}_2$ tale che $(\mathtt{M}_2)\,\underline{k}\to_\beta\underline{2k}$.
 Se
 \[
 \mathtt{M}_2:=\lambda s\lambda g(s)\lambda a(g)(g)a
@@ -369,58 +360,60 @@ allora
 &\to_\beta\lambda g\lambda z(\lambda a(g)(g)a)z\\
 &\to_\beta\lambda g\lambda z(g)(g)z
 \end{align*}
-Nel caso generale, posto $h:=\lambda a(g)(g)a$, si ha $(h)^kz\twoheadrightarrow_\beta(g)^{2k}z=(g)^k(g)^kz$ (per induzione su $k$, perché $(h)\,t\to_\beta(g)(g)t$), e quindi
+Nel caso generale, posto $h:=\lambda a(g)(g)a$, si ha $(h)^kz\to_\beta(g)^{2k}z=(g)^k(g)^kz$ (per induzione su $k$, perché $(h)\,t\to_\beta(g)(g)t$), e quindi
 \begin{align*}
 (\mathtt{M}_2)\,\underline{k}
 &\to_\beta\lambda g(\underline{k})\,h\\
 &\to_\beta\lambda g\lambda z(h)^kz\\
-&\twoheadrightarrow_\beta\lambda g\lambda z(g)^k(g)^kz=\underline{2k}
+&\to_\beta\lambda g\lambda z(g)^k(g)^kz=\underline{2k}
 \end{align*}
 
-\item\label{sol:church-mult} Usiamo le proiezioni del punto 2 per estrarre i due fattori dalla coppia e componiamo i numerali: poniamo
+\item\label{sol:church-mult} Componiamo i due numerali: poniamo, come nella Proposizione~\ref{prop:base}(\ref{pb:mult}),
 \[
-\mathtt{mult}:=\lambda p\lambda f((p)\mathtt{True})((p)\mathtt{False})f
+\mathtt{mult}:=\lambda m\,\lambda n\,\lambda g\,(m)(n)g.
 \]
 Allora
-\begin{align*}
-(\mathtt{mult})\,\langle\underline{a},\underline{b}\rangle
-&\to_\beta\lambda f((\langle\underline{a},\underline{b}\rangle)\mathtt{True})((\langle\underline{a},\underline{b}\rangle)\mathtt{False})f\\
-&\twoheadrightarrow_\beta\lambda f(\underline{a})(\underline{b})f
-\end{align*}
+\[
+((\mathtt{mult})\,\underline a)\,\underline b\to_\beta\lambda g\,(\underline{a})(\underline{b})g .
+\]
 Ora
 \[
-(\underline{b})\,f=(\lambda g\lambda z'(g)^bz')\,f\to_\beta\lambda z'(f)^bz'=:t
+(\underline{b})\,g=(\lambda f\,\lambda z'\,(f)^bz')\,g\to_\beta\lambda z'\,(g)^bz'=:t
 \]
 e quindi
 \[
-\lambda f(\underline{a})(\underline{b})f
-\twoheadrightarrow_\beta\lambda f(\underline{a})\,t
-=\lambda f(\lambda g\lambda z(g)^az)\,t
-\to_\beta\lambda f\lambda z(t)^az
+\lambda g\,(\underline{a})(\underline{b})g
+\to_\beta\lambda g\,(\underline{a})\,t
+=\lambda g\,(\lambda f\,\lambda z\,(f)^az)\,t
+\to_\beta\lambda g\,\lambda z\,(t)^az .
 \]
 Mostriamo per induzione su $k$ che
 \[
-(t)^kz\twoheadrightarrow_\beta(f)^{bk}z
+(t)^kz\to_\beta(g)^{bk}z .
 \]
 Per $k=0$ è un'uguaglianza. Se è vero per $k$, allora
 \begin{align*}
 (t)^{k+1}z
 &=(t)(t)^kz\\
-&\twoheadrightarrow_\beta(t)(f)^{bk}z\\
-&=(\lambda z'(f)^bz')(f)^{bk}z\\
-&\to_\beta(f)^b(f)^{bk}z=(f)^{b+bk}z=(f)^{b(k+1)}z
+&\to_\beta(t)(g)^{bk}z\\
+&=(\lambda z'\,(g)^bz')(g)^{bk}z\\
+&\to_\beta(g)^b(g)^{bk}z=(g)^{b+bk}z=(g)^{b(k+1)}z
 \end{align*}
 Per $k=a$ otteniamo
 \[
-(\mathtt{mult})\,\langle\underline{a},\underline{b}\rangle
-\twoheadrightarrow_\beta\lambda f\lambda z(f)^{ba}z=\underline{ab}
+((\mathtt{mult})\,\underline a)\,\underline b\simeq_\beta\lambda g\,\lambda z\,(g)^{ab}z=\underline{ab}.
 \]
+La versione sulle coppie è
+\[
+\mathtt{mult}^{*}:=\lambda w\,((\mathtt{mult})(\pi_{2,1})w)(\pi_{2,2})w,
+\]
+e per il punto~\ref{sol:church-proiez} si ha $(\mathtt{mult}^{*})\langle\underline a,\underline b\rangle\simeq_\beta\underline{ab}$.
 \end{enumerate}
 \end{sol}
 
 \newpage
 
-\begin{ex}
+\begin{ex}\label{ex:coppia-M}
 Trovare un termine chiuso $M$ tale che, per ogni coppia di termini $u,v$,
 \[
 (\langle M,u\rangle)\langle M,v\rangle\to_\beta T,
@@ -431,7 +424,7 @@ dove $T$ è, rispettivamente:
 \item $\langle M,u\rangle$;
 \item $\langle M,(u)v\rangle$;
 \item $\langle M,(v)u\rangle$;
-\item $\langle M,(N)u\rangle$, dove $N$ è un termine chiuso fissato (ad esempio il successore).
+\item $\langle M,(N)u\rangle$, dove $N$ è un termine chiuso fissato (ad esempio $\mathtt{succ}$).
 \end{enumerate}
 \end{ex}
 
@@ -478,19 +471,19 @@ Qui $M$ è chiuso perché lo è $N$.
 
 \newpage
 
-\begin{ex}
+\begin{ex}\label{ex:parola-vuota}
 Costruire un termine $T$ tale che, per ogni parola $w\in\{0,1\}^*$,
 \[
 (T)[w]\to_\beta
 \begin{cases}
-\mathtt{True} & \text{se } w=\varepsilon,\\
-\mathtt{False} & \text{se } w\neq\varepsilon.
+\mathtt{true} & \text{se } w=\varepsilon,\\
+\mathtt{false} & \text{se } w\neq\varepsilon.
 \end{cases}
 \]
 \end{ex}
 
 \begin{sol}
-Sia $M:=\lambda a\lambda b\lambda c\,\langle a,(b)c\rangle$, il termine dell'esercizio~1(3).
+Sia $M:=\lambda a\lambda b\lambda c\,\langle a,(b)c\rangle$, il termine dell'Esercizio~\ref{ex:coppia-M}, punto~3.
 \ 
 \begin{enumerate}
 \item Siano $\mathtt{step}_0,\mathtt{step}_1,\mathtt{base}$ termini qualsiasi e sia $w=b_1\cdots b_n$. Mostriamo che
@@ -503,28 +496,28 @@ Sostituendo $x_0,x_1,z$ con $\langle M,\mathtt{step}_0\rangle,\langle M,\mathtt{
 \[
 (\cdots((\langle M,\mathtt{base}\rangle)\langle M,\mathtt{step}_{b_1}\rangle)\cdots)\langle M,\mathtt{step}_{b_n}\rangle.
 \]
-Per induzione su $k$, dopo le prime $k$ applicazioni si ottiene $\langle M,u_k\rangle$, con $u_0:=\mathtt{base}$ e $u_k:=(\mathtt{step}_{b_k})u_{k-1}$. Infatti, per l'esercizio~1(3),
+Per induzione su $k$, dopo le prime $k$ applicazioni si ottiene $\langle M,u_k\rangle$, con $u_0:=\mathtt{base}$ e $u_k:=(\mathtt{step}_{b_k})u_{k-1}$. Infatti, per l'Esercizio~\ref{ex:coppia-M}, punto~3,
 \[
 (\langle M,u_{k-1}\rangle)\langle M,\mathtt{step}_{b_k}\rangle
 \to_\beta\langle M,(\mathtt{step}_{b_k})u_{k-1}\rangle=\langle M,u_k\rangle.
 \]
 \item Scegliamo
 \[
-\mathtt{base}:=\mathtt{True},
+\mathtt{base}:=\mathtt{true},
 \qquad
-\mathtt{step}_0:=\lambda d\,\mathtt{False},
+\mathtt{step}_0:=\lambda d\,\mathtt{false},
 \qquad
-\mathtt{step}_1:=\lambda d\,\mathtt{False},
+\mathtt{step}_1:=\lambda d\,\mathtt{false},
 \]
 e definiamo
 \[
-T:=\lambda s\,(((((s)\langle M,\mathtt{step}_0\rangle)\langle M,\mathtt{step}_1\rangle)\langle M,\mathtt{base}\rangle)\mathtt{False}).
+T:=\lambda s\,(\pi_{2,2})(((s)\langle M,\mathtt{step}_0\rangle)\langle M,\mathtt{step}_1\rangle)\langle M,\mathtt{base}\rangle.
 \]
-Per il punto precedente, $(T)[w]\to_\beta(\langle M,u_n\rangle)\mathtt{False}\to_\beta u_n$.
+Per il punto precedente, $(T)[w]\to_\beta(\pi_{2,2})\langle M,u_n\rangle\to_\beta u_n$.
 \ 
 \begin{enumerate}
-\item Se $w=\varepsilon$, allora $u_0=\mathtt{base}=\mathtt{True}$.
-\item Se $w\neq\varepsilon$, allora $u_n=(\mathtt{step}_{b_n})u_{n-1}=(\lambda d\,\mathtt{False})u_{n-1}\to_\beta\mathtt{False}$.
+\item Se $w=\varepsilon$, allora $u_0=\mathtt{base}=\mathtt{true}$.
+\item Se $w\neq\varepsilon$, allora $u_n=(\mathtt{step}_{b_n})u_{n-1}=(\lambda d\,\mathtt{false})u_{n-1}\to_\beta\mathtt{false}$.
 \end{enumerate}
 \end{enumerate}
 \end{sol}
@@ -533,7 +526,7 @@ Per il punto precedente, $(T)[w]\to_\beta(\langle M,u_n\rangle)\mathtt{False}\to
 \newpage
 
 \begin{ex}
-Sia $g$ un termine che, applicato a due booleani, restituisce un booleano; scriviamo $g(b,y):=((g)b)y$. Una lista di booleani $[b_1\cdots b_n]$ è codificata come la parola binaria corrispondente, con $\mathtt{True}\leftrightarrow1$ e $\mathtt{False}\leftrightarrow0$.
+Sia $g$ un termine che, applicato a due booleani, restituisce un booleano; scriviamo $g(b,y):=((g)b)y$. Una lista di booleani $[b_1\cdots b_n]$ è codificata come la parola binaria corrispondente, con $\mathtt{true}\leftrightarrow1$ e $\mathtt{false}\leftrightarrow0$.
 
 Costruire un termine $F$ (``fold'') tale che, per ogni $g$ come sopra, ogni booleano $x$ e ogni lista $[b_1\cdots b_n]$,
 \[
@@ -543,7 +536,7 @@ Costruire un termine $F$ (``fold'') tale che, per ogni $g$ come sopra, ogni bool
 \end{ex}
 
 \begin{sol}
-Sia $M:=\lambda a\lambda b\lambda c\,\langle a,(b)c\rangle$ come nell'esercizio~2. L'idea è di tenere come accumulatore una coppia $\langle \text{valore precedente},\text{lista dei valori finora calcolati}\rangle$ e di aggiornarla a ogni lettura di un bit.
+Sia $M:=\lambda a\lambda b\lambda c\,\langle a,(b)c\rangle$ come nell'Esercizio~\ref{ex:coppia-M}. L'idea è di tenere come accumulatore una coppia $\langle \text{valore precedente},\text{lista dei valori finora calcolati}\rangle$ e di aggiornarla a ogni lettura di un bit.
 \ 
 \begin{enumerate}
 \item Serve un termine $A$ che aggiunge un booleano in coda a una lista:
@@ -554,27 +547,27 @@ Basta porre
 \[
 A:=\lambda b\lambda w\lambda x_0\lambda x_1\lambda z\,((((w)x_0)x_1)z)(((b)x_1)x_0).
 \]
-Infatti $(((w)x_0)x_1)z\to_\beta(\cdots((z)x_{b_1})\cdots)x_{b_n}$, mentre $(((b)x_1)x_0)$ si riduce a $x_1$ se $b=\mathtt{True}$ e a $x_0$ se $b=\mathtt{False}$.
+Infatti $(((w)x_0)x_1)z\to_\beta(\cdots((z)x_{b_1})\cdots)x_{b_n}$, mentre $(((b)x_1)x_0)$ si riduce a $x_1$ se $b=\mathtt{true}$ e a $x_0$ se $b=\mathtt{false}$.
 \item Definiamo
 \[
 \mathtt{base}:=\langle x,[\varepsilon]\rangle,
 \]
-e, per $i\in\{0,1\}$, posto $B_0:=\mathtt{False}$ e $B_1:=\mathtt{True}$,
+e, per $i\in\{0,1\}$, posto $B_0:=\mathtt{false}$ e $B_1:=\mathtt{true}$,
 \[
-\mathtt{step}_i:=\lambda c\,\Big\langle((g)B_i)((c)\mathtt{True}),\;((A)(((g)B_i)((c)\mathtt{True})))((c)\mathtt{False})\Big\rangle.
+\mathtt{step}_i:=\lambda c\,\Big\langle((g)B_i)(\pi_{2,1})c,\;((A)((g)B_i)(\pi_{2,1})c)(\pi_{2,2})c\Big\rangle.
 \]
-Qui $(c)\mathtt{True}$ è il valore precedente e $(c)\mathtt{False}$ è la lista precedente.
+Qui $(\pi_{2,1})c$ è il valore precedente e $(\pi_{2,2})c$ è la lista precedente.
 \item Poniamo
 \[
 P:=(((s)\langle M,\mathtt{step}_0\rangle)\langle M,\mathtt{step}_1\rangle)\langle M,\mathtt{base}\rangle,
 \qquad
-F:=\lambda g\lambda x\lambda s\,((P)\mathtt{False})\mathtt{False}.
+F:=\lambda g\,\lambda x\,\lambda s\,(\pi_{2,2})(\pi_{2,2})P.
 \]
-\item Verifica. Sia $[b_1\cdots b_n]$ la lista data. Per l'esercizio~2, con $s:=[b_1\cdots b_n]$,
+\item Verifica. Sia $[b_1\cdots b_n]$ la lista data. Per l'Esercizio~\ref{ex:parola-vuota}, con $s:=[b_1\cdots b_n]$,
 \[
 P\to_\beta\langle M,(\mathtt{step}_{b_n})(\cdots(\mathtt{step}_{b_1})\mathtt{base}\cdots)\rangle,
 \]
-e quindi $(P)\mathtt{False}\to_\beta(\mathtt{step}_{b_n})(\cdots(\mathtt{step}_{b_1})\mathtt{base}\cdots)$.
+e quindi $(\pi_{2,2})P\to_\beta(\mathtt{step}_{b_n})(\cdots(\mathtt{step}_{b_1})\mathtt{base}\cdots)$.
 Poniamo $v_0:=x$ e $v_k:=g(b_k,v_{k-1})$. Mostriamo per induzione su $k$ che
 \[
 (\mathtt{step}_{b_k})(\cdots(\mathtt{step}_{b_1})\mathtt{base}\cdots)\to_\beta\langle v_k,[v_1\cdots v_k]\rangle.
@@ -585,15 +578,15 @@ Per $k=0$ è la definizione di $\mathtt{base}$. Per il passo induttivo, se il te
 \to_\beta\Big\langle g(b_k,v_{k-1}),\;((A)\,g(b_k,v_{k-1}))[v_1\cdots v_{k-1}]\Big\rangle
 \to_\beta\langle v_k,[v_1\cdots v_k]\rangle.
 \]
-Poiché $g$ restituisce booleani, ogni $v_j$ si riduce a $\mathtt{True}$ o a $\mathtt{False}$, e l'ultima riduzione segue dalla proprietà di $A$.
+Poiché $g$ restituisce booleani, ogni $v_j$ si riduce a $\mathtt{true}$ o a $\mathtt{false}$, e l'ultima riduzione segue dalla proprietà di $A$.
 
-Per $k=n$ si ottiene $\langle v_n,[v_1\cdots v_n]\rangle$, e applicando ancora $\mathtt{False}$ si estrae la seconda componente:
+Per $k=n$ si ottiene $\langle v_n,[v_1\cdots v_n]\rangle$, e applicando ancora $\pi_{2,2}$ si estrae la seconda componente:
 \[
 (((F)g)x)[b_1\cdots b_n]\to_\beta[v_1\cdots v_n],
 \]
 che è la lista richiesta.
 \end{enumerate}
-Ad esempio, per la lista $[0111]$ i primi due passi sono, scrivendo $g(0,x):=((g)\mathtt{False})x$,
+Ad esempio, per la lista $[0111]$ i primi due passi sono, scrivendo $g(0,x):=((g)\mathtt{false})x$,
 \[
 (\mathtt{step}_0)\,\mathtt{base}\to_\beta\langle g(0,x),[g(0,x)]\rangle,
 \]
@@ -606,7 +599,7 @@ e così via.
 \newpage
 
 \begin{ex}
-Sia $f\colon\mathbb N\to\mathbb N$ una funzione che ha un $\lambda$-termine. Mostrare che anche la funzione $h\colon\mathbb N\to\mathbb N$ definita da
+Sia $f\colon\mathbb N\to\mathbb N$ una funzione rappresentata da un $\lambda$-termine (Definizione~\ref{def:rappresenta}). Mostrare che anche la funzione $h\colon\mathbb N\to\mathbb N$ definita da
 \[
 h(x)=
 \begin{cases}
@@ -614,7 +607,7 @@ f(x)^2+1 & \text{se } x \text{ è pari},\\
 \lfloor x/2\rfloor & \text{se } x \text{ è dispari}
 \end{cases}
 \]
-ha un $\lambda$-termine.
+è rappresentabile.
 \end{ex}
 
 \newpage
@@ -655,11 +648,11 @@ Utilizzando la definizione di $\alpha$-equivalenza, mostrare che
 \newpage
 
 \begin{ex}
-Si usi la codifica $(b_{n-1}\dots b_0)_2$ delle sequenze binarie dell'esercizio sulle stringhe binarie, e il termine $\mathtt{push}$ che rappresenta la funzione $\mathrm{push}(b,s):=(b\,b_{n-1}\dots b_0)_2$, con $b$ un booleano e $s=(b_{n-1}\dots b_0)_2$.
+Si usi la codifica $(b_{n-1}\dots b_0)_2$ delle sequenze binarie dell'Esercizio~\ref{ex:stringhe-binarie}, e il termine $\mathtt{push}$ che rappresenta la funzione $\mathrm{push}(b,s):=(b\,b_{n-1}\dots b_0)_2$, con $b$ un booleano e $s=(b_{n-1}\dots b_0)_2$.
 \ 
 \begin{enumerate}
     \item Fornire un $\lambda$-termine $\mathtt{pop}$ che rappresenta fortemente la funzione $\mathrm{pop}$ di un argomento, definita da $\mathrm{pop}(\mathrm{push}(b,s)):=b$ e indefinita se applicata alla sequenza vuota.
-    \item Si consideri la sostituzione di bit $1\mapsto10$, $0\mapsto01$. Utilizzando l'esercizio sulle stringhe binarie, costruire un $\lambda$-termine $\mathtt{morse}$ che, applicato a una sequenza binaria $s$, fornisce la sequenza di lunghezza doppia ottenuta applicando la sostituzione a ogni bit di $s$. Per esempio $01110\mapsto0110101001$.
+    \item Si consideri la sostituzione di bit $1\mapsto10$, $0\mapsto01$. Utilizzando l'Esercizio~\ref{ex:stringhe-binarie}, costruire un $\lambda$-termine $\mathtt{morse}$ che, applicato a una sequenza binaria $s$, fornisce la sequenza di lunghezza doppia ottenuta applicando la sostituzione a ogni bit di $s$. Per esempio $01110\mapsto0110101001$.
     \item Definire un $\lambda$-termine che rappresenta la funzione $f$ definita sui numeri naturali da $f(n):=\mathtt{morse}^n\bigl((0)_2\bigr)$.
 \end{enumerate}
 \end{ex}
@@ -667,7 +660,7 @@ Si usi la codifica $(b_{n-1}\dots b_0)_2$ delle sequenze binarie dell'esercizio 
 \newpage
 
 \begin{ex}
-Una lista $[a_1,\dots,a_n]$ è codificata con i termini $\mathtt{emptylist}:=\lambda k\,\lambda x\,x$ e $\mathtt{cons}:=\lambda a\,\lambda l\,\lambda g\,\lambda y\,((g)a)((l)g)y$ (si verifichi che $((\mathtt{cons})\,\underline 2)\,\mathtt{emptylist}$ rappresenta la lista $[\underline 2]$). Programmare nel $\lambda$-calcolo:
+Una lista $[a_1,\dots,a_n]$ è codificata con i termini $\mathtt{emptylist}:=\lambda k\,\lambda x\,x$ e $\mathtt{cons}:=\lambda a\,\lambda l\,\lambda g\,\lambda y\,((g)a)((l)g)y$ (si veda la sottosezione~\ref{sec:tipi-dato}; si verifichi che $((\mathtt{cons})\,\underline 2)\,\mathtt{emptylist}$ rappresenta la lista $[\underline 2]$). Programmare nel $\lambda$-calcolo:
 \ 
 \begin{enumerate}
     \item il termine che calcola la lunghezza della lista;
@@ -682,96 +675,96 @@ Una lista $[a_1,\dots,a_n]$ è codificata con i termini $\mathtt{emptylist}:=\la
 Ricordando la definizione dei numerali di Church $\underline n=\lambda f\,\lambda x\,(f)^nx$, dare i $\lambda$-termini che rappresentano le seguenti funzioni:
 \ 
 \begin{enumerate}
-    \item la divisione per $2$, $\mathtt{half}(n)=\lfloor n/2\rfloor$;
+    \item la divisione per $2$, $\mathtt{half}(n)=\lfloor n/2\rfloor$, con una costruzione diversa da quella della Proposizione~\ref{prop:base}(\ref{pb:half});
     \item la funzione che stabilisce se un intero è pari:
     \[
-    \mathtt{even}(n)=
+    \mathtt{iseven}(n)=
     \begin{cases}
-    \mathsf{true} & \text{se } n \text{ è pari},\\
-    \mathsf{false} & \text{altrimenti};
+    \mathtt{true} & \text{se } n \text{ è pari},\\
+    \mathtt{false} & \text{altrimenti};
     \end{cases}
     \]
-    \item utilizzando le funzioni successore $\mathtt{succ}$, $\mathtt{half}$ e $\mathtt{even}$ definite sugli interi di Church, programmare il $\lambda$-termine che stabilisce se la rappresentazione binaria di un intero contiene un numero pari o dispari di uno (sia utilizzando l'operatore di punto fisso $Y$, sia senza fare ricorso al costrutto della ricorsione o all'operatore di punto fisso).
+    \item utilizzando le funzioni successore $\mathtt{succ}$, $\mathtt{half}$ e $\mathtt{iseven}$ definite sugli interi di Church, programmare il $\lambda$-termine che stabilisce se la rappresentazione binaria di un intero contiene un numero pari o dispari di uno (sia utilizzando l'operatore di punto fisso $Y$, sia senza fare ricorso al costrutto della ricorsione o all'operatore di punto fisso).
 \end{enumerate}
 \end{ex}
 
 \begin{sol}
 \ 
 \begin{enumerate}
-    \item Ci ispiriamo alla costruzione fatta per il predecessore, solo che questa volta iteriamo, tramite $\underline n$, una funzione $\Psi$ con il seguente comportamento: legge una coppia $\langle i,j\rangle$ e, se la seconda componente $j$ è diversa da zero, restituisce la coppia $\langle i-1,j-2\rangle$; altrimenti, se $j=0$, non fa niente e restituisce direttamente $\langle i,0\rangle$. Una tale funzione si definisce facilmente a partire dal test $\mathtt{iszero}$, che si valuta in $\mathsf{true}$ se $n$ è uguale a zero e in $\mathsf{false}$ se $n$ è diverso da zero. Poniamo
+    \item Ci ispiriamo alla costruzione fatta per il predecessore, solo che questa volta iteriamo, tramite $\underline n$, una funzione $\Psi$ con il seguente comportamento: legge una coppia $\langle i,j\rangle$ e, se la seconda componente $j$ è diversa da zero, restituisce la coppia $\langle i-1,j-2\rangle$; altrimenti, se $j=0$, non fa niente e restituisce direttamente $\langle i,0\rangle$. Una tale funzione si definisce facilmente a partire dal test $\mathtt{iszero}$, che si valuta in $\mathtt{true}$ se $n$ è uguale a zero e in $\mathtt{false}$ se $n$ è diverso da zero. Poniamo
     \[
-    \Phi:=\lambda p\,\lambda z\,((z)(\mathtt{pred})(p)\,\mathsf{true})(\mathtt{pred})(\mathtt{pred})(p)\,\mathsf{false},
+    \Phi:=\lambda p\,\lambda z\,((z)(\mathtt{pred})(\pi_{2,1})p)(\mathtt{pred})(\mathtt{pred})(\pi_{2,2})p,
     \qquad
-    \Psi:=\lambda p\,\bigl(((\mathtt{iszero})\,(p)\,\mathsf{false})\,p\bigr)(\Phi)\,p.
+    \Psi:=\lambda p\,\bigl(((\mathtt{iszero})\,(\pi_{2,2})p)\,p\bigr)(\Phi)\,p.
     \]
     Per un dato numerale di Church $\underline n$ abbiamo, ponendo $t_0:=\langle\underline n,\underline n\rangle=\lambda z\,((z)\underline n)\underline n$:
     \begin{align*}
     ((\underline n)\,\Psi)\,t_0
     &\to_\beta(\Psi)^n\,t_0\\
     &=(\Psi)^{n-1}(\Psi)\,t_0\\
-    &=(\Psi)^{n-1}\bigl(((\mathtt{iszero})\,(t_0)\,\mathsf{false})\,t_0\bigr)(\Phi)\,t_0\\
-    &\twoheadrightarrow_\beta(\Psi)^{n-1}\bigl(((\mathsf{false})\,t_0)\,(\Phi)\,t_0\bigr)\\
-    &\twoheadrightarrow_\beta(\Psi)^{n-1}(\Phi)\,t_0\\
-    &\twoheadrightarrow_\beta(\Psi)^{n-1}\langle\underline{n-1},\underline{n-2}\rangle\\
+    &=(\Psi)^{n-1}\bigl(((\mathtt{iszero})\,(\pi_{2,2})t_0)\,t_0\bigr)(\Phi)\,t_0\\
+    &\to_\beta(\Psi)^{n-1}\bigl(((\mathtt{false})\,t_0)\,(\Phi)\,t_0\bigr)\\
+    &\to_\beta(\Psi)^{n-1}(\Phi)\,t_0\\
+    &\to_\beta(\Psi)^{n-1}\langle\underline{n-1},\underline{n-2}\rangle\\
     &\ \ \vdots\\
-    &\twoheadrightarrow_\beta(\Psi)^{n-k}\langle\underline{n-k},\underline{n-2k}\rangle\qquad(k\le\lfloor n/2\rfloor).
+    &\to_\beta(\Psi)^{n-k}\langle\underline{n-k},\underline{n-2k}\rangle\qquad(k\le\lfloor n/2\rfloor).
     \end{align*}
     Per $k=\lfloor n/2\rfloor$ la seconda componente è $\underline 0$ se $n$ è pari, ed è $\underline 1$ se $n$ è dispari. Nel primo caso
     \[
     (\Psi)^{n/2}\langle\underline{n/2},\underline 0\rangle
     =(\Psi)^{n/2-1}(\Psi)\langle\underline{n/2},\underline 0\rangle
-    \twoheadrightarrow_\beta(\Psi)^{n/2-1}\langle\underline{n/2},\underline 0\rangle
-    \twoheadrightarrow_\beta\cdots\twoheadrightarrow_\beta\langle\underline{n/2},\underline 0\rangle,
+    \to_\beta(\Psi)^{n/2-1}\langle\underline{n/2},\underline 0\rangle
+    \to_\beta\cdots\to_\beta\langle\underline{n/2},\underline 0\rangle,
     \]
-    dove si usa che $(\Psi)\langle\underline i,\underline 0\rangle\twoheadrightarrow_\beta\langle\underline i,\underline 0\rangle$. Nel secondo caso un ulteriore passo dà $(\Psi)\langle\underline{(n+1)/2},\underline 1\rangle\twoheadrightarrow_\beta\langle\underline{(n-1)/2},\underline 0\rangle$, e poi la coppia non cambia più. In entrambi i casi il risultato è la coppia $\langle\underline{\lfloor n/2\rfloor},\underline 0\rangle$, da cui si estrae la prima componente. Per cui
+    dove si usa che $(\Psi)\langle\underline i,\underline 0\rangle\to_\beta\langle\underline i,\underline 0\rangle$. Nel secondo caso un ulteriore passo dà $(\Psi)\langle\underline{(n+1)/2},\underline 1\rangle\to_\beta\langle\underline{(n-1)/2},\underline 0\rangle$, e poi la coppia non cambia più. In entrambi i casi il risultato è la coppia $\langle\underline{\lfloor n/2\rfloor},\underline 0\rangle$, da cui si estrae la prima componente. Per cui
     \[
-    \mathtt{half}:=\lambda n\,\bigl(((n)\,\Psi)\,\lambda z\,((z)\,n)\,n\bigr)\,\mathsf{true}.
+    \mathtt{half}:=\lambda n\,(\pi_{2,1})((n)\,\Psi)\,\langle n,n\rangle.
     \]
 
-    \item Consideriamo la funzione booleana $\mathsf{not}:=\lambda x\,((x)\,\mathsf{false})\,\mathsf{true}$. Allora la funzione richiesta si ottiene iterando proprio la funzione $\mathsf{not}$:
+    \item Consideriamo la funzione booleana $\mathtt{not}:=\lambda x\,((x)\,\mathtt{false})\,\mathtt{true}$. Allora la funzione richiesta si ottiene iterando proprio la funzione $\mathtt{not}$:
     \[
-    \mathtt{even}:=\lambda n\,((n)\,\mathsf{not})\,\mathsf{true}.
+    \mathtt{iseven}:=\lambda n\,((n)\,\mathtt{not})\,\mathtt{true}.
     \]
     Se $n=0$,
     \begin{align*}
-    (\mathtt{even})\,\underline 0
-    &=(\lambda n\,((n)\,\mathsf{not})\,\mathsf{true})\,\underline 0\\
-    &\to_\beta((\underline 0)\,\mathsf{not})\,\mathsf{true}\\
-    &=((\lambda f\,\lambda x\,x)\,\mathsf{not})\,\mathsf{true}\\
-    &\to_\beta(\lambda x\,x)\,\mathsf{true}\to_\beta\mathsf{true}.
+    (\mathtt{iseven})\,\underline 0
+    &=(\lambda n\,((n)\,\mathtt{not})\,\mathtt{true})\,\underline 0\\
+    &\to_\beta((\underline 0)\,\mathtt{not})\,\mathtt{true}\\
+    &=((\lambda f\,\lambda x\,x)\,\mathtt{not})\,\mathtt{true}\\
+    &\to_\beta(\lambda x\,x)\,\mathtt{true}\to_\beta\mathtt{true}.
     \end{align*}
     Altrimenti, se $n\ne0$,
     \begin{align*}
-    (\mathtt{even})\,\underline n
-    &=(\lambda n\,((n)\,\mathsf{not})\,\mathsf{true})\,\underline n\\
-    &\to_\beta((\lambda f\,\lambda x\,(f)^nx)\,\mathsf{not})\,\mathsf{true}\\
-    &\twoheadrightarrow_\beta(\mathsf{not})^n\,\mathsf{true}\\
-    &=(\mathsf{not})^{n-1}(\mathsf{not})\,\mathsf{true}\\
-    &\twoheadrightarrow_\beta(\mathsf{not})^{n-1}\,\mathsf{false}\\
-    &\twoheadrightarrow_\beta(\mathsf{not})^{n-2}\,\mathsf{true}\\
+    (\mathtt{iseven})\,\underline n
+    &=(\lambda n\,((n)\,\mathtt{not})\,\mathtt{true})\,\underline n\\
+    &\to_\beta((\lambda f\,\lambda x\,(f)^nx)\,\mathtt{not})\,\mathtt{true}\\
+    &\to_\beta(\mathtt{not})^n\,\mathtt{true}\\
+    &=(\mathtt{not})^{n-1}(\mathtt{not})\,\mathtt{true}\\
+    &\to_\beta(\mathtt{not})^{n-1}\,\mathtt{false}\\
+    &\to_\beta(\mathtt{not})^{n-2}\,\mathtt{true}\\
     &\ \ \vdots
     \end{align*}
-    e così via, alternando $\mathsf{true}$ e $\mathsf{false}$: il risultato è $\mathsf{true}$ se $n$ è pari e $\mathsf{false}$ se $n$ è dispari.
+    e così via, alternando $\mathtt{true}$ e $\mathtt{false}$: il risultato è $\mathtt{true}$ se $n$ è pari e $\mathtt{false}$ se $n$ è dispari.
 
     \item \emph{Senza punto fisso.} Ripetiamo una costruzione analoga a quella fatta per $\mathtt{half}$: in questo caso la funzione $\Psi_\#$ prende una coppia $\langle i,j\rangle$ e, se $j$ è pari, dà come risultato $\langle i,j/2\rangle$; se invece $j$ è dispari, il risultato è $\langle i+1,\lfloor j/2\rfloor\rfloor$. Dunque, come nei casi precedenti, basta iterare $\Psi_\#$ per $n$ volte a partire dalla coppia $\langle\underline 0,\underline n\rangle$. Più precisamente consideriamo
     \[
-    \Psi_\#:=\lambda p\,\bigl(((\mathtt{even})\,(p)\,\mathsf{false})\,(\Phi_2)\,p\bigr)(\Phi_1)\,p,
+    \Psi_\#:=\lambda p\,\bigl(((\mathtt{iseven})\,(\pi_{2,2})p)\,(\Phi_2)\,p\bigr)(\Phi_1)\,p,
     \]
     dove
     \[
-    \Phi_1:=\lambda p\,\lambda z\,((z)(\mathtt{succ})(p)\,\mathsf{true})(\mathtt{half})(p)\,\mathsf{false}
+    \Phi_1:=\lambda p\,\lambda z\,((z)(\mathtt{succ})(\pi_{2,1})p)(\mathtt{half})(\pi_{2,2})p
     \quad\text{e}\quad
-    \Phi_2:=\lambda p\,\lambda z\,((z)(p)\,\mathsf{true})(\mathtt{half})(p)\,\mathsf{false}.
+    \Phi_2:=\lambda p\,\lambda z\,((z)(\pi_{2,1})p)(\mathtt{half})(\pi_{2,2})p.
     \]
-    Dopo $k$ passi la seconda componente è $\lfloor n/2^k\rfloor$ e la prima è il numero di uni tra gli ultimi $k$ bit di $n$; poiché $n$ ha al più $n$ cifre binarie, dopo $n$ passi la seconda componente è $0$ e la prima è il numero di uni di $n$ (e una volta arrivati a $j=0$ la coppia non cambia più, perché $\Phi_2\langle i,0\rangle\twoheadrightarrow_\beta\langle i,0\rangle$). La funzione cercata, che calcola il numero di uni nella rappresentazione binaria di $n$, è allora
+    Dopo $k$ passi la seconda componente è $\lfloor n/2^k\rfloor$ e la prima è il numero di uni tra gli ultimi $k$ bit di $n$; poiché $n$ ha al più $n$ cifre binarie, dopo $n$ passi la seconda componente è $0$ e la prima è il numero di uni di $n$ (e una volta arrivati a $j=0$ la coppia non cambia più, perché $\Phi_2\langle i,0\rangle\to_\beta\langle i,0\rangle$). La funzione cercata, che calcola il numero di uni nella rappresentazione binaria di $n$, è allora
     \[
-    \mathtt{ones}:=\lambda n\,\bigl(((n)\,\Psi_\#)\,\lambda z\,((z)\,\underline 0)\,n\bigr)\,\mathsf{true},
+    \mathtt{ones}:=\lambda n\,(\pi_{2,1})((n)\,\Psi_\#)\,\langle\underline 0,n\rangle,
     \]
-    e quindi $\mathtt{numodd}:=\lambda n\,(\mathsf{not})\,(\mathtt{even})\,(\mathtt{ones})\,n$ vale $\mathsf{true}$ se il numero di uni è dispari e $\mathsf{false}$ se è pari.
+    e quindi $\mathtt{numodd}:=\lambda n\,(\mathtt{not})\,(\mathtt{iseven})\,(\mathtt{ones})\,n$ vale $\mathtt{true}$ se il numero di uni è dispari e $\mathtt{false}$ se è pari.
 
-    \emph{Con il punto fisso.} Indichiamo con $Y$ il combinatore di Curry, e sia
+    \emph{Con il punto fisso.} Indichiamo con $Y$ il combinatore di Curry (Teorema~\ref{thm:curry}), e sia
     \[
-    \mathtt{ones}':=(Y)\,\lambda r\,\lambda n\,\Bigl(\bigl((\mathsf{ite})\,(\mathtt{iszero})\,n\bigr)\,\underline 0\Bigr)\Bigl(\bigl(((\mathsf{ite})\,(\mathtt{even})\,n)\,(r)(\mathtt{half})\,n\bigr)\,(\mathtt{succ})(r)(\mathtt{half})\,n\Bigr).
+    \mathtt{ones}':=(Y)\,\lambda r\,\lambda n\,\Bigl(\bigl((\mathtt{ite})\,(\mathtt{iszero})\,n\bigr)\,\underline 0\Bigr)\Bigl(\bigl(((\mathtt{ite})\,(\mathtt{iseven})\,n)\,(r)(\mathtt{half})\,n\bigr)\,(\mathtt{succ})(r)(\mathtt{half})\,n\Bigr).
     \]
     Allora $(\mathtt{ones}')\,\underline n\simeq_\beta\underline 0$ se $n=0$, $(\mathtt{ones}')\,\underline n\simeq_\beta(\mathtt{ones}')\,\mathtt{half}(n)$ se $n$ è pari e non nullo, e $(\mathtt{ones}')\,\underline n\simeq_\beta(\mathtt{succ})\,(\mathtt{ones}')\,\mathtt{half}(n)$ se $n$ è dispari.
 \end{enumerate}
