@@ -1,0 +1,758 @@
+\subsection{Rappresentare dati e funzioni}\label{sec:rappresentare}
+
+L'obiettivo di questa parte è mostrare che il $\lambda$-calcolo è un modello di calcolo completo: le funzioni che si possono scrivere con un $\lambda$-termine sono esattamente le funzioni ricorsive parziali (Teoremi~\ref{thm:lambda-def} e~\ref{thm:church-kleene}). Per arrivarci procediamo così: fissiamo come si rappresentano i dati, poi le funzioni di base, e infine mostriamo che la rappresentabilità si conserva per composizione seriale-parallela e per minimalizzazione.
+
+Scriviamo sempre per esteso le applicazioni iterate, cioè $(\dots((u)v_1)\dots)v_n$.
+
+% ------------------------------------------------------------
+\subsection{Tipi di dato}\label{sec:tipi-dato}
+
+\subsubsection{Booleani}
+
+Un booleano è un termine che sceglie tra due argomenti: poniamo
+\[
+\mathtt{true}:=\lambda x\,\lambda y\,x,
+\qquad
+\mathtt{false}:=\lambda x\,\lambda y\,y,
+\]
+così che, per ogni coppia di termini $t,u$, si ha $((\mathtt{true})t)u\succ_\tau^{*}t$ e $((\mathtt{false})t)u\succ_\tau^{*}u$.
+
+\subsubsection{Interi di Church}
+
+Dati due termini $t$ ed $u$ e un intero $k$, poniamo per definizione
+\[
+(t)^ku:=\underbrace{(t)\dots(t)}_{k\text{ volte}}u,
+\qquad\text{in particolare}\qquad
+(t)^0u:=u.
+\]
+
+\begin{defi}[Interi di Church]
+Per ogni $k\in\mathbb N$ il termine $\underline k$ è definito come
+\[
+\underline k:=\lambda f\,\lambda x\,(f)^kx
+\]
+e viene detto ``l'intero $k$ del $\lambda$-calcolo'' (oppure \emph{intero di Church}).
+\end{defi}
+
+\begin{rema}
+Il booleano $\mathtt{false}$ e l'intero $\underline 0$ sono uguali, mentre il booleano $\mathtt{true}$ e l'intero $\underline 1$ sono distinti.
+\end{rema}
+
+\begin{rema}[Gli interi di Church iterano: analogia con la ricorsione primitiva]\label{rem:iterazione}
+Per ogni coppia di termini $\mathrm{Step}$ e $\mathrm{Base}$ e ogni $n\in\mathbb N$ si ha
+\[
+\bigl((\underline n)\,\mathrm{Step}\bigr)\,\mathrm{Base}\ \to_\beta\ (\mathrm{Step})^n\,\mathrm{Base}.
+\]
+Infatti $(\underline n)\,\mathrm{Step}\ \to_\beta\ \lambda z\,(\mathrm{Step})^nz$, e applicando questo termine a $\mathrm{Base}$ si ottiene $(\mathrm{Step})^n\,\mathrm{Base}$. In altre parole il numerale $\underline n$ applica $n$ volte il termine $\mathrm{Step}$ a partire da $\mathrm{Base}$.
+
+È l'analogo dello schema di ricorsione primitiva: se $f(0)=b$ e $f(n+1)=s\bigl(f(n)\bigr)$, allora $f(n)=s^n(b)$. Il termine $\mathrm{Base}$ gioca il ruolo del valore iniziale $b$ e il termine $\mathrm{Step}$ quello del passo $s$, e $\lambda n\,((n)\,\mathrm{Step})\,\mathrm{Base}$ rappresenta la funzione $n\mapsto s^n(b)$. Questa idea sta dietro alle costruzioni che seguono e a quelle della sezione degli esercizi: quando il passo ha bisogno di ricordare anche il valore precedente, come nel predecessore, si itera su una coppia.
+\end{rema}
+
+\subsubsection{Coppie e $n$-uple}
+
+La \emph{coppia} di due termini $a,b$ è
+\[
+\langle a,b\rangle:=\lambda x\,((x)a)b,
+\]
+con $x$ non libera in $a,b$. Le $n$-uple si ottengono annidando le coppie: per $n\ge3$ poniamo
+\[
+\langle a_1,\dots,a_n\rangle:=\bigl\langle\langle a_1,\dots,a_{n-1}\rangle,a_n\bigr\rangle.
+\]
+Ad esempio
+\[
+\langle a,b,c\rangle=\bigl\langle\langle a,b\rangle,c\bigr\rangle=\lambda x_2\,\bigl((x_2)\,\lambda x_1\,((x_1)a)b\bigr)c.
+\]
+Le proiezioni sono definite nella Proposizione~\ref{prop:base}(\ref{pb:coppia}).
+
+\subsubsection{Liste}
+
+Come il numerale $\underline n$ itera $n$ volte un passo a partire da una base (Osservazione~\ref{rem:iterazione}), così possiamo rappresentare altri tipi di dato induttivi scegliendo un termine per ogni costruttore.
+
+
+Negli esempi che seguono usiamo i termini della Proposizione~\ref{prop:base}. I costruttori delle liste sono ``lista vuota'' e ``aggiungi un elemento''. Come per gli interi, la lista vuota coincide con il numerale $\underline 0$, e l'aggiunta di un elemento è molto simile al successore:
+\[
+\mathtt{emptylist}:=\lambda k\,\lambda x\,x,
+\qquad
+\mathtt{cons}:=\lambda a\,\lambda l\,\lambda g\,\lambda y\,((g)a)((l)g)y.
+\]
+Una lista $[a_1,\dots,a_n]$ si ottiene applicando $\mathtt{cons}$ successivamente ad $a_n,\dots,a_1$ a partire da $\mathtt{emptylist}$ (si ha quindi $\mathtt{emptylist}=\underline 0$ e $((\mathtt{cons})\,a)\,\mathtt{emptylist}=[a]$). Per esempio,
+\[
+[a,b]=\lambda f\,\lambda x\,((f)a)((f)b)x.
+\]
+Applicando una lista a due termini $\mathrm{Step}$ e $\mathrm{Base}$ si ottiene
+\[
+\bigl(([a,b])\,\mathrm{Step}\bigr)\,\mathrm{Base}\ \to_\beta\ \bigl((\mathrm{Step})\,a\bigr)\bigl((\mathrm{Step})\,b\bigr)\,\mathrm{Base},
+\]
+e in generale $\bigl(([a_1,\dots,a_n])\,\mathrm{Step}\bigr)\,\mathrm{Base}\ \to_\beta\ ((\mathrm{Step})\,a_1)((\mathrm{Step})\,a_2)\cdots((\mathrm{Step})\,a_n)\,\mathrm{Base}$. È l'analogo, per le liste, di quanto visto per i numerali: ogni funzione definita da un passo e da una base su una lista si ottiene scegliendo $\mathrm{Step}$ e $\mathrm{Base}$ opportuni.
+
+\begin{exam}[Lunghezza, somma e parità]
+\ 
+\begin{enumerate}
+    \item \emph{Lunghezza.} Si pone $\mathrm{Base}_{\mathrm{len}}:=\underline 0$ e $\mathrm{Step}_{\mathrm{len}}:=\lambda e\,\lambda s\,(\mathtt{succ})\,s$: il primo argomento $e$ è l'elemento della lista, che viene ignorato, e $s$ è il valore calcolato sul resto della lista. Si ottiene
+    \[
+    \mathtt{length}:=\lambda l\,((l)\,\mathrm{Step}_{\mathrm{len}})\,\mathrm{Base}_{\mathrm{len}}.
+    \]
+    \item \emph{Somma} di una lista di interi di Church. Basta cambiare il passo: $\mathrm{Step}_{\mathrm{sum}}:=\lambda e\,\lambda s\,((\mathtt{add})\,s)\,e$ con la stessa base $\underline 0$.
+    \item \emph{Parità} della lunghezza. $\mathrm{Step}_{\mathrm{par}}:=\lambda e\,\lambda s\,(\mathtt{not})\,s$ con base $\mathtt{true}$: il risultato è $\mathtt{true}$ se e solo se la lista ha lunghezza pari.
+    \item \emph{Lunghezza e parità insieme.} Si itera sulla coppia: $\mathrm{Base}:=\langle\underline 0,\mathtt{true}\rangle$ e
+    \[
+    \mathrm{Step}:=\lambda e\,\lambda s\,\bigl\langle(\mathtt{succ})\,(\pi_{2,1})\,s,\ (\mathtt{not})\,(\pi_{2,2})\,s\bigr\rangle.
+    \]
+\end{enumerate}
+\end{exam}
+
+\begin{exam}[Testa e coda]
+Per la testa e la coda si itera su coppie $\langle\text{testa},\text{coda}\rangle$, ricostruendo a ogni passo la lista. Il passo è
+\[
+\mathrm{Step}_{\mathrm{HT}}:=\lambda e\,\lambda s\,\bigl\langle e,\ ((\mathtt{cons})\,(\pi_{2,1})\,s)\,(\pi_{2,2})\,s\bigr\rangle,
+\]
+perché se $s$ è la coppia $\langle\text{testa},\text{coda}\rangle$ del resto della lista, la lista stessa è $((\mathtt{cons})\,(\pi_{2,1})\,s)\,(\pi_{2,2})\,s$, e questa sarà la coda della lista ottenuta aggiungendo $e$. Con base $\mathrm{Base}_{\mathrm{HT}}:=\langle\ast,\mathtt{emptylist}\rangle$ si ottengono
+\[
+\mathtt{head}:=\lambda l\,(\pi_{2,1})\,((l)\,\mathrm{Step}_{\mathrm{HT}})\,\mathrm{Base}_{\mathrm{HT}},
+\qquad
+\mathtt{tail}:=\lambda l\,(\pi_{2,2})\,((l)\,\mathrm{Step}_{\mathrm{HT}})\,\mathrm{Base}_{\mathrm{HT}}.
+\]
+Questa costruzione ha però un problema: la testa della lista vuota dovrebbe essere indefinita, e la coda della lista vuota è la lista vuota. Inoltre, quando il passo viene applicato alla base $\langle\ast,\mathtt{emptylist}\rangle$, ricostruisce la lista $((\mathtt{cons})\,\ast)\,\mathtt{emptylist}$, che ha un elemento in più. Per risolvere il problema si prende come base la tripla ``flag, testa, coda'', con $\omega=(\delta)\delta$ al posto di $\ast$ (così la testa della lista vuota non è risolubile):
+\[
+\mathrm{Base}_{\mathrm{HT}}:=\langle\mathtt{true},\omega,\mathtt{emptylist}\rangle,
+\]
+dove il flag vale $\mathtt{true}$ se la lista è vuota. Il passo diventa
+\[
+\mathrm{Step}_{\mathrm{HT}}:=\lambda e\,\lambda s\,\bigl\langle\mathtt{false},\ e,\ \mathrm{Rb}(s)\bigr\rangle,
+\]
+dove il termine
+\[
+\mathrm{Rb}(s):=\Bigl(\bigl((\mathtt{ite})\,(\pi_{3,1})\,s\bigr)\,\mathtt{emptylist}\Bigr)\,((\mathtt{cons})\,(\pi_{3,2})\,s)\,(\pi_{3,3})\,s
+\]
+ricostruisce la lista del resto: la lista vuota se il flag è $\mathtt{true}$, la lista ottenuta aggiungendo la testa $(\pi_{3,2})\,s$ alla coda $(\pi_{3,3})\,s$ altrimenti. Allora
+\[
+\mathtt{head}:=\lambda l\,(\pi_{3,2})\,((l)\,\mathrm{Step}_{\mathrm{HT}})\,\mathrm{Base}_{\mathrm{HT}},
+\]
+\[
+\mathtt{tail}:=\lambda l\,(\pi_{3,3})\,((l)\,\mathrm{Step}_{\mathrm{HT}})\,\mathrm{Base}_{\mathrm{HT}}.
+\]
+\end{exam}
+
+\subsubsection{Alberi binari}
+
+Un albero binario ha come costruttori ``radice'' (l'albero con un solo nodo, senza figli), che è una costante, e ``nodo'', che da due alberi (il sottoalbero sinistro e quello destro) e da un elemento (l'etichetta) costruisce un nuovo albero. Come per le liste, si rappresenta un albero come una funzione che dà un passo e una base e ``ripiega'' l'albero:
+\[
+\mathtt{root}:=\lambda g\,\lambda y\,y,
+\qquad
+\mathtt{node}:=\lambda a_1\,\lambda a_2\,\lambda e\,\lambda g\,\lambda y\,(((g)e)((a_1)g)y)((a_2)g)y.
+\]
+Nel grafo dell'albero, quindi, ogni nodo è un'applicazione del passo $g$ all'etichetta $e$ e ai valori calcolati sui due sottoalberi.
+
+% ------------------------------------------------------------
+\subsection{Funzioni rappresentabili}\label{sec:rappresentabili}
+
+\begin{defi}[Rappresentabilità]\label{def:rappresenta}
+Sia $\phi$ una funzione parziale definita su $\mathbb N^k$, a valori in $\mathbb N$ oppure in $\mathbb B$. Dato un termine $\Phi\in\Lambda$ si dirà che $\Phi$ \emph{rappresenta} (risp.\ \emph{rappresenta fortemente}) la funzione $\phi$ se per qualunque $(n_1,\dots,n_k)\in\mathbb N^k$ si ha che
+\begin{itemize}
+    \item se $\phi(n_1,\dots,n_k)$ non è definita, allora il termine $(\dots((\Phi)\underline{n_1})\dots)\underline{n_k}$ non è normalizzabile (risp.\ non è risolubile);
+    \item se $\phi(n_1,\dots,n_k)=n_0$, allora $(\dots((\Phi)\underline{n_1})\dots)\underline{n_k}$ è $\beta$-equivalente a $\underline{n_0}$ (oppure a $\mathtt{true}$ se $n_0=1$ e a $\mathtt{false}$ se $n_0=0$, quando la funzione $\phi$ ha valori in $\mathbb B$).
+\end{itemize}
+\end{defi}
+
+\begin{rema}
+Per le funzioni totali i due concetti coincidono.
+\end{rema}
+
+\begin{rema}[Rappresentabilità e rappresentabilità forte]
+    \label{rappre}
+La differenza tra le due nozioni sta solo nel caso in cui $\phi(n_1,\dots,n_k)$ è indefinita. Poiché ogni termine in forma normale è risolubile, un termine non risolubile è in particolare non normalizzabile, e dunque
+\[
+\Phi \text{ rappresenta fortemente } \phi\ \Longrightarrow\ \Phi \text{ rappresenta } \phi.
+\]
+Il viceversa non vale. Se $\phi(n_1,\dots,n_k)$ è indefinita, dire che il termine
+\[
+(\cdots((\Phi)\underline{n_1})\cdots)\underline{n_k}
+\]
+non è normalizzabile non esclude che esso produca comunque un'informazione parziale, cioè che sia risolubile. Chiedere che sia non risolubile significa invece che, in nessun contesto, esso produce alcuna informazione: un valore indefinito deve essere rappresentato da un termine completamente indefinito.
+
+Ad esempio, siano $\delta:=\lambda x\,(x)x$ e $\omega:=(\delta)\delta$, e consideriamo la funzione $\phi$ che non è definita su nessun input. Il termine
+\[
+\Phi:=\lambda x_1\dots\lambda x_k\,\lambda y\,(y)\,\omega
+\]
+rappresenta $\phi$, perché per ogni $(n_1,\dots,n_k)\in\mathbb N^k$
+\[
+(\cdots((\Phi)\underline{n_1})\cdots)\underline{n_k}\ \to_\beta\ \lambda y\,(y)\,\omega,
+\]
+che non è normalizzabile, dato che contiene $\omega$. Tuttavia $\lambda y\,(y)\,\omega$ è già in forma normale di testa, ed è quindi risolubile: infatti, se $t$ è un termine in cui $z$ non è libera, $(\lambda y\,(y)\,\omega)\,\lambda z\,t\ \to_\beta\ (\lambda z\,t)\,\omega\ \to_\beta\ t$, perché $\omega$ viene semplicemente scartato. Dunque $\Phi$ non rappresenta fortemente $\phi$.
+\end{rema}
+
+% ------------------------------------------------------------
+\subsection{Funzioni di base}\label{sec:funzioni-base}
+
+Raccogliamo in un'unica proposizione i termini che useremo nel seguito, divisi per tipo: connettivi, proiezioni, funzioni aritmetiche, test e, infine, le versioni che prendono in ingresso una coppia o una tripla.
+
+\begin{prop}[Funzioni di base]\label{prop:base}
+Abbiamo le seguenti scritture in $\lambda$-calcolo. Tutte le funzioni considerate sono totali, quindi rappresentabilità e rappresentabilità forte coincidono.
+\begin{enumerate}
+    \item \textbf{Booleani e connettivi.}
+    \begin{enumerate}
+        \item\label{pb:bool} \emph{Booleani.}
+        \[
+        \mathtt{true}:=\lambda x\,\lambda y\,x,\qquad\mathtt{false}:=\lambda x\,\lambda y\,y.
+        \]
+        \item\label{pb:conn} \emph{Connettivi e condizionale.}
+        \begin{align*}
+        \mathtt{not}&:=\lambda b\,((b)\,\mathtt{false})\,\mathtt{true},\\
+        \mathtt{and}&:=\lambda b_1\,\lambda b_2\,((b_1)\,b_2)\,\mathtt{false},\\
+        \mathtt{or}&:=\lambda b_1\,\lambda b_2\,((b_1)\,\mathtt{true})\,b_2,\\
+        \mathtt{xor}&:=\lambda b_1\,\lambda b_2\,((b_1)(\mathtt{not})\,b_2)\,b_2,\\
+        \mathtt{ite}&:=\lambda b\,\lambda x\,\lambda y\,((b)\,x)\,y.
+        \end{align*}
+    \end{enumerate}
+
+    \item \textbf{Proiezioni.}
+    \begin{enumerate}
+        \item\label{pb:proiezione} \emph{Proiezioni di $n$ argomenti.} La funzione $P_{n,i}$, con $1\le i\le n$, è rappresentata da
+        \[
+        \mathtt P_{n,i}:=\lambda x_1\dots\lambda x_n\,x_i.
+        \]
+        \item\label{pb:coppia} \emph{Proiezioni di una $n$-upla.} Per le coppie poniamo
+        \[
+        \pi_{2,1}:=\lambda t\,(t)\,\mathtt P_{2,1},\qquad\pi_{2,2}:=\lambda t\,(t)\,\mathtt P_{2,2},
+        \]
+        e per $n\ge3$, per ricorsione su $n$,
+        \[
+        \pi_{n,n}:=\pi_{2,2},\qquad\pi_{n,i}:=\lambda t\,(\pi_{n-1,i})(\pi_{2,1})t\quad(1\le i<n).
+        \]
+    \end{enumerate}
+    La differenza è nell'ingresso: $\mathtt P_{n,i}$ riceve $n$ argomenti, uno dopo l'altro, mentre $\pi_{n,i}$ ne riceve uno solo, la $n$-upla:
+    \[
+    (\dots((\mathtt P_{n,i})a_1)\dots)a_n\ \to_\beta\ a_i,
+    \qquad
+    (\pi_{n,i})\langle a_1,\dots,a_n\rangle\ \to_\beta\ a_i.
+    \]
+
+    \item \textbf{Funzioni aritmetiche.}
+    \begin{enumerate}
+        \item\label{pb:costante} \emph{Costante.} $C_{1,0}$ è rappresentata da $\lambda d\,\underline 0$.
+        \item\label{pb:succ} \emph{Successore.}
+        \[
+        \mathtt{succ}:=\lambda s\,\lambda g\,\lambda w\,((s)g)(g)w.
+        \]
+        \item\label{pb:pred} \emph{Predecessore} (con $0\mapsto0$).
+        \[
+        \mathtt{pred}:=\lambda n\,(\pi_{2,2})((n)\,\varphi)\,\langle\underline 0,\underline 0\rangle,
+        \qquad
+        \varphi:=\lambda s\,\bigl\langle(\mathtt{succ})(\pi_{2,1})s,\ (\pi_{2,1})s\bigr\rangle.
+        \]
+        \item\label{pb:add} \emph{Addizione.}
+        \[
+        \mathtt{add}:=\lambda m\,\lambda n\,\lambda g\,\lambda y\,((m)g)((n)g)y.
+        \]
+        \item\label{pb:minus} \emph{Sottrazione} $m\mathbin{\dot{-}}n:=\max(m-n,0)$.
+        \[
+        \mathtt{minus}:=\lambda m\,\lambda n\,((n)\,\mathtt{pred})\,m.
+        \]
+        \item\label{pb:mult} \emph{Moltiplicazione.}
+        \[
+        \mathtt{mult}:=\lambda m\,\lambda n\,\lambda g\,(m)(n)g.
+        \]
+        \item\label{pb:exp} \emph{Esponenziale} $n\mapsto2^n$.
+        \[
+        \mathtt{exp}:=\lambda n\,((n)(\mathtt{mult})\,\underline 2)\,\underline 1.
+        \]
+        \item\label{pb:half} \emph{Divisione per due} $n\mapsto\lfloor n/2\rfloor$.
+        \[
+        \mathtt{half}:=\lambda n\,(\pi_{2,1})((n)\,\psi)\,\langle\underline 0,\mathtt{false}\rangle,
+        \]
+        dove
+        \[
+        \psi:=\lambda s\,\bigl\langle(((\mathtt{ite})(\pi_{2,2})s)(\mathtt{succ})(\pi_{2,1})s)(\pi_{2,1})s,\ (\mathtt{not})(\pi_{2,2})s\bigr\rangle.
+        \]
+    \end{enumerate}
+
+    \item \textbf{Test.}
+    \begin{enumerate}
+        \item\label{pb:iszero} \emph{Uguaglianza a zero.}
+        \[
+        \mathtt{iszero}:=\lambda n\,((n)\,\lambda x\,\mathtt{false})\,\mathtt{true}.
+        \]
+        \item\label{pb:iseven} \emph{Parità.}
+        \[
+        \mathtt{iseven}:=\lambda n\,((n)\,\mathtt{not})\,\mathtt{true}.
+        \]
+        \item\label{pb:le} \emph{Ordine.} La funzione $\texttt{le}$ ($\texttt{le}(a,b)=1$ se $a\le b$ e $0$ altrimenti) è rappresentata da
+        \[
+        \mathtt{le}:=\lambda m\,\lambda n\,(((m)A)\,\lambda d\,\underline 1)((n)A)\,\lambda d\,\underline 0,
+        \qquad
+        A:=\lambda f\,\lambda g\,(g)f.
+        \]
+    \end{enumerate}
+
+    \item\label{pb:uple} \textbf{Versioni su coppie e triple.} Per ciascuna delle funzioni precedenti con almeno due argomenti, la versione con la stella prende in ingresso un'unica $n$-upla $w$:
+    \begin{align*}
+    \mathtt{and}^{*}&:=\lambda w\,((\mathtt{and})(\pi_{2,1})w)(\pi_{2,2})w,\\
+    \mathtt{or}^{*}&:=\lambda w\,((\mathtt{or})(\pi_{2,1})w)(\pi_{2,2})w,\\
+    \mathtt{xor}^{*}&:=\lambda w\,((\mathtt{xor})(\pi_{2,1})w)(\pi_{2,2})w,\\
+    \mathtt{ite}^{*}&:=\lambda w\,(((\mathtt{ite})(\pi_{3,1})w)(\pi_{3,2})w)(\pi_{3,3})w,\\
+    \mathtt{add}^{*}&:=\lambda w\,((\mathtt{add})(\pi_{2,1})w)(\pi_{2,2})w,\\
+    \mathtt{minus}^{*}&:=\lambda w\,((\mathtt{minus})(\pi_{2,1})w)(\pi_{2,2})w,\\
+    \mathtt{mult}^{*}&:=\lambda w\,((\mathtt{mult})(\pi_{2,1})w)(\pi_{2,2})w,\\
+    \mathtt{le}^{*}&:=\lambda w\,((\mathtt{le})(\pi_{2,1})w)(\pi_{2,2})w.
+    \end{align*}
+    Le funzioni di un solo argomento hanno già un unico ingresso, e la versione con la stella di $\mathtt P_{n,i}$ è $\pi_{n,i}$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+\ 
+\begin{enumerate}
+    \item \textbf{Booleani e connettivi.}
+    \begin{enumerate}
+        \item Per ogni $t,u$ si ha $((\mathtt{true})t)u\succ_\tau^{*}t$ e $((\mathtt{false})t)u\succ_\tau^{*}u$.
+        \item Segue dal punto precedente. Si ha $(\mathtt{not})\,\mathtt{true}\to_\beta\mathtt{false}$ e $(\mathtt{not})\,\mathtt{false}\to_\beta\mathtt{true}$; inoltre
+        \begin{align*}
+        ((\mathtt{and})\,\mathtt{true})\,b&\to_\beta b, & ((\mathtt{and})\,\mathtt{false})\,b&\to_\beta\mathtt{false},\\
+        ((\mathtt{or})\,\mathtt{true})\,b&\to_\beta\mathtt{true}, & ((\mathtt{or})\,\mathtt{false})\,b&\to_\beta b,\\
+        ((\mathtt{xor})\,\mathtt{true})\,b&\to_\beta(\mathtt{not})\,b, & ((\mathtt{xor})\,\mathtt{false})\,b&\to_\beta b.
+        \end{align*}
+        Infine $(((\mathtt{ite})\,b)\,x)\,y\to_\beta((b)\,x)\,y$, che per $b=\mathtt{true}$ dà $x$ e per $b=\mathtt{false}$ dà $y$.
+    \end{enumerate}
+
+    \item \textbf{Proiezioni.}
+    \begin{enumerate}
+        \item Si contraggono successivamente gli $n$ redessi di testa.
+        \item Per $n=2$ si ha $(\pi_{2,i})\langle a_1,a_2\rangle\to_\beta((\mathtt P_{2,i})a_1)a_2\to_\beta a_i$. Sia $n\ge3$ e $b:=\langle a_1,\dots,a_{n-1}\rangle$, così che $\langle a_1,\dots,a_n\rangle=\langle b,a_n\rangle$. Allora $(\pi_{n,n})\langle b,a_n\rangle\to_\beta a_n$ e, per $i<n$, per induzione,
+        \[
+        (\pi_{n,i})\langle b,a_n\rangle\to_\beta(\pi_{n-1,i})(\pi_{2,1})\langle b,a_n\rangle\to_\beta(\pi_{n-1,i})\,b\to_\beta a_i.
+        \]
+    \end{enumerate}
+
+    \item \textbf{Funzioni aritmetiche.}
+    \begin{enumerate}
+        \item Per ogni $n$, $(\lambda d\,\underline 0)\,\underline n\to_\beta\underline 0$.
+        \item Il calcolo di $(\mathtt{succ})\,\underline n\to_\beta\underline{n+1}$ è il punto~\ref{sol:church-succ} dell'Esercizio~\ref{ex:church-arit}.
+        \item Il termine $\varphi$ manda $\langle\underline a,\underline b\rangle$ in $\langle\underline{a+1},\underline a\rangle$. Per induzione su $n\ge1$ si ha $(\varphi)^n\langle\underline 0,\underline 0\rangle\simeq_\beta\langle\underline n,\underline{n-1}\rangle$, mentre per $n=0$ il termine è $\langle\underline 0,\underline 0\rangle$. Applicando $\pi_{2,2}$ si ottiene $\underline{n-1}$, rispettivamente $\underline 0$.
+        \item Si ha $((\mathtt{add})\,\underline a)\,\underline b\to_\beta\lambda g\,\lambda y\,((\underline a)g)((\underline b)g)y\simeq_\beta\lambda g\,\lambda y\,(g)^a(g)^by=\underline{a+b}$.
+        \item Si ha $((\mathtt{minus})\,\underline m)\,\underline n\to_\beta((\underline n)\,\mathtt{pred})\,\underline m\to_\beta(\mathtt{pred})^n\,\underline m$, e per induzione su $n$ questo termine è $\simeq_\beta\underline{m\mathbin{\dot{-}}n}$.
+        \item Si ha $((\mathtt{mult})\,\underline a)\,\underline b\to_\beta\lambda g\,(\underline a)(\underline b)g$. Posto $u:=(\underline b)g\to_\beta\lambda z\,(g)^bz$, si ha $(\underline a)\,u\to_\beta\lambda z\,(u)^az$ e $(u)^az\to_\beta(g)^{ab}z$, quindi si ottiene $\underline{ab}$ (si veda il punto~\ref{sol:church-mult} dell'Esercizio~\ref{ex:church-arit}).
+        \item Posto $T:=(\mathtt{mult})\,\underline 2$, si ha $(\mathtt{exp})\,\underline n\to_\beta(T)^n\,\underline 1$, e $(T)\,\underline k\simeq_\beta\underline{2k}$; per induzione su $n$ si ottiene $\underline{2^n}$ (si veda anche il punto~\ref{sol:church-exp} dello stesso esercizio).
+        \item Per induzione su $k$ si ha $(\psi)^k\,\langle\underline 0,\mathtt{false}\rangle\simeq_\beta\langle\underline{\lfloor k/2\rfloor},b_k\rangle$, dove $b_k$ è $\mathtt{true}$ se $k$ è dispari e $\mathtt{false}$ se è pari: $\psi$ nega il flag e aumenta la prima componente esattamente quando $k$ è dispari. Si conclude con $k=n$ applicando $\pi_{2,1}$.
+    \end{enumerate}
+
+    \item \textbf{Test.}
+    \begin{enumerate}
+        \item È il punto~\ref{sol:church-iszero} dell'Esercizio~\ref{ex:church-arit}.
+        \item Si ha $(\mathtt{iseven})\,\underline n\to_\beta(\mathtt{not})^n\,\mathtt{true}$, che per induzione su $n$ è $\simeq_\beta\mathtt{true}$ se $n$ è pari e $\simeq_\beta\mathtt{false}$ se è dispari.
+        \item Il calcolo è nel Lemma~\ref{lem:le}.
+    \end{enumerate}
+
+    \item \textbf{Versioni su coppie e triple.} Segue dai punti precedenti, perché le proiezioni estraggono le componenti: per esempio $(\mathtt{and}^{*})\langle a,b\rangle\simeq_\beta((\mathtt{and})\,a)\,b$. \qedhere
+\end{enumerate}
+\end{proof}
+
+Per ogni $n\in\mathbb N$ poniamo $\widetilde n:=(\mathtt{succ})^n\underline 0$, cioè $\widetilde 0=\underline 0$ e $\widetilde{n+1}=(\mathtt{succ})\,\widetilde n$. Per il punto~\ref{pb:succ} della proposizione, per induzione su $n$ si ha $\widetilde n\simeq_\beta\underline n$, perché $\widetilde{n+1}=(\mathtt{succ})\,\widetilde n\simeq_\beta(\mathtt{succ})\,\underline n\ \to_\beta\ \underline{n+1}$.
+
+\begin{lemm}\label{lem:le}
+Posto $A:=\lambda f\,\lambda g\,(g)f$, per ogni $m,n\in\mathbb N$ si ha
+\[
+\bigl(((\underline m)A)\,\lambda d\,\underline 1\bigr)((\underline n)A)\,\lambda d\,\underline 0\ \simeq_\beta\
+\begin{cases}
+\underline 1 & \text{se } m\le n,\\
+\underline 0 & \text{se } m>n.
+\end{cases}
+\]
+Di conseguenza $((\mathtt{le})\,\underline m)\,\underline n\simeq_\beta\underline{\texttt{le}(m,n)}$.
+\end{lemm}
+\vediprova{le}
+
+\begin{rema}
+Il termine $\mathtt{succ}$ non è l'unico che rappresenta il successore: anche $\lambda n\,\lambda g\,\lambda y\,(g)((n)g)y$ lo rappresenta, e si verifica con lo stesso tipo di calcolo. Il termine $\mathtt{le}$ restituisce gli interi $\underline 1$ e $\underline 0$ e non i booleani, perché le funzioni della classe che stiamo considerando hanno valori in $\mathbb N$. Sostituendo $\mathtt{true}$ a $\underline 1$ e $\mathtt{false}$ a $\underline 0$ si ottiene la versione a valori booleani. Per il test di parità e la divisione per $2$ si vedano anche le costruzioni alternative dell'Esercizio~\ref{ex:half-even-numodd}.
+\end{rema}
+
+% ------------------------------------------------------------
+\subsection{Composizione seriale-parallela}\label{sec:composizione}
+
+\begin{defi}[Composizione seriale-parallela]
+Siano $f_1,\dots,f_k:\mathbb N^p\rightharpoonup\mathbb N$ e $g:\mathbb N^k\rightharpoonup\mathbb N$ funzioni parziali. La funzione $h:\mathbb N^p\rightharpoonup\mathbb N$ ottenuta per \emph{composizione seriale-parallela} è
+\[
+h(n_1,\dots,n_p):=
+\begin{cases}
+g\bigl(f_1(n_1,\dots,n_p),\dots,f_k(n_1,\dots,n_p)\bigr) & \text{se ogni } f_i(n_1,\dots,n_p) \text{ è definita},\\
+\bot & \text{altrimenti},
+\end{cases}
+\]
+dove $\bot$ indica ``indefinita''. Si pone $h(n_1,\dots,n_p):=\bot$ anche quando $g$ non è definita nel punto
+\[
+\bigl(f_1(n_1,\dots,n_p),\dots,f_k(n_1,\dots,n_p)\bigr).
+\]
+\end{defi}
+
+La composizione seriale-parallela combina la concatenazione delle $f_1,\dots,f_k$ (tutte di $p$ argomenti) con la composizione con $g$.
+
+
+Per rappresentare la composizione serve un modo di applicare un termine ai \emph{valori} di altri termini, in modo che l'indefinitezza si propaghi: se uno dei termini non è risolubile, il risultato non deve essere risolubile.
+
+\begin{defi}[Composizione di termini]
+Dati due termini $t,u$ si pone $t\circ u:=\lambda x\,(t)(u)x$, con $x$ non libera in $t,u$.
+\end{defi}
+
+\begin{lemm}\label{lem:comp-succ}
+Sia $s$ un termine e sia $G_s:=\lambda g\,(g\circ s)=\lambda g\,\lambda x\,(g)(s)x$. Per ogni $k\ge1$ e ogni termine $h$ si ha
+\[
+(G_s)^kh\ \succ_\tau^{*}\ \lambda x\,(h)(s)^kx.
+\]
+\end{lemm}
+\begin{proof}
+Per induzione su $k$, per ogni termine $h$. Per $k=1$,
+\[
+(G_s)\,h\ \succ_\tau\ h\circ s=\lambda x\,(h)(s)x.
+\]
+Se la tesi vale per $k$, poiché $(G_s)^{k+1}h=(G_s)^k\bigl((G_s)h\bigr)$ si ha, applicando l'ipotesi induttiva al termine $(G_s)h$ al posto di $h$,
+\begin{align*}
+(G_s)^{k+1}h
+&\succ_\tau^{*}\lambda x\,\bigl((G_s)h\bigr)(s)^kx\\
+&\succ_\tau\lambda x\,\bigl(\lambda y\,(h)(s)y\bigr)(s)^kx\\
+&\succ_\tau\lambda x\,(h)(s)(s)^kx=\lambda x\,(h)(s)^{k+1}x.\qedhere
+\end{align*}
+\end{proof}
+
+Da ora in poi $G:=G_{\mathtt{succ}}=\lambda g\,\lambda x\,(g)(\mathtt{succ})x$.
+
+\begin{defi}[Applicazione ai valori]
+Dati i termini $\Phi,\nu$ poniamo
+\[
+\langle\!\langle\Phi,\nu\rangle\!\rangle:=\bigl(((\nu)G)\Phi\bigr)\underline 0,
+\]
+e, per $k\ge2$ e termini $\nu_1,\dots,\nu_k$,
+\[
+\langle\!\langle\Phi,\nu_1,\dots,\nu_k\rangle\!\rangle:=\bigl\langle\!\bigl\langle\langle\!\langle\Phi,\nu_1,\dots,\nu_{k-1}\rangle\!\rangle,\nu_k\bigr\rangle\!\bigr\rangle.
+\]
+\end{defi}
+
+\begin{rema}[L'idea di $\langle\!\langle\Phi,\nu\rangle\!\rangle$]
+Se $\nu$ è $\beta$-equivalente a un intero $\underline n$, il termine $\langle\!\langle\Phi,\nu\rangle\!\rangle$ si comporta come $(\Phi)\underline n$: $\nu$ viene ``letto'' come numero (applicandogli il successore $n$ volte a partire da $\underline 0$) e il risultato è dato a $\Phi$. Se invece $\nu$ non è risolubile, la lettura non termina e tutto il termine resta non risolubile. È questo meccanismo che garantisce la rappresentazione \emph{forte} della composizione: il termine $\Phi$ non viene applicato a niente prima che gli argomenti siano stati calcolati.
+\end{rema}
+
+Ricordiamo che per il Teorema~\ref{thm:risolubilita} (equivalenza fra 1 e 2) la risolubilità è invariante per $\simeq_\beta$, e che per la Proposizione~\ref{prop:risolubili}(3), se $(t)v$ è risolubile allora lo è $t$. Useremo queste due proprietà senza citarle ogni volta.
+
+\begin{lemm}\label{lem:app-valori}
+Siano $\Phi,\nu$ due termini.
+\begin{enumerate}
+    \item Se $\nu$ non è risolubile, allora $\langle\!\langle\Phi,\nu\rangle\!\rangle$ non è risolubile.
+    \item Se $\nu\simeq_\beta\underline n$, allora $\langle\!\langle\Phi,\nu\rangle\!\rangle\simeq_\beta(\Phi)\underline n$. In particolare, se $\Phi$ non è risolubile, neanche $\langle\!\langle\Phi,\nu\rangle\!\rangle$ lo è.
+\end{enumerate}
+\end{lemm}
+\begin{proof}
+\ 
+\begin{enumerate}
+    \item Se $\bigl(((\nu)G)\Phi\bigr)\underline 0$ fosse risolubile, applicando tre volte la Proposizione~\ref{prop:risolubili}(3) lo sarebbe $\nu$.
+    \item Se $n=0$, $((\nu)G)\Phi\simeq_\beta((\underline 0)G)\Phi\ \to_\beta\ \Phi$ e quindi $\langle\!\langle\Phi,\nu\rangle\!\rangle\simeq_\beta(\Phi)\underline 0$. Se $n\ge1$,
+    \[
+    ((\nu)G)\Phi\ \simeq_\beta\ ((\underline n)G)\Phi\ \to_\beta\ (G)^n\Phi\ \succ_\tau^{*}\ \lambda x\,(\Phi)(\mathtt{succ})^nx
+    \]
+    per il Lemma~\ref{lem:comp-succ}, e quindi
+    \[
+    \langle\!\langle\Phi,\nu\rangle\!\rangle\ \simeq_\beta\ (\Phi)(\mathtt{succ})^n\underline 0=(\Phi)\,\widetilde n\ \simeq_\beta\ (\Phi)\underline n,
+    \]
+    per la Proposizione~\ref{prop:base}(\ref{pb:succ}). Infine $(\Phi)\underline n$ risolubile implica $\Phi$ risolubile. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemm}\label{lem:app-valori-k}
+Siano $\Phi,\nu_1,\dots,\nu_k$ termini tali che ciascun $\nu_i$ è $\beta$-equivalente a un intero di Church oppure non è risolubile.
+\begin{enumerate}
+    \item Se qualcuno dei $\nu_i$ non è risolubile, allora $\langle\!\langle\Phi,\nu_1,\dots,\nu_k\rangle\!\rangle$ non è risolubile.
+    \item Se $\nu_i\simeq_\beta\underline{n_i}$ per ogni $1\le i\le k$, allora
+    \[
+    \langle\!\langle\Phi,\nu_1,\dots,\nu_k\rangle\!\rangle\ \simeq_\beta\ (\dots((\Phi)\underline{n_1})\dots)\underline{n_k}.
+    \]
+\end{enumerate}
+\end{lemm}
+\begin{proof}
+Per induzione su $k$; il caso $k=1$ è il Lemma~\ref{lem:app-valori}. Sia $k\ge2$ e sia $\Psi:=\langle\!\langle\Phi,\nu_1,\dots,\nu_{k-1}\rangle\!\rangle$, così che $\langle\!\langle\Phi,\nu_1,\dots,\nu_k\rangle\!\rangle=\langle\!\langle\Psi,\nu_k\rangle\!\rangle$.
+\begin{enumerate}
+    \item Se $\nu_k$ non è risolubile, la tesi è il Lemma~\ref{lem:app-valori}(1). Altrimenti $\nu_k\simeq_\beta\underline{n_k}$ e qualche $\nu_i$ con $i<k$ non è risolubile; per ipotesi induttiva $\Psi$ non è risolubile, e per il Lemma~\ref{lem:app-valori}(2) neanche $\langle\!\langle\Psi,\nu_k\rangle\!\rangle$ lo è.
+    \item Per ipotesi induttiva $\Psi\simeq_\beta(\dots((\Phi)\underline{n_1})\dots)\underline{n_{k-1}}$, e per il Lemma~\ref{lem:app-valori}(2) $\langle\!\langle\Psi,\nu_k\rangle\!\rangle\simeq_\beta(\Psi)\underline{n_k}$, da cui la tesi. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{prop}[Composizione seriale-parallela]\label{prop:lambda-composizione}
+Siano $f_1,\dots,f_k:\mathbb N^p\rightharpoonup\mathbb N$ e $g:\mathbb N^k\rightharpoonup\mathbb N$ funzioni parziali fortemente rappresentabili con termini chiusi. Allora anche la funzione $h$ ottenuta per composizione seriale-parallela è fortemente rappresentabile con un termine chiuso.
+\end{prop}
+\begin{proof}
+Siano $\Phi_1,\dots,\Phi_k$ e $\Psi$ termini chiusi che rappresentano fortemente $f_1,\dots,f_k$ e $g$. Poniamo
+\[
+\Xi:=\lambda x_1\dots\lambda x_p\,\bigl\langle\!\bigl\langle\Psi,\ (\dots((\Phi_1)x_1)\dots)x_p,\ \dots,\ (\dots((\Phi_k)x_1)\dots)x_p\bigr\rangle\!\bigr\rangle.
+\]
+Siano $m_1,\dots,m_p\in\mathbb N$ e $\nu_i:=(\dots((\Phi_i)\underline{m_1})\dots)\underline{m_p}$. Poiché $\Phi_i,\Psi$ sono chiusi,
+\[
+(\dots((\Xi)\underline{m_1})\dots)\underline{m_p}\ \to_\beta\ \langle\!\langle\Psi,\nu_1,\dots,\nu_k\rangle\!\rangle.
+\]
+Per la rappresentazione forte, ogni $\nu_i$ è $\beta$-equivalente a un intero $\underline{q_i}$ (se $f_i(m_1,\dots,m_p)=q_i$) oppure non è risolubile (se $f_i(m_1,\dots,m_p)$ non è definita), quindi valgono le ipotesi del Lemma~\ref{lem:app-valori-k}.
+\begin{itemize}
+    \item Se qualche $f_i(m_1,\dots,m_p)$ non è definita, $h(m_1,\dots,m_p)$ non è definita e, per il Lemma~\ref{lem:app-valori-k}(1), $\langle\!\langle\Psi,\nu_1,\dots,\nu_k\rangle\!\rangle$ non è risolubile.
+    \item Se $f_i(m_1,\dots,m_p)=q_i$ per ogni $i$, per il Lemma~\ref{lem:app-valori-k}(2) si ha $\langle\!\langle\Psi,\nu_1,\dots,\nu_k\rangle\!\rangle\simeq_\beta(\dots((\Psi)\underline{q_1})\dots)\underline{q_k}$. Per la rappresentazione forte di $g$ questo termine è $\simeq_\beta\underline r$ se $g(q_1,\dots,q_k)=r$, ed è non risolubile se $g(q_1,\dots,q_k)$ non è definita. In entrambi i casi coincide con $h(m_1,\dots,m_p)$.
+\end{itemize}
+Per l'invarianza della risolubilità, $\Xi$ rappresenta fortemente $h$. \qedhere
+\end{proof}
+
+\begin{rema}
+Se tutte le funzioni che si stanno considerando ($f_1,\dots,f_k$ e $g$) sono \emph{totali}, non serve ricorrere al costrutto $\langle\!\langle\cdot,\cdot\rangle\!\rangle$: è sufficiente la composizione ``ingenua'' data dalle normali parentesi del $\lambda$-calcolo,
+\[
+\lambda x_1\dots\lambda x_p\,\bigl(\dots\bigl((\Psi)\,((\dots((\Phi_1)x_1)\dots)x_p)\bigr)\dots\bigr)\,((\dots((\Phi_k)x_1)\dots)x_p).
+\]
+Infatti nessuno degli argomenti può divergere, quindi anche se $\Psi$ scartasse uno di essi non si perderebbe alcuna indefinitezza.
+
+Se invece tra le funzioni che si stanno componendo c'è almeno una funzione parziale $h$ (in serie o in parallelo con le altre), allora \emph{a partire da quel punto} — ossia dalla prima composizione in cui $h$ compare in serie o in parallelo — è necessario adottare la definizione $\Xi$ con $\langle\!\langle\cdot,\cdot\rangle\!\rangle$, per impedire che una funzione esterna ignori un argomento non risolubile e garantire così la rappresentabilità \emph{forte}.
+\end{rema}
+
+
+% ------------------------------------------------------------
+\subsection{Punti fissi}
+
+Per rappresentare la minimalizzazione serve la ricorsione, che nel $\lambda$-calcolo si ottiene con i punti fissi. Cominciamo da un esempio di calcolo che non termina.
+
+\begin{exam}
+Sia $\delta:=\lambda x\,(x)x$ e sia $\omega:=(\delta)\delta$. Allora
+\[
+\omega=(\delta)\delta\ \succ_\tau\ (\delta)\delta=\omega\ \succ_\tau\ \omega\ \succ_\tau\ \cdots
+\]
+La sequenza di riduzione di testa di $\omega$ è infinita, quindi per il Teorema~\ref{thm:risolubilita} il termine $\omega$ non è risolubile. Questo è il prototipo di calcolo che non si ferma.
+\end{exam}
+
+\begin{defi}[Punto fisso]
+Dato un termine $t$, un termine $x_0$ si dice \emph{punto fisso} di $t$ se $(t)x_0\simeq_\beta x_0$.
+\end{defi}
+
+\begin{rema}[L'idea del punto fisso]
+Se pensiamo a $t$ come a una funzione $f$, un punto fisso è un elemento $x_0$ con $f(x_0)=x_0$. Nel $\lambda$-calcolo ogni termine ha un punto fisso, e lo si ottiene in modo uniforme: esiste un termine $Z$ tale che, per ogni $t$, $(Z)t$ è un punto fisso di $t$. Un tale $Z$ permette di definire termini ``ricorsivi'', perché $(Z)t$ contiene $t$ applicato a se stesso:
+\[
+(Z)t\ \simeq_\beta\ (t)(Z)t\ \simeq_\beta\ (t)(t)(Z)t\ \simeq_\beta\ \cdots\ \simeq_\beta\ (t)^n(Z)t.
+\]
+\end{rema}
+
+\begin{defi}[Combinatore di punto fisso]
+Un \emph{combinatore di punto fisso} è un termine chiuso $Z$ tale che $(Z)t\simeq_\beta(t)(Z)t$ per ogni termine $t$.
+\end{defi}
+
+\begin{theo}[Combinatore di Curry]\label{thm:curry}
+Esiste un combinatore di punto fisso, cioè il termine
+\[
+Y:=\lambda f\,(\lambda x\,(f)(x)x)\,\lambda x\,(f)(x)x.
+\]
+\end{theo}
+\begin{proof}
+Sia $t$ un termine e sia $D_t:=\lambda x\,(t)(x)x$. Allora
+\[
+(Y)t\ \succ_\tau\ (D_t)D_t\ \succ_\tau\ (t)(D_t)D_t.
+\]
+Dalla prima relazione $(D_t)D_t\simeq_\beta(Y)t$, quindi $(t)(D_t)D_t\simeq_\beta(t)(Y)t$, e dalla seconda $(Y)t\simeq_\beta(t)(D_t)D_t$. Dunque $(Y)t\simeq_\beta(t)(Y)t$.
+\end{proof}
+
+Il termine $Y$ è detto combinatore di punto fisso di Curry. L'ultima relazione della dimostrazione è una equivalenza e non una riduzione: non vale né $(Y)t\succ_\tau(t)(Y)t$ né $(Y)t\ \to_\beta\ (t)(Y)t$. Per questo $Y$ non si può usare nella rappresentazione \emph{forte}, dove serve seguire la riduzione di testa passo per passo. Serve un combinatore per cui la riduzione di testa arrivi proprio a $(t)(\Theta)t$.
+
+\begin{prop}[Combinatore di Turing]\label{prop:turing}
+Sia $U:=\lambda a\,\lambda f\,(f)((a)a)f$ e sia $\Theta:=(U)U$. Allora per ogni termine $t$
+\[
+(\Theta)t\ \succ_\tau^{*}\ (t)(\Theta)t.
+\]
+\end{prop}
+\begin{proof}
+Infatti
+\begin{align*}
+(\Theta)t=((U)U)t
+&=\bigl((\lambda a\,\lambda f\,(f)((a)a)f)\,U\bigr)t\\
+&\succ_\tau\bigl(\lambda f\,(f)((U)U)f\bigr)t\\
+&\succ_\tau(t)((U)U)t=(t)(\Theta)t.\qedhere
+\end{align*}
+\end{proof}
+
+\begin{rema}[Risolvere equazioni e sistemi con i punti fissi]
+I combinatori di punto fisso permettono di risolvere \emph{equazioni} (e \emph{sistemi di equazioni}) in $\Lambda$ a meno di $\beta$-equivalenza. Data un'equazione della forma
+\[
+X \simeq_\beta E(X),
+\]
+dove $E(X)$ è un termine in cui può comparire l'incognita $X$, basta porre $t := \lambda x\,E(x)$ e prendere $X := (Y)t$ (oppure $(\Theta)t$ se serve la riduzione di testa). Allora
+\[
+X = (\Theta)t \;\succ_\tau^{*}\; (t)(\Theta)t \;\succ_\tau\; E(X).
+\]
+Analogamente, per un sistema di equazioni
+\[
+\begin{cases}
+X_1 \simeq_\beta E_1(X_1,\dots,X_k),\\
+\vdots\\
+X_k \simeq_\beta E_k(X_1,\dots,X_k),
+\end{cases}
+\]
+si impacchettano le incognite in una $k$-upla $P := \langle X_1,\dots,X_k\rangle$ e si cerca un punto fisso del termine
+\[
+T := \lambda p\,\bigl\langle E_1\bigl((\pi_{k,1})p,\dots,(\pi_{k,k})p\bigr),\dots,E_k\bigl((\pi_{k,1})p,\dots,(\pi_{k,k})p\bigr)\bigr\rangle.
+\]
+Posto $P := (\Theta)T$ (o $(Y)T$), le componenti $X_i := (\pi_{k,i})P$ soddisfano il sistema, perché
+\[
+X_i = (\pi_{k,i})P \;\simeq_\beta\; (\pi_{k,i})\bigl((T)P\bigr) \;\simeq_\beta\; E_i\bigl((\pi_{k,1})P,\dots,(\pi_{k,k})P\bigr) = E_i(X_1,\dots,X_k).
+\]
+\end{rema}
+
+
+% ------------------------------------------------------------
+\subsection{Minimalizzazione}\label{sec:minimalizzazione}
+
+\begin{defi}[Minimalizzazione]
+Data una funzione parziale $h:\mathbb N\rightharpoonup\mathbb N$, la notazione di Kleene $\mu n\{h(n)=0\}$ indica il più piccolo intero $p$, se esiste, tale che $h(p)=0$ e $h(q)$ è definita e diversa da $0$ per ogni $q<p$; altrimenti la notazione significa ``indefinito''. Se $\mathsf E_h$ è un'espressione ricorsiva per $h$ si ha $\mu n\{h(n)=0\}=[\![\mathsf{MIN}(\mathsf E_h)]\!]$.
+\end{defi}
+
+\begin{rema}[Minimalizzazione con parametri]\label{rem:min-parametri}
+Per $h:\mathbb N^{p+1}\rightharpoonup\mathbb N$ si pone $(\mu n\{h(\cdot,n)=0\})(x_1,\dots,x_p):=\mu n\{h(x_1,\dots,x_p,n)=0\}$, applicando la definizione precedente alla funzione di $n$ che si ottiene fissando i parametri $x_1,\dots,x_p$.
+\end{rema}
+
+
+Vogliamo un termine $M$ che calcoli $\mu n\{h(n)=0\}$ cercando il primo zero di $h$ a partire da $0$.
+
+\begin{rema}[L'idea di $M$]
+Cerchiamo un termine $M$ tale che $(M)\,\underline n$ calcoli: se $\mathsf{test}(n)$ vale allora $\mathsf{out}(n)$, altrimenti $(M)\,\underline{n+1}$. In forma di equazione,
+\[
+(M)\,\underline n=\ \text{se } (\mathsf{test})\,\underline n\ \text{ allora }(\mathsf{out})\,\underline n\ \text{ altrimenti }(M)\,\underline{n+1},
+\]
+ma $M$ compare nel proprio corpo, e questo non è consentito nella sintassi. Il trucco è lo stesso del punto fisso: si aggiunge un parametro $a$ al posto di $M$ e lo si applica a se stesso,
+\[
+m:=\lambda a\,\lambda n\ \text{ se } (\mathsf{test})\,n\ \text{ allora }(\mathsf{out})\,n\ \text{ altrimenti }((a)a)\,(\mathsf{succ})\,n,
+\qquad M:=(m)m.
+\]
+Allora $(M)\,\underline 0=((m)m)\,\underline 0$ si riduce a ``se $(\mathsf{test})\,\underline 0$ allora $(\mathsf{out})\,\underline 0$ altrimenti $((m)m)\,\underline 1$'', e così via: il termine $(m)m$ si ripresenta a ogni passo. Il lemma seguente è questa costruzione, con la scelta fatta nei termini $\Phi$ e $n$.
+\end{rema}
+
+\begin{lemm}\label{lem:delta}
+Esiste un termine chiuso $\Delta$ tale che, per ogni coppia di termini $\Phi,\nu$,
+\[
+((\Delta)\Phi)\,\nu\ \succ_\tau^{*}\ \bigl(((\Phi)\nu)\,((\Delta)\Phi)(\mathtt{succ})\nu\bigr)\nu,
+\]
+in almeno un passo di riduzione di testa.
+\end{lemm}
+\begin{proof}
+Poniamo
+\[
+T:=\lambda d\,\lambda f\,\lambda v\,\bigl(((f)v)\,((d)f)(\mathtt{succ})v\bigr)v,
+\]
+e definiamo $\Delta$ come punto fisso di $T$ con la tecnica del combinatore di Curry: $\Delta:=(D)D$ con $D:=\lambda x\,(T)(x)x$. Allora
+\begin{align*}
+((\Delta)\Phi)\,\nu&=\bigl(((D)D)\Phi\bigr)n\\
+&\succ_\tau\bigl(((T)(D)D)\Phi\bigr)n\\
+&\succ_\tau\bigl((\lambda f\,\lambda v\,(((f)v)(((D)D)f)(\mathtt{succ})v)v)\,\Phi\bigr)n\\
+&\succ_\tau\bigl(\lambda v\,(((\Phi)v)(((D)D)\Phi)(\mathtt{succ})v)v\bigr)n\\
+&\succ_\tau\bigl(((\Phi)\nu)(((D)D)\Phi)(\mathtt{succ})\nu\bigr)\nu,
+\end{align*}
+e l'ultimo termine è quello dell'enunciato, perché $\Delta=(D)D$. \qedhere
+\end{proof}
+
+Nel prossimo lemma si usa il fatto che la riduzione di testa di $((b)t_0)t_1$, con $b\simeq_\beta\mathtt{true}$, arriva davvero a $t_0$: l'equivalenza $\beta$ da sola non basta per mostrare che un calcolo che non termina non termina.
+
+\begin{lemm}\label{lem:testa-booleani}
+Siano $b,t_0,t_1$ termini. Se $b\simeq_\beta\mathtt{true}$ allora $((b)t_0)t_1\succ_\tau^{*}t_0$, e se $b\simeq_\beta\mathtt{false}$ allora $((b)t_0)t_1\succ_\tau^{*}t_1$.
+\end{lemm}
+\vediprova{testa-booleani}
+
+\begin{prop}[Minimalizzazione]\label{prop:minimalizzazione}
+Sia $h:\mathbb N\rightharpoonup\mathbb N$ fortemente rappresentabile con un termine chiuso. Allora $\mu n\{h(n)=0\}$ è fortemente rappresentabile con un termine chiuso.
+\end{prop}
+\begin{proof}
+Sia $H$ un termine chiuso che rappresenta fortemente $h$ e sia
+\[
+\Psi:=\lambda z\,(((\mathtt{iszero})z)\,\mathtt{false})\,\mathtt{true},
+\qquad
+\Phi_H:=\lambda w\,\bigl((((H)w)G)\Psi\bigr)\underline 0=\lambda w\,\langle\!\langle\Psi,(H)w\rangle\!\rangle.
+\]
+Per la Proposizione~\ref{prop:base}(\ref{pb:iszero}), $(\Psi)\underline q\simeq_\beta\mathtt{false}$ se $q=0$ e $(\Psi)\underline q\simeq_\beta\mathtt{true}$ se $q\ne0$. Poniamo
+\[
+s_n:=(\Phi_H)\,\widetilde n,\qquad u_n:=((\Delta)\Phi_H)\,\widetilde n,
+\]
+e consideriamo il termine $M:=u_0=((\Delta)\Phi_H)\underline 0$. Mostriamo che $M$ rappresenta fortemente $\mu n\{h(n)=0\}$.
+
+\emph{Comportamento di $s_n$.} Poiché $\widetilde n\simeq_\beta\underline n$, si ha $s_n\simeq_\beta\langle\!\langle\Psi,(H)\underline n\rangle\!\rangle$. Per la rappresentazione forte di $h$:
+\begin{itemize}
+    \item se $h(n)=0$, allora $(H)\underline n\simeq_\beta\underline 0$ e, per il Lemma~\ref{lem:app-valori}(2), $s_n\simeq_\beta(\Psi)\underline 0\simeq_\beta\mathtt{false}$;
+    \item se $h(n)=q\ne0$, allora $s_n\simeq_\beta(\Psi)\underline q\simeq_\beta\mathtt{true}$;
+    \item se $h(n)$ non è definita, $(H)\underline n$ non è risolubile e, per il Lemma~\ref{lem:app-valori}(1), $s_n$ non è risolubile.
+\end{itemize}
+
+\emph{Comportamento di $u_n$.} Per il Lemma~\ref{lem:delta}, con $\Phi:=\Phi_H$ e $\nu:=\widetilde n$, e poiché $(\mathtt{succ})\,\widetilde n=\widetilde{n+1}$,
+\[
+u_n\ \succ_\tau^{*}\ \bigl((s_n)\,u_{n+1}\bigr)\,\widetilde n\qquad\text{in almeno un passo.}\tag{$*$}
+\]
+Distinguiamo tre casi.
+\begin{enumerate}
+    \item $h(0),\dots,h(p-1)$ sono definite e diverse da $0$, e $h(p)=0$ (cioè $\mu n\{h(n)=0\}=p$). Per $n<p$ si ha $s_n\simeq_\beta\mathtt{true}$, quindi per $(*)$
+    \[
+    u_n\ \simeq_\beta\ ((\mathtt{true})\,u_{n+1})\,\widetilde n\ \simeq_\beta\ u_{n+1}.
+    \]
+    Inoltre $s_p\simeq_\beta\mathtt{false}$, quindi $u_p\simeq_\beta((\mathtt{false})\,u_{p+1})\,\widetilde p\simeq_\beta\widetilde p\simeq_\beta\underline p$. Dunque $M=u_0\simeq_\beta u_p\simeq_\beta\underline p$.
+    \item $h(0),\dots,h(m-1)$ sono definite e diverse da $0$, ma $h(m)$ non è definita. Allora, come sopra, $M=u_0\simeq_\beta u_m$, e per $(*)$ $u_m\simeq_\beta((s_m)\,u_{m+1})\,\widetilde m$. Poiché $s_m$ non è risolubile, non lo è neanche $((s_m)\,u_{m+1})\,\widetilde m$ (Proposizione~\ref{prop:risolubili}(3), due volte), e quindi $M$ non è risolubile. In questo caso $\mu n\{h(n)=0\}$ non è definita.
+    \item $h(n)$ è definita e diversa da $0$ per ogni $n$. Allora $s_n\simeq_\beta\mathtt{true}$ per ogni $n$, e per il Lemma~\ref{lem:testa-booleani} (con $b=s_n$, $t_0=u_{n+1}$ e $t_1=\widetilde n$)
+    \[
+    \bigl((s_n)\,u_{n+1}\bigr)\widetilde n\ \succ_\tau^{*}\ u_{n+1}.
+    \]
+    Per $(*)$, nella sequenza di riduzione di testa di $u_n$ compare $u_{n+1}$, dopo almeno un passo. Dunque la sequenza di riduzione di testa di $u_0=M$ contiene $u_1,u_2,\dots$ e non termina: per il Teorema~\ref{thm:risolubilita}, $M$ non è risolubile. Anche in questo caso $\mu n\{h(n)=0\}$ non è definita. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{rema}[Minimalizzazione con parametri]
+Sia $h:\mathbb N^{p+1}\rightharpoonup\mathbb N$ fortemente rappresentata da un termine chiuso $H$ (si veda l'osservazione~\ref{rem:min-parametri}). Per ogni scelta di $q_1,\dots,q_p\in\mathbb N$ il termine $H_{q}:=(\dots((H)\underline{q_1})\dots)\underline{q_p}$ rappresenta fortemente la funzione $n\mapsto h(q_1,\dots,q_p,n)$, e la proposizione precedente dà un termine per ciascuna di esse. Questi termini si ottengono tutti dal termine chiuso
+\[
+\Xi:=\lambda x_1\dots\lambda x_p\,\Bigl(\bigl(\Delta\bigr)\Bigl(\lambda w\,\bigl\langle\!\bigl\langle\Psi,\ (\dots(((H)x_1)\dots)x_p)w\bigr\rangle\!\bigr\rangle\Bigr)\Bigr)\underline 0,
+\]
+perché $(\dots((\Xi)\underline{q_1})\dots)\underline{q_p}\ \to_\beta\ ((\Delta)\Phi_{H_q})\underline 0$. Quindi la minimalizzazione con parametri conserva la rappresentabilità forte.
+\end{rema}
+
+\begin{exam}[La metà tramite minimalizzazione]
+La funzione $\lfloor n/2\rfloor$ si può ottenere anche cercando il più piccolo $k$ tale che $n\mathbin{\dot{-}}2k=0$, che è $\lceil n/2\rceil$: se $n$ è pari questo è il valore cercato, se $n$ è dispari bisogna togliere $1$. La funzione $(n,k)\mapsto n\mathbin{\dot{-}}2k$ è totale ed è rappresentata da
+\[
+H:=\lambda n\,\lambda k\,((\mathtt{minus})\,n)((\mathtt{mult})\,\underline 2)k.
+\]
+Se $\Xi$ è il termine dell'osservazione precedente (con $p=1$) costruito a partire da $H$, la funzione $\lfloor n/2\rfloor$ è rappresentata da
+\[
+\lambda n\,(((\mathtt{ite})(\mathtt{iseven})n)(\Xi)n)(\mathtt{pred})(\Xi)n.
+\]
+\end{exam}
+
+% ------------------------------------------------------------
+\subsection{I teoremi di $\lambda$-definibilità e di Church-Kleene}\label{sec:lambda-teoremi}
+
+Mettiamo ora insieme quanto visto.
+
+La classe delle funzioni ricorsive (parziali) coincide con la più piccola classe di funzioni parziali con argomenti e valori in $\mathbb N$ che
+\begin{itemize}
+    \item contiene la funzione costante $C_{1,0}$ (di un argomento, a valore $0$), il successore $S$, l'addizione, la moltiplicazione, la funzione caratteristica $\texttt{le}$ della relazione $a\le b$ (cioè $\texttt{le}(a,b)=1$ se $a\le b$ e $\texttt{le}(a,b)=0$ altrimenti) e le proiezioni $P_{n,i}$;
+    \item è chiusa per composizione seriale-parallela e per minimalizzazione.
+\end{itemize}
+Questa presentazione non coincide con quella introdotta nella sezione sulle funzioni ricorsive, ma è equivalente ad essa (si veda l'esercizio sulle funzioni ricorsive). In termini di espressioni ricorsive:
+\[
+\mathsf R:=\mathsf S\mid\mathsf{ADD}\mid\mathsf{MULT}\mid\mathsf{LE}\mid\mathsf C_{1,0}\mid\mathsf P_{n,i}\mid\mathsf{COMP}(\mathsf R,\mathsf R,\dots,\mathsf R)\mid\mathsf{MIN}(\mathsf R).
+\]
+
+\begin{theo}[$\lambda$-definibilità]\label{thm:lambda-def}
+Ogni funzione ricorsiva parziale da $\mathbb N^k$ in $\mathbb N$ è (fortemente) rappresentabile mediante un $\lambda$-termine chiuso.
+\end{theo}
+\begin{proof}[Dimostrazione del Teorema~\ref{thm:lambda-def}]
+Una funzione ricorsiva parziale è definita da un'espressione ricorsiva $\mathsf R$ della grammatica precedente. Procediamo per induzione sulla struttura di $\mathsf R$, mostrando che $[\![\mathsf R]\!]$ è fortemente rappresentabile con un termine chiuso.
+\begin{itemize}
+    \item Se $\mathsf R$ è una funzione di base ($\mathsf S$, $\mathsf{ADD}$, $\mathsf{MULT}$, $\mathsf{LE}$, $\mathsf C_{1,0}$, $\mathsf P_{n,i}$), la tesi è la Proposizione~\ref{prop:base}.
+    \item Se $\mathsf R=\mathsf{COMP}(\mathsf R_0,\mathsf R_1,\dots,\mathsf R_k)$, la tesi segue dall'ipotesi induttiva e dalla Proposizione~\ref{prop:lambda-composizione}.
+    \item Se $\mathsf R=\mathsf{MIN}(\mathsf R_0)$, la tesi segue dall'ipotesi induttiva e dalla Proposizione~\ref{prop:minimalizzazione} (con parametri, per l'osservazione che la segue). \qedhere
+\end{itemize}
+\end{proof}
+
+Vale anche il viceversa.
+
+\begin{rema}[L'idea del viceversa]
+Si scrive un $\lambda$-termine sul nastro di una macchina di Turing (ad esempio a due nastri) e si fanno eseguire alla macchina le $\beta$-riduzioni. Data $\phi$ rappresentata da $\Phi$, la macchina scrive il termine $(\dots((\Phi)\underline{n_1})\dots)\underline{n_k}$, cerca il redesso più a sinistra, lo contrae copiando l'argomento al posto della variabile (rinominando le variabili legate quando serve) e ripete. Se arriva a una forma normale, questa è un intero di Church e la macchina legge il risultato; se $\phi$ non è definita la forma normale non esiste e la macchina non si ferma. Quindi la funzione associata a $\Phi$ è Turing calcolabile, e dunque ricorsiva.
+\end{rema}
+
+\begin{theo}[Church-Kleene]\label{thm:church-kleene}
+Le funzioni parziali da $\mathbb N^k$ in $\mathbb N$ rappresentabili (risp.\ fortemente rappresentabili) con un $\lambda$-termine chiuso sono le funzioni ricorsive parziali.
+\end{theo}
+\begin{proof}
+Ogni funzione ricorsiva parziale è fortemente rappresentabile, e quindi rappresentabile, per il Teorema~\ref{thm:lambda-def}. Viceversa, una funzione rappresentabile è Turing calcolabile per l'idea esposta nell'osservazione precedente, e le funzioni Turing calcolabili sono ricorsive (si veda la sottosezione sulla ricorsività delle funzioni Turing calcolabili). \qedhere
+\end{proof}
+
+\begin{rema}[Conseguenze]
+Poiché le funzioni ricorsive sono a loro volta calcolabili con una macchina di Turing, abbiamo tre descrizioni della stessa classe di funzioni:
+\[
+\lambda\text{-definibili}\iff\text{ricorsive}\iff\text{Turing calcolabili}.
+\]
+Possiamo quindi pensare al $\lambda$-calcolo come a un linguaggio di programmazione. In particolare neanche i calcolatori possono calcolare tutto: non esiste un programma che decida, per ogni programma $X$ e ogni input, se il calcolo termina. Se esistesse, potremmo scrivere un programma $D$ che su input $X$ non termina se il calcolo di $X$ su $X$ termina, e termina altrimenti. Allora $D$ su input $D$ terminerebbe se e solo se non termina: assurdo. È il problema dell'arresto; per il $\lambda$-calcolo si ritrova nel fatto che l'insieme dei termini normalizzabili non è ricorsivo, come segue dal Teorema~\ref{thm:non-separabili}.
+\end{rema}
