@@ -733,6 +733,30 @@ Sia $h:\mathbb N^{p+1}\rightharpoonup\mathbb N$ fortemente rappresentata da un t
 perché $(\dots((\Xi)\underline{q_1})\dots)\underline{q_p}\ \to_\beta\ ((\Delta)\Phi_{H_q})\underline 0$. Quindi la minimalizzazione con parametri conserva la rappresentabilità forte.
 \end{rema}
 
+\begin{rema}[Iterazione con punto fisso diretto (alternativa a $\Delta$)]
+Il teorema precedente costruisce la minimalizzazione passando per il combinatore $\Delta$ e il test di arresto booleano $\Psi$. In modo equivalente, quando si vuole iterare una funzione $h$ fino al verificarsi di una condizione arbitraria, si può scrivere direttamente un'equazione di punto fisso controllata da una condizione di arresto, mantenendo in uno \emph{stato} $c$ tutte le informazioni necessarie al passo successivo (tipicamente la coppia $\langle i, x\rangle$ formata dal contatore delle iterazioni $i$ e dal valore corrente $x=h^i(x_0)$).
+
+Dati tre termini chiusi $\mathtt{stop\_condition}$ (predicato booleano sullo stato), $\mathtt{output}$ (estrazione del risultato dallo stato finale) e $\mathtt{step}$ (funzione di aggiornamento dello stato), si definisce
+\[
+D := \lambda d\,\lambda s\,\bigl(((\mathtt{if\_then\_else})(\mathtt{stop\_condition})s)(\mathtt{output})s\bigr)((d)d)(\mathtt{step})s,
+\]
+dove $\mathtt{if\_then\_else}:=\lambda b\,\lambda t_0\,\lambda t_1\,((b)t_0)t_1$. Il punto fisso $((D)D)\mathtt{base}$, applicato a uno stato iniziale $\mathtt{base}$, esegue iterativamente $\mathtt{step}$ finché $\mathtt{stop\_condition}$ restituisce $\mathtt{true}$, e a quel punto restituisce $(\mathtt{output})s$; se la condizione non è mai soddisfatta, la riduzione di testa prosegue all'infinito e il termine non è risolubile.
+
+Lo schema precedente garantisce la rappresentazione \emph{forte} quando tutte le funzioni coinvolte in $\mathtt{step}$ e $\mathtt{stop\_condition}$ sono totali. Se invece compare almeno una funzione parziale (che può cioè divergere su qualche input), occorre fare in modo che nessuna funzione esterna scarti un argomento non risolubile: a tal fine si sostituisce la semplice applicazione con il costrutto di applicazione ai valori $\langle\!\langle\cdot,\cdot\rangle\!\rangle$, così che l'eventuale non risolubilità si propaghi all'intero termine (esattamente come avviene per $\Phi_H$ nel Teorema~\ref{prop:minimalizzazione}).
+
+\medskip
+Ad esempio, per cercare il minimo $k$ tale che $h^k(x)=2$ (con $h$ rappresentata da $H$), si può porre
+\[
+G := \lambda x\,((D)D)\langle\underline 0, x\rangle,
+\]
+con
+\begin{align*}
+\mathtt{step} &:= \lambda c\,\bigl\langle(\mathtt{succ})(\pi_{2,1})c,\,(H)(\pi_{2,2})c\bigr\rangle,\\
+\mathtt{stop\_condition} &:= \lambda c\,(\mathtt{isdue})(\pi_{2,2})c,\\
+\mathtt{output} &:= \lambda c\,(\pi_{2,1})c,
+\end{align*}
+dove $\mathtt{isdue}$ è un termine che restituisce $\mathtt{true}$ se e solo se il suo argomento vale $\underline 2$ (ad esempio $\mathtt{isdue}:=\lambda x\,(\mathtt{iszero})\bigl(((\mathtt{add})((\mathtt{minus})x)\underline 2)((\mathtt{minus})\underline 2)x\bigr)$).
+\end{rema}
 \begin{exam}[La metà tramite minimalizzazione]
 La funzione $\lfloor n/2\rfloor$ si può ottenere anche cercando il più piccolo $k$ tale che $n\mathbin{\dot{-}}2k=0$, che è $\lceil n/2\rceil$: se $n$ è pari questo è il valore cercato, se $n$ è dispari bisogna togliere $1$. La funzione $(n,k)\mapsto n\mathbin{\dot{-}}2k$ è totale ed è rappresentata da
 \[
@@ -745,6 +769,9 @@ Se $\Xi$ è il termine dell'osservazione precedente (con $p=1$) costruito a part
 \end{exam}
 
 % ------------------------------------------------------------
+
+
+
 
 \subsection{I teoremi di $\lambda$-definibilità e di Church-Kleene}\label{sec:lambda-teoremi}
 

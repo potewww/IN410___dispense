@@ -1,0 +1,270 @@
+\begin{ex}\label{ex:es1-120124}\
+\ 
+\begin{enumerate}
+\item Spiegare perché una funzione non costante e strettamente sublineare (ovvero tale che $f(n)<n$ per ogni $n\ge1$) non può essere costruibile in tempo.
+\item Costruire esplicitamente un $f$-timer per la funzione
+\[
+f(n):=2n-1
+\]
+(con la convenzione $f(0):=0$).
+\item Dimostrare che ogni funzione $g_{(a,b)}(n):=an-b$ è costruibile in tempo per ogni coppia di interi $(a,b)\in\mathbb N^2$ tale che $a>b$ (oppure $b=0$).
+\end{enumerate}
+\end{ex}
+
+\begin{sol}\
+\ 
+\begin{enumerate}
+\item Sia $f$ non costante e strettamente sublineare. Allora esistono $a,b\ge1$ diversi tali che $f(a)\neq f(b)$, e senza perdita di generalità supponiamo $a<b$.
+
+Se $f$ fosse costruibile in tempo, esisterebbe una macchina di Turing $\mu$ tale che
+\[
+T_\mu(1^a)=f(a)+1\le(a-1)+1=a.
+\]
+Sulla parola $1^a$, in al più $a$ passi, la macchina legge al più le caselle vuote a sinistra della parola e le caselle a destra fino alla $a$-esima (che nel caso di $1^a$ contiene $1$): per leggere la casella $a+1$ servirebbe almeno il passo $a+1$. Poiché le prime $a$ lettere di $1^b$ sono tutte $1$, i primi $f(a)+1$ passi di $\mu$ partendo da $1^b$ sono uguali a quelli partendo da $1^a$. Dato che l'istruzione di terminazione avviene al passo $f(a)+1$ e la computazione è identica, si avrebbe
+\[
+T_\mu(1^b)=f(a)+1\implies f(b)+1=f(a)+1\implies f(a)=f(b),
+\]
+che contraddice l'ipotesi $f(a)\neq f(b)$.
+
+\item Consideriamo la seguente macchina ad un nastro, dove $a\in\{0,1\}$ indica un simbolo qualsiasi:
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    scale=0.8, transform shape,
+    >=stealth', shorten >=1pt, auto,
+    every state/.style={circle, draw, fill=white, minimum size=0.8cm, inner sep=1pt}
+]
+% Stati della riga principale
+\node[state] (q0) at (0,0)    {$q_0$};
+\node[state] (q1) at (3,0)    {$q_1$};
+\node[state] (q2) at (6,0)    {$q_2$};
+\node[state] (q4) at (9,0)    {$q_4$};
+\node[state] (q5) at (12,0)   {$q_5$};
+% Stati in basso
+\node[state]            (q3) at (6,-2.5) {$q_3$};
+\node[state, accepting] (qF) at (1.5,-3) {$q_F$};
+
+% Freccia d'ingresso
+\draw[->] ([shift={(-0.7,0.7)}]q0.center) -- (q0);
+
+% Transizioni principali
+\draw[->] (q0) -- node {$a/\square,+1$} (q1);
+\draw[->] (q1) -- node {$a/\square,+1$} (q2);
+\draw[->] (q2) -- node {$a/a,+1$} (q4);
+\draw[->] (q4) -- node {$\square/\square,-1$} (q5);
+\draw[->] (q2) -- node {$\square/\square,-1$} (q3);
+
+% Cappi
+\draw[->] (q4) to[loop above, looseness=8] node {$a/a,+1$} (q4);
+\draw[->] (q5) to[loop above, looseness=8] node {$a/a,-1$} (q5);
+
+% Transizioni verso q_F
+\draw[->] (q0) to[bend right=20] node[swap] {$\square/\square,+1$} (qF);
+\draw[->] (q1) -- node[pos=0.4] {$\square/\square,+1$} (qF);
+\draw[->] (q3) -- node[pos=0.4] {$\square/\square,+1$} (qF);
+\draw[->] (q5) to[bend left=35] node {$\square/\square,-1$} (qF);
+\end{tikzpicture}
+\caption{$f$-timer per la funzione $f(n)=2n-1$ (con $f(0)=0$).}
+\label{fig:timer-2n-1}
+\end{figure}
+Sia $|w|=n$. Contiamo i passi:
+\begin{enumerate}
+\item se $n=0$, la macchina va subito in $q_F$: $1=f(0)+1$ passi;
+\item se $n=1$, la macchina passa per $q_0,q_1,q_F$: $2=f(1)+1$ passi;
+\item se $n=2$, la macchina passa per $q_0,q_1,q_2,q_3,q_F$: $4=f(2)+1$ passi (la seconda casella è stata cancellata, quindi in $q_3$ si legge $\square$);
+\item se $n\ge3$, servono $3$ passi per arrivare in $q_4$ sulla casella $4$, poi $n-3$ passi fino al primo $\square$, $1$ passo per passare in $q_5$, $n-2$ passi per tornare indietro fino alla casella $3$ e infine $1$ passo leggendo la casella $2$, che è vuota. In totale
+\[
+3+(n-3)+1+(n-2)+1=2n=f(n)+1.
+\]
+\end{enumerate}
+Ad esempio $f(2)+1=2\cdot2-1+1=4$.
+
+\item Se $b=0$, allora $g(n)=an$, che è il prodotto di una costante e dell'identità, entrambe costruibili in tempo.
+
+Se $b\neq0$ (e quindi $a>b$), per la divisione euclidea abbiamo
+\[
+a=kb+r\qquad\text{con }0\le r<b,
+\]
+e vale $k\ge1$ perché $a>b$. Quindi per $n\ge1$
+\[
+g(n)=an-b=kbn+rn-b=b(kn-1)+rn,
+\]
+e poniamo $g(0):=0$.
+\begin{enumerate}
+\item Se $k\ge2$: la costante $b$ e l'identità sono costruibili, e somma e prodotto di funzioni costruibili sono costruibili. Basta quindi mostrare che $n\mapsto kn-1$ è costruibile. Ma
+\[
+kn-1=(2n-1)+(k-2)n,
+\]
+che è somma del timer del punto precedente e del prodotto di una costante per l'identità.
+
+\item Se $k=1$ e $r\ge1$, cioè $b<a<2b$: scriviamo
+\[
+g(n)=(b+r)n-b=(r-1)n+\bigl((b+1)n-b\bigr).
+\]
+Il primo addendo è costruibile. Per il secondo, posto $c:=b+1\ge2$, consideriamo la macchina
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    scale=0.8, transform shape,
+    >=stealth', shorten >=1pt, auto,
+    every state/.style={circle, draw, fill=white, minimum size=1cm, inner sep=1pt}
+]
+\node[state]            (q0) at (0,0)      {$q_0$};
+\node[state]            (r)  at (3,0)      {$r$};
+\node[state]            (p1) at (6,0)      {$p_1$};
+\node[state]            (p2) at (10,0)     {$p_{c-1}$};
+\node[state, accepting] (qF) at (1.5,-2.5) {$q_F$};
+
+\draw[->] ([shift={(-0.7,0.7)}]q0.center) -- (q0);
+
+\draw[->] (q0) -- node {$a/a,+1$} (r);
+\draw[->] (r) -- node {$a/a,0$} (p1);
+\draw[->, dashed] (p1) -- node {$a/a,0$} (p2);
+\draw[->, rounded corners=8pt]
+    (p2.90) -- (p2.90 |- 0,1.8) -- node[swap] {$a/a,+1$} (r.90 |- 0,1.8) -- (r.90);
+\draw[->] (q0) -- node[swap] {$\square/\square,0$} (qF);
+\draw[->] (r) -- node {$\square/\square,0$} (qF);
+\end{tikzpicture}
+\caption{Macchina che funge da timer per la funzione $n\mapsto cn-b$ con $c=b+1\ge2$.}
+\label{fig:timer-cn-b}
+\end{figure}
+Per $n=0$ fa $1$ passo. Per $n\ge1$ fa un passo sulla prima casella, poi $c$ passi su ciascuna delle restanti $n-1$ caselle e infine un passo leggendo $\square$: in totale $c(n-1)+2=\bigl((b+1)n-b\bigr)+1$ passi.
+\end{enumerate}
+\end{enumerate}
+\end{sol}
+\newpage
+
+\begin{ex}\label{ex:es2-120124}\
+\ 
+\begin{enumerate}
+\item Sia $f(n)$ la successione di Fibonacci (ovvero definita come $f(0):=0$, $f(1):=1$, $f(n+1):=f(n)+f(n-1)$). Mostrare che l'insieme
+\[
+X:=\{x\mid x=f(n)\cdot f(n+1)\text{ per qualche }n\}
+\]
+è un insieme ricorsivo.
+\item Fornire l'espressione ricorsiva di $\mathbb 1_X$ e delle eventuali funzioni ausiliarie utilizzate.
+\end{enumerate}
+\end{ex}
+
+\begin{sol}
+    
+\end{sol}
+
+\newpage
+
+\begin{ex}\label{ex:es3-120124}
+Sia $h:\mathbb N\to\mathbb N$ la seguente funzione
+\[
+h(x):=\begin{cases}f(x)^2+1&\text{se $x$ è pari}\\ \lfloor x/2\rfloor&\text{se $x$ è dispari,}\end{cases}
+\]
+con $f(x)$ l'$x$-esimo numero della successione di Fibonacci (come nell'esercizio precedente).
+\ 
+\begin{enumerate}
+\item Fornire un $\lambda$-termine $H$ che rappresenta la funzione $h$.
+\item Definita $g$ nel modo seguente:
+\[
+g(x):=\begin{cases}k&\text{se $k$ è il primo valore per cui $h^k(x)=2$}\\ \bot&\text{se $h^k(x)\neq2$ per ogni $k$,}\end{cases}
+\]
+dove $h^k(x)$ è $x$ se $k=0$ ed è $h(h^{k-1}(x))$ se $k>0$, fornire un $\lambda$-termine $G$ che rappresenta la funzione $g$.
+
+(Suggerimento: scrivere il $\lambda$-termine che rappresenta l'iterazione di $h$ fino a quando il risultato non è $2$, e risolvere l'equazione ricorsiva utilizzando il teorema di punto fisso.)
+\end{enumerate}
+\end{ex}
+
+\begin{sol}\
+\ 
+\begin{enumerate}
+\item Abbiamo
+\[
+h(x)=\mathbb 1_{\mathrm{pari}}(x)\,\bigl(f(x)^2+1\bigr)+\bigl(1-\mathbb 1_{\mathrm{pari}}(x)\bigr)\,\lfloor x/2\rfloor,
+\]
+dove $1-\mathbb 1_{\mathrm{pari}}=\mathbb 1_{\mathrm{disp}}$ e chiamiamo $\sigma(x):=f(x)^2+1$. Scriviamo tutti i $\lambda$-termini. Poniamo
+\[
+\mathtt{iseven}^*:=\lambda t\,(((\mathtt{iseven})t)\underline 1)\underline 0,
+\]
+dove $\mathtt{iseven}$ restituisce $\mathtt{true}$ o $\mathtt{false}$, e
+\[
+\mathtt{isodd}^*:=\lambda t\,((\mathtt{minus})\underline 1)(\mathtt{iseven}^*)t,
+\]
+che rappresentano rispettivamente $\mathbb 1_{\mathrm{pari}}$ e $\mathbb 1_{\mathrm{disp}}$. Poi
+\[
+\mathtt{sigma}:=\lambda x\,((\mathtt{add})(\underline 2)(\mathtt{fib})x)\underline 1,
+\]
+dove $(\underline 2)\underline m\simeq_\beta\underline{m^2}$.
+
+Manca la successione di Fibonacci. Abbiamo $f(0)=0$, $f(1)=1$, $f(2)=1$, $f(3)=2$, e il passo è $\langle a,b\rangle\mapsto\langle a+b,a\rangle$:
+\[
+\langle 0,1\rangle\to\langle 1,0\rangle\to\langle 1,1\rangle\to\langle 2,1\rangle.
+\]
+Quindi poniamo
+\[
+Z:=\lambda s\,\bigl\langle((\mathtt{add})(\pi_{2,1})s)(\pi_{2,2})s,\ (\pi_{2,1})s\bigr\rangle,
+\]
+così
+\[
+\mathtt{fib}:=\lambda n\,(\pi_{2,1})((n)Z)\langle\underline 0,\underline 1\rangle.
+\]
+In questo modo, se $n=0$, $(\mathtt{fib})\underline n\simeq_\beta\underline 0$. Quindi
+\[
+H:=\lambda n\,((\mathtt{add})((\mathtt{mult})(\mathtt{iseven}^*)n)(\mathtt{sigma})n)((\mathtt{mult})(\mathtt{isodd}^*)n)(\mathtt{half})n.
+\]
+
+\item Abbiamo $(\underline k)H\to_\beta\lambda z\,(H)^kz$, quindi $((\underline k)H)\underline x\simeq_\beta\underline{h^k(x)}$. Cerchiamo il primo $k$ per cui $|h^k(x)-2|=0$. La sola differenza $h^k(x)-2$ non basta, perché è troncata e si annulla anche quando $h^k(x)<2$. Poniamo quindi
+\[
+E:=\lambda x\,\lambda k\,((\mathtt{add})((\mathtt{minus})((k)H)x)\underline 2)((\mathtt{minus})\underline 2)((k)H)x,
+\]
+che rappresenta la funzione totale $e(x,k):=|h^k(x)-2|$. Allora
+\[
+g(x)=\mu k\{e(x,k)=0\}.
+\]
+L'iterazione di $h$ fino a quando il risultato non è $2$ è data dal termine $\Delta$ del Lemma~\ref{lem:delta}, che è il punto fisso che risolve l'equazione ricorsiva:
+\[
+((\Delta)\Phi)\nu\simeq_\beta(((\Phi)\nu)((\Delta)\Phi)(\mathtt{succ})\nu)\nu.
+\]
+Come test prendiamo, con $\Psi:=\lambda z\,(((\mathtt{iszero})z)\mathtt{false})\mathtt{true}$,
+\[
+\Phi_x:=\lambda w\,\langle\!\langle\Psi,((E)x)w\rangle\!\rangle,
+\]
+che vale $\mathtt{true}$ (continua) se $h^w(x)\neq2$ e $\mathtt{false}$ (fermati) se $h^w(x)=2$. Quindi
+\[
+G:=\lambda x\,((\Delta)\lambda w\,\langle\!\langle\Psi,((E)x)w\rangle\!\rangle)\underline 0.
+\]
+Per la minimalizzazione con parametri (osservazione che segue il Teorema~\ref{prop:minimalizzazione}), $G$ rappresenta fortemente $g$: se $g(x)=k$ allora $(G)\underline x\simeq_\beta\underline k$, e se $h^k(x)\neq2$ per ogni $k$ allora $(G)\underline x$ non è risolubile.
+
+\medskip
+\noindent\textbf{Soluzione alternativa del punto 2}
+Poiché non sappiamo a priori quante volte dobbiamo iterare la funzione $h$, possiamo utilizzare un'equazione di punto fisso controllata da una condizione di arresto:
+\[
+D := \lambda d\,\lambda s\,\bigl(((\mathtt{if\_then\_else})(\mathtt{stop\_condition})s)(\mathtt{output})s\bigr)((d)d)(\mathtt{step})s,
+\]
+per cui il punto fisso si ottiene come $((D)D)\mathtt{base}$.
+
+L'idea è rappresentare lo stato ad una certa iterazione mediante la coppia costituita dal contatore $i$ del numero di iterazioni effettuate e dal valore corrente $h^i(x)$; pertanto poniamo
+\[
+G := \lambda x\,((D)D)\mathtt{base}
+\qquad\text{dove}\qquad
+\mathtt{base} := \langle\underline 0, x\rangle.
+\]
+Definiamo ora i tre componenti, usando una generica variabile $c$ per lo stato ed estraendo le componenti tramite le proiezioni $\pi_{2,1}$ e $\pi_{2,2}$:
+\begin{itemize}
+\item La funzione di passo incrementa la prima componente (il contatore) e applica $H$ alla seconda:
+\[
+\mathtt{step} := \lambda c\,\bigl\langle(\mathtt{succ})(\pi_{2,1})c,\,(H)(\pi_{2,2})c\bigr\rangle.
+\]
+\item La condizione di arresto verifica se la seconda componente della coppia è uguale a $2$. Utilizzando le funzioni aritmetiche già definite per la somma delle due differenze troncate, possiamo scrivere il test in un $\lambda$-termine dedicato $\mathtt{isdue}$:
+\[
+\mathtt{isdue} := \lambda x\,(\mathtt{iszero})\Bigl(((\mathtt{add})((\mathtt{minus})x)\underline 2)((\mathtt{minus})\underline 2)x\Bigr),
+\]
+che restituisce $\mathtt{true}$ se e solo se $(x\dot{-}2)+(2\dot{-}x)=0$, ovvero se e solo se $x=\underline 2$. Di conseguenza:
+\[
+\mathtt{stop\_condition} := \lambda c\,(\mathtt{isdue})(\pi_{2,2})c.
+\]
+\item Infine, la funzione di output proietta la prima componente dello stato (il numero di iterazioni) una volta soddisfatta la condizione di arresto:
+\[
+\mathtt{output} := \lambda c\,(\pi_{2,1})c.
+\]
+\end{itemize}
+\end{enumerate}
+
+
+\end{sol}
