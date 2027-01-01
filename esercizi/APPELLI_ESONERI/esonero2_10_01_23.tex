@@ -62,84 +62,13 @@ a più nastri,
 possiamo permetterci di non spostarci e quindi aspetttare un tempo.
 Quindi, si compiono quindi $n+1$ passi per leggere tutto l'input,
 e poi altri $\lfloor n/2\rfloor$ (questi si compiono poichè ogni $2$ passi la macchina fa un passo fantasma).
- \item supponiamo di aver costruito una macchina $\nu$ a $m \in \mathbb{N}$ nastri che, per ogni input $w$ di lunghezza $n \ge 1$, è un $(n^k-1)$-timer ($n^k-1$ è una funzione quasi costruibile ma non costruibile in tempo, quindi la macchina sarà un timer solo per input $n\geq1$) per un arbitrario $k \in \mathbb{N}_{\ge 1}$, ossia termina in esattamente
-\[
-T_\nu(|w|) = (n^k - 1) + 1 = n^k \quad \text{passi.}
-\]
 
-Generalizziamo la costruzione del punto precedente definendo una macchina $\nu'$ a $m+1$ nastri che gestisce preliminarmente anche il caso degenere $n=0$:
-\begin{itemize}
-    \item \textbf{Controllo iniziale (caso $n=0$):} aggiungiamo un nuovo stato iniziale $q_{\text{init}}$ che legge il primo simbolo sul nastro di input senza spostare le testine. Se legge $\square$ (cioè $|w|=0$), $\nu'$ transita direttamente nello stato finale $q_F$ in esattamente $1$ passo, ottenendo
-    \[
-    T_{\nu'}(\varepsilon) = 1 = \left\lfloor \frac{3}{2}\cdot 0^k \right\rfloor + 1 = g_k(0) + 1.
-    \]
-    \item \textbf{Simulazione per $n \ge 1$:} se il primo simbolo letto non è $\square$, $\nu'$ si comporta sui primi $m$ nastri esattamente come $\nu$ (ripetendo la prima lettura o integrando la prima mossa nella transizione da $q_{\text{init}}$ per non sprecare passi aggiuntivi). L'unica modifica è che ogni $2$ passi effettuati sui primi $m$ nastri si effettua un passo fantasma sul nastro $m+1$ (spostamento $0$, stato di attesa come nel punto precedente); al termine della computazione di $\nu$ si esegue un ulteriore passo finale per entrare in $q_F$.
-\end{itemize}
-
-Quindi, per ogni input $w$ di lunghezza $n \ge 1$, $\nu'$ effettua esattamente
-\[
-T_{\nu'}(|w|)
-= T_\nu(|w|) + \left\lfloor \frac{T_\nu(|w|)}{2} \right\rfloor + 1
-= n^k + \left\lfloor \frac{n^k}{2} \right\rfloor + 1
-= \left\lfloor \frac{3}{2} n^k \right\rfloor + 1
-= g_k(n) + 1
-\]
-passi. Insieme al caso $n=0$ verificato sopra, $\nu'$ è un $g_k$-timer per ogni input $w \in \Sigma^*$.
-
-Rimane quindi da costruire un $(n^k-1)$-timer per $n \ge 1$, ossia una macchina $\mu_k$ che su ogni input di lunghezza $n \ge 1$ termini in esattamente $n^k$ passi.
-\subsection*{Costruzione di un $(n^k-1)$-timer $\mu_k$ (per $k \ge 2$ e $n \ge 2$)}
-
-L'obiettivo è fare esattamente $n^k$ passi con una macchina di Turing deterministica $\mu_k$ a $k$ nastri, partendo con la parola di input $w$ (lunga $n = |w|$) sul nastro $1$ e tutti gli altri nastri vuoti. (Il caso $n=1$ si gestisce direttamente nello stato iniziale arrestandosi dopo $1$ passo.)
-
-\begin{enumerate}
-    \item \textbf{Fase 1 (Copia e accorciamento del nastro $1$):}
-    Scorriamo il nastro $1$ fino al primo spazio vuoto ($\square$) e, in parallelo, copiamo un marcatore $\#$ su tutti i nastri $2, \dots, k$.
-    \begin{itemize}
-        \item Al \emph{primissimo passo} cancelliamo il primo carattere del nastro $1$ (scrivendo $\square$) e segniamo il primo $\#$ sui nastri $2, \dots, k$ con un simbolo di inizio speciale (ad esempio $\hat{\#}$).
-        \item Quando la testina del nastro $1$ legge $\square$, tutte le testine si trovano in posizione $n+1$.
-    \end{itemize}
-    In questa fase si effettuano esattamente \textbf{$n$ passi}.
-
-    \item \textbf{Fase 2 (Rientro e serpentina ``corta'' sui $k$ nastri):}
-    \begin{itemize}
-        \item \emph{Passo di rientro:} in $1$ passo riportiamo tutte le testine indietro di $-1$ (in posizione $n$) e, nello stesso passo, segniamo l'ultima cella di ciascuno dei nastri $2, \dots, k$ con un simbolo di blocco finale (ad esempio $\tilde{\#}$). In questo modo ogni nastro di lavoro ha entrambi gli estremi ben riconoscibili.
-        \item \emph{Serpentina:} ora il nastro $1$ è lungo $n-1$ (avendo cancellato la prima lettera) e i nastri $2, \dots, k$ sono tutti lunghi $n$. Eseguiamo una serpentina normale (ogni volta che avanziamo di $1$ su un nastro, percorriamo tutto il nastro subito sotto invertendo direzione, così da non sprecare passi per tornare a capo).
-    \end{itemize}
-    Poiché il nastro $1$ è più corto di $1$, ogni passata sul nastro $1$ fa risparmiare $1$ passo. Contando esplicitamente:
-    \begin{itemize}
-        \item $1$ passo per il rientro in $(n, \dots, n)$;
-        \item $n^{k-1}$ righe sul nastro $1$, ciascuna lunga $n-1$ (quindi $n-2$ spostamenti): $n^{k-1}(n-2)$;
-        \item passaggi da una riga all'altra sui nastri $2, \dots, k$: $n^{k-1} - 1$.
-    \end{itemize}
-    In totale la Fase~2 impiega esattamente
-    \[
-    1 + n^{k-1}(n-2) + (n^{k-1} - 1) = n^k - 2n^{k-1} + n^{k-1} = n^k - n^{k-1} \quad \text{passi.}
-    \]
-    \emph{Nota:} per $k = 2$ abbiamo $n^{k-1} = n$, quindi la somma di Fase~1 e Fase~2 è già $n + (n^2 - n) = n^2$ e la macchina si arresta qui.
-
-    \item \textbf{Fase 3 (Recupero dei passi mancanti, solo per $k \ge 3$):}
-    Dopo la Fase~2, il nastro $1$ resta fermo sul proprio bordo $\square$ e tutti gli altri $k-1$ nastri ($2, \dots, k$) si trovano già ai loro estremi con i marcatori di inizio $\hat{\#}$ e fine $\tilde{\#}$. Eseguiamo quindi un giro a serpentina sui soli $k-1$ nastri $2, \dots, k$, con una piccola modifica: \emph{saltiamo la primissima riga sul nastro $2$} (i primi $n$ passi), partendo direttamente dalla seconda riga fino alla fine.
-
-    Contando esplicitamente:
-    \begin{itemize}
-        \item $1$ passo per saltare subito alla seconda riga;
-        \item restanti $n^{k-2} - 1$ righe sul nastro $2$, ciascuna lunga $n$ (quindi $n-1$ spostamenti): $(n^{k-2} - 1)(n - 1)$;
-        \item passaggi tra queste righe sui nastri $3, \dots, k$: $n^{k-2} - 2$;
-        \item $1$ passo finale di arresto.
-    \end{itemize}
-    In totale la Fase~3 impiega esattamente
-    \[
-    1 + (n^{k-2} - 1)(n - 1) + (n^{k-2} - 2) + 1 = (n^{k-2} - 1)n = n^{k-1} - n \quad \text{passi.}
-    \]
-\end{enumerate}
-
-\noindent\textbf{Conto totale.} Sommando i passi delle tre fasi otteniamo esattamente
-\[
-\underbrace{n}_{\text{Fase 1}}
-+ \underbrace{\left(n^k - n^{k-1}\right)}_{\text{Fase 2}}
-+ \underbrace{\left(n^{k-1} - n\right)}_{\text{Fase 3}}
-= n^k \quad \text{passi.}
-\]
+\item  basta osservare che $g(n)=f(n^k)=(f \circ h )(n)$
+dove 
+$h: \mathbb N \to \mathbb N$ sends $n \mapsto n^k$.
+Since $h$ is the prodcut of the identity with itself $k$ volte
+e per la proreirta di chiusra per il prodotto allora la
+h è costruibile onte,po. VIsto che anche la composizio e è preservata allora anche $g$ è costuibile in tempo.
 \end{enumerate}
 \end{sol}
 
