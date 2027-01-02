@@ -1,0 +1,250 @@
+\begin{ex}\label{ex:esame-140203-1}
+\ 
+\begin{enumerate}
+    \item Dimostrare che la funzione $\texttt{mod}(n,m)$, che calcola il resto della divisione tra $n$ ed $m$, è una funzione ricorsiva.
+    \item Dare una macchina di Turing che computa la funzione $\texttt{mod}(n,m)$.
+    \item Valutare il tempo di arresto di tale macchina.
+\end{enumerate}
+\end{ex}
+
+\begin{sol}
+    
+\end{sol}
+
+\newpage
+
+\begin{ex}\label{ex:esame-140203-2}
+Determinare dei $\lambda$-termini chiusi $\mathtt{I}, \mathtt{K}, \mathtt{B}, \mathtt{C}$ per cui valgono le relazioni dei primi quattro punti; sia poi $\mathtt{J}=\lambda x\lambda y\lambda z\lambda w((x)y)((x)w)z$.
+\ 
+\begin{enumerate}
+    \item Per ogni $\lambda$-termine $t$ si ha $(\mathtt{I})t \to_\beta t$.
+    \item Per ogni coppia di $\lambda$-termini $t, u$ si ha $((\mathtt{K})t)u \to_\beta u$.
+    \item Comunque si prendano i $\lambda$-termini $t, u, v$ si ha $(((\mathtt{B})t)u)v \to_\beta (t)(u)v$.
+    \item Comunque si prendano i $\lambda$-termini $t, u, v$ si ha $(((\mathtt{C})t)u)v \to_\beta ((t)u)v$.
+    \item Calcolare la forma normale del termine $\mathtt{C}^* = ((\mathtt{J})\mathtt{I})\mathtt{I}$.
+    \item Dare un termine $\mathtt{C}'$, ottenuto per applicazione dei termini $\mathtt{J}$ e $\mathtt{C}^*$, per cui $\mathtt{C}' \to_\beta \mathtt{C}$.
+    \item Dare un termine $\mathtt{B}'$, ottenuto per applicazione di $\mathtt{I}$, $\mathtt{J}$ e $\mathtt{C}$, per cui $\mathtt{B}' \to_\beta \mathtt{B}$.
+\end{enumerate}
+\end{ex}
+
+\begin{sol}
+\ 
+\begin{enumerate}
+    \item Se $\mathtt{I} = \lambda x\, x$, allora per ogni $t$
+    \[
+    (\mathtt{I})t = (\lambda x\, x)t \to_\beta t.
+    \]
+
+    \item Se $\mathtt{K} = \lambda x \lambda y\, y = \pi_{2,2}$, allora per ogni $t, u$
+    \[
+    ((\mathtt{K})t)u = ((\lambda x\lambda y\, y)t)u \to_\beta (\lambda y\, y)u \to_\beta u.
+    \]
+
+    \item Se $\mathtt{B} = \lambda x\lambda y\lambda z (x)(y)z$, allora per ogni $t, u, v$
+    \begin{align*}
+    (((\mathtt{B})t)u)v &= (((\lambda x\lambda y\lambda z (x)(y)z)t)u)v \\
+    &\to_\beta ((\lambda y\lambda z (t)(y)z)u)v \\
+    &\to_\beta (\lambda z (t)(u)z)v \\
+    &\to_\beta (t)(u)v.
+    \end{align*}
+
+    \item Se $\mathtt{C} = \lambda x\lambda y\lambda z ((x)y)z$, allora per ogni $t, u, v$
+    \begin{align*}
+    (((\mathtt{C})t)u)v &= (((\lambda x\lambda y\lambda z ((x)y)z)t)u)v \\
+    &\to_\beta ((\lambda y\lambda z ((t)y)z)u)v \\
+    &\to_\beta (\lambda z ((t)u)z)v \\
+    &\to_\beta ((t)u)v.
+    \end{align*}
+
+    \item Calcoliamo:
+    \begin{align*}
+    ((\mathtt{J})\mathtt{I})\mathtt{I} &= ((\lambda x\lambda y\lambda z\lambda w ((x)y)((x)w)z)\mathtt{I})\mathtt{I} \\
+    &\to_\beta (\lambda y\lambda z\lambda w ((\mathtt{I})y)((\mathtt{I})w)z)\mathtt{I} \\
+    &\to_\beta \lambda z\lambda w ((\mathtt{I})\mathtt{I})((\mathtt{I})w)z \\
+    &\to_\beta \lambda z\lambda w (\mathtt{I})((\mathtt{I})w)z \\
+    &\to_\beta \lambda z\lambda w ((\mathtt{I})w)z \\
+    &\to_\beta \lambda z\lambda w (w)z.
+    \end{align*}
+    Dunque la forma normale è $\mathtt{C}^* = \lambda z\lambda w (w)z$. In particolare, per ogni $t, u$ si ha $((\mathtt{C}^*)t)u \to_\beta (u)t$.
+
+    \item Procediamo in tre passi, usando solo $\mathtt{J}$ e $\mathtt{C}^*$. Sia
+    \[
+    \mathtt{F} = (((\mathtt{J})\mathtt{C}^*)(\mathtt{J})\mathtt{C}^*)(\mathtt{J})\mathtt{C}^*.
+    \]
+    Il termine $\mathtt{F}$ scambia gli ultimi due argomenti: per ogni $t, u, v$
+    \begin{align*}
+    (((\mathtt{F})t)u)v &\to_\beta (((((\mathtt{J})\mathtt{C}^*)t)(\mathtt{J})\mathtt{C}^*)u)v \\
+    &\to_\beta ((((\mathtt{J})\mathtt{C}^*)u)t)v \\
+    &\to_\beta ((t)v)u.
+    \end{align*}
+    Sia ora $\mathtt{G} = (\mathtt{F})\mathtt{C}^*$. Per ogni $t, u$
+    \[
+    ((\mathtt{G})t)u = (((\mathtt{F})\mathtt{C}^*)t)u \to_\beta ((\mathtt{C}^*)u)t \to_\beta (t)u.
+    \]
+    Sia poi $\mathtt{H} = ((\mathtt{J})\mathtt{G})\mathtt{G}$. Per ogni $t, u, v$
+    \[
+    (((\mathtt{H})t)u)v \to_\beta (((\mathtt{G})\mathtt{G})((\mathtt{G})u)t)v \to_\beta ((\mathtt{G})((\mathtt{G})u)t)v \to_\beta (((\mathtt{G})u)t)v \to_\beta ((u)t)v.
+    \]
+    Poniamo infine $\mathtt{C}' = (\mathtt{F})\mathtt{H}$. Allora per ogni $t, u, v$
+    \[
+    (((\mathtt{C}')t)u)v = ((((\mathtt{F})\mathtt{H})t)u)v \to_\beta (((\mathtt{H})u)t)v \to_\beta ((t)u)v,
+    \]
+    e la forma normale di $\mathtt{C}'$ è proprio $\lambda x\lambda y\lambda z ((x)y)z$, cioè $\mathtt{C}' \to_\beta \mathtt{C}$.
+
+    \item Sia $\mathtt{B}' = ((\mathtt{F})((\mathtt{J})\mathtt{I})\mathtt{F})(\mathtt{J})\mathtt{I}$, dove $\mathtt{F}$ è il termine del punto precedente (che si ottiene da $\mathtt{J}$ e $\mathtt{I}$, poiché $\mathtt{C}^* = ((\mathtt{J})\mathtt{I})\mathtt{I}$). Per ogni $t$
+    \[
+    (\mathtt{B}')t \to_\beta ((((\mathtt{J})\mathtt{I})\mathtt{F})t)(\mathtt{J})\mathtt{I} \to_\beta (\mathtt{F})((\mathtt{J})\mathtt{I})t,
+    \]
+    e quindi per ogni $u, v$
+    \[
+    (((\mathtt{B}')t)u)v \to_\beta (((\mathtt{F})((\mathtt{J})\mathtt{I})t)u)v \to_\beta ((((\mathtt{J})\mathtt{I})t)v)u \to_\beta (t)(u)v.
+    \]
+    La forma normale di $\mathtt{B}'$ è $\lambda x\lambda y\lambda z (x)(y)z$, cioè $\mathtt{B}' \to_\beta \mathtt{B}$.
+\end{enumerate}
+
+\begin{rema}
+È probabile che nel testo d'esame la relazione per $\mathtt{C}$ sia un refuso per $(((\mathtt{C})t)u)v \to_\beta ((t)v)u$, cioè per il combinatore che scambia gli argomenti. In tal caso $\mathtt{C} = \lambda x\lambda y\lambda z ((x)z)y$ e le risposte agli ultimi due punti sono
+\[
+\mathtt{C}' = (((\mathtt{J})\mathtt{C}^*)(\mathtt{J})\mathtt{C}^*)(\mathtt{J})\mathtt{C}^*, \qquad \mathtt{B}' = ((\mathtt{C})((\mathtt{J})\mathtt{I})\mathtt{C})(\mathtt{J})\mathtt{I}.
+\]
+\end{rema}
+\end{sol}
+\newpage
+
+\begin{ex}\label{ex:esame-140203-3}
+Si considerino i seguenti $\lambda$-termini:
+\begin{itemize}
+    \item per ogni intero $s$ sia $\mathtt{K}_s = \lambda x_1 \lambda x_2 \dots \lambda x_s\, x_s$;
+    \item $\mathtt{A} = \lambda w (n) \mathtt{K}_3$.
+\end{itemize}
+\ 
+\begin{enumerate}
+    \item Calcolare $FV(\mathtt{A})$.
+    \item Mostrare che per ogni intero di Church $\underline{k}$ si ha:
+    \[
+    \mathtt{A}[\underline{k}/n] \to_\beta \begin{cases}
+    \underline{0} & \text{se } k = 0 \\
+    \mathtt{K}_4 & \text{se } k \neq 0
+    \end{cases}
+    \]
+    \item Sia ora $\mathtt{S} = \lambda x ((x)\mathtt{I}) \lambda y \lambda z ((x)y)(y)z$. Mostrare che per ogni intero di Church $\underline{k}$ si ha:
+    \[
+    (\mathtt{S})\underline{k} \to_\beta \underline{k+1}.
+    \]
+    \item Calcolare la forma normale (se esiste) di $(\mathtt{S})\mathtt{K}_4$.
+    \item Con le definizioni precedenti si consideri il $\lambda$-termine $\mathtt{p} = \lambda n ((n)\mathtt{S})\mathtt{A}$. Mostrare che:
+    \[
+    (\mathtt{p})\underline{k} \to_\beta \begin{cases}
+    \underline{0} & \text{se } k = 0 \\
+    \underline{k-1} & \text{se } k \neq 0
+    \end{cases}
+    \]
+\end{enumerate}
+\end{ex}
+
+\begin{sol}
+\ 
+\begin{enumerate}
+    \item Si ha $\mathtt{A} = \lambda w (n) \lambda x_1\lambda x_2\lambda x_3\, x_3$. Poiché $\mathtt{K}_3$ è chiuso e $w$ è legata,
+    \[
+    FV(\mathtt{A}) = \{n\}.
+    \]
+
+    \item Si ha
+    \[
+    \mathtt{A}[\underline{k}/n] = \lambda w (\lambda f\lambda x (f)^k x) \lambda x_1\lambda x_2\lambda x_3\, x_3 \to_\beta \lambda w \lambda x (\lambda x_1\lambda x_2\lambda x_3\, x_3)^k x = \lambda w\lambda x (\mathtt{K}_3)^k x.
+    \]
+    \begin{enumerate}
+        \item Se $k = 0$, allora
+        \[
+        \mathtt{A}[\underline{0}/n] \to_\beta \lambda w\lambda x\, x = \underline{0}.
+        \]
+        \item Se $k \neq 0$, mostriamo per induzione su $k \geq 1$ che $(\mathtt{K}_3)^k x \to_\beta \lambda x_2\lambda x_3\, x_3$.
+
+        Base $k = 1$:
+        \[
+        (\mathtt{K}_3)x = (\lambda x_1\lambda x_2\lambda x_3\, x_3)x \to_\beta \lambda x_2\lambda x_3\, x_3.
+        \]
+
+        Passo induttivo: sia $k > 1$ e supponiamo che $(\mathtt{K}_3)^{k-1} x \to_\beta \lambda x_2\lambda x_3\, x_3$. Allora
+        \begin{align*}
+        (\mathtt{K}_3)^k x &= (\mathtt{K}_3)(\mathtt{K}_3)^{k-1} x \\
+        &\to_\beta (\lambda x_1\lambda x_2\lambda x_3\, x_3)\lambda x_2\lambda x_3\, x_3 \\
+        &\to_\beta \lambda x_2\lambda x_3\, x_3.
+        \end{align*}
+
+        Di conseguenza
+        \[
+        \mathtt{A}[\underline{k}/n] \to_\beta \lambda w\lambda x\lambda x_2\lambda x_3\, x_3 \equiv_\alpha \mathtt{K}_4,
+        \]
+        dove si rinominano $w \to x_1$, $x \to x_2$, $x_2 \to x_3$, $x_3 \to x_4$.
+    \end{enumerate}
+
+    \item Si ha
+    \begin{align*}
+    (\mathtt{S})\underline{k} &= (\lambda x ((x)\mathtt{I})\lambda y\lambda z ((x)y)(y)z)\underline{k} \\
+    &\to_\beta ((\underline{k})\mathtt{I})\lambda y\lambda z ((\underline{k})y)(y)z \\
+    &\to_\beta (\mathtt{I})^k \lambda y\lambda z (y)^k (y)z \\
+    &\to_\beta \lambda y\lambda z (y)^{k+1} z = \underline{k+1}.
+    \end{align*}
+    Nell'ultimo passaggio si usa che $(\mathtt{I})^k t \to_\beta t$ per ogni $\lambda$-termine $t$. Lo si vede per induzione su $k$: per $k = 0$ si ha $(\mathtt{I})^0 t = t$; se $k > 0$, per ipotesi induttiva
+    \[
+    (\mathtt{I})^k t = (\mathtt{I})(\mathtt{I})^{k-1} t \to_\beta (\mathtt{I})t \to_\beta t.
+    \]
+
+    \item Si ha
+    \begin{align*}
+    (\mathtt{S})\mathtt{K}_4 &= (\lambda x ((x)\mathtt{I})\lambda y\lambda z ((x)y)(y)z)\mathtt{K}_4 \\
+    &\to_\beta ((\mathtt{K}_4)\mathtt{I})\lambda y\lambda z ((\mathtt{K}_4)y)(y)z \\
+    &\to_\beta (\lambda x_2\lambda x_3\lambda x_4\, x_4)\lambda y\lambda z ((\mathtt{K}_4)y)(y)z \\
+    &\to_\beta \lambda x_3\lambda x_4\, x_4 \equiv_\alpha \underline{0}.
+    \end{align*}
+    Dunque la forma normale di $(\mathtt{S})\mathtt{K}_4$ esiste ed è $\underline{0}$.
+
+    \item Si ha
+    \begin{align*}
+    (\mathtt{p})\underline{k} &= (\lambda n ((n)\mathtt{S})\lambda w (n)\mathtt{K}_3)\underline{k} \\
+    &\to_\beta ((\underline{k})\mathtt{S})\lambda w (\underline{k})\mathtt{K}_3 \\
+    &\to_\beta (\mathtt{S})^k \lambda w (\underline{k})\mathtt{K}_3.
+    \end{align*}
+    \begin{enumerate}
+        \item Se $k = 0$, allora, essendo $\underline{0} = \lambda f\lambda x\, x$,
+        \[
+        (\mathtt{p})\underline{0} \to_\beta \lambda w (\underline{0})\mathtt{K}_3 \to_\beta \lambda w\lambda x\, x = \underline{0}.
+        \]
+        \item Se $k \neq 0$, per il secondo punto si ha $\lambda w (\underline{k})\mathtt{K}_3 \to_\beta \lambda w\lambda x (\mathtt{K}_3)^k x \to_\beta \mathtt{K}_4$. Mostriamo per induzione su $k \geq 1$ che $(\mathtt{S})^k \lambda w (\underline{k})\mathtt{K}_3 \to_\beta \underline{k-1}$.
+
+        Base $k = 1$:
+        \begin{align*}
+        (\mathtt{S})\lambda w (\underline{1})\mathtt{K}_3 &\to_\beta (\mathtt{S})\mathtt{K}_4 \\
+        &\to_\beta ((\mathtt{K}_4)\mathtt{I})\lambda y\lambda z ((\mathtt{K}_4)y)(y)z \\
+        &\to_\beta (\lambda x_2\lambda x_3\lambda x_4\, x_4)\lambda y\lambda z ((\mathtt{K}_4)y)(y)z \\
+        &\to_\beta \lambda x_3\lambda x_4\, x_4 = \underline{0}.
+        \end{align*}
+
+        Passo induttivo: sia $k > 1$ e supponiamo che $(\mathtt{S})^{k-1}\mathtt{K}_4 \to_\beta \underline{k-2}$. Allora
+        \begin{align*}
+        (\mathtt{S})^k \lambda w (\underline{k})\mathtt{K}_3 &= (\mathtt{S})(\mathtt{S})^{k-1} \lambda w (\underline{k})\mathtt{K}_3 \\
+        &\to_\beta (\mathtt{S})(\mathtt{S})^{k-1}\mathtt{K}_4 \\
+        &\to_\beta (\mathtt{S})\underline{k-2} && \text{(ipotesi induttiva)} \\
+        &\to_\beta \underline{k-1} && \text{(terzo punto)}.
+        \end{align*}
+    \end{enumerate}
+\end{enumerate}
+\end{sol}
+\newpage
+
+\begin{ex}\label{ex:esame-140203-4}
+Date due classi:
+\begin{verbatim}
+class A {
+    B vb;
+    public void setB (B b) {vb = b;}
+    public B getB () {return vb;}
+}
+class B {
+    ...
+}
+\end{verbatim}
+Descrivere (specificandone l'implementazione) le modifiche ai campi e ai metodi della classe \texttt{A}, necessarie per consentire la memorizzazione in ogni istanza della classe \texttt{A} di una coppia di variabili di classe \texttt{B}.
+\end{ex}

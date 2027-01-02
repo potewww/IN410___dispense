@@ -134,5 +134,6 @@
 \contentsline {subsection}{\numberline {E.14}Esonero 2 - 12/01/2024}{393}{subsection.Alph5.14}%
 \contentsline {subsection}{\numberline {E.15}Esonero 2 - 10/01/2023}{400}{subsection.Alph5.15}%
 \contentsline {subsection}{\numberline {E.16}Esonero 2 - 13/01/2020}{405}{subsection.Alph5.16}%
-\contentsline {subsection}{\numberline {E.17}Lavoro individuale 1 - Consegna 30/10/2012}{415}{subsection.Alph5.17}%
-\contentsline {subsection}{\numberline {E.18}Lavoro individuale 1 - Consegna 05/11/2009}{423}{subsection.Alph5.18}%
+\contentsline {subsection}{\numberline {E.17}Appello - 14/02/2003}{415}{subsection.Alph5.17}%
+\contentsline {subsection}{\numberline {E.18}Lavoro individuale 1 - Consegna 30/10/2012}{421}{subsection.Alph5.18}%
+\contentsline {subsection}{\numberline {E.19}Lavoro individuale 1 - Consegna 05/11/2009}{429}{subsection.Alph5.19}%
